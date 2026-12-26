@@ -20,14 +20,23 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #timerBar{height:100%;width:100%;background:#34c759}
 #timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
 #card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:#111;touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px}
+#card.suspense{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
 #card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0}
 #card img.loaded{opacity:1}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
 #spinner{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid rgba(255,255,255,.2);border-top-color:#E50914;border-radius:50%;animation:spin .8s linear infinite;z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
-#stamp{position:absolute;top:36px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.4);z-index:3;font-family:'Bebas Neue',Arial;font-size:70px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.5);transition:.15s}
+#stamp{position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.6);z-index:3;font-family:'Bebas Neue',Arial;font-size:76px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.55);transition:.18s}
 #stamp.show{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}
-.coinFloat{position:fixed;z-index:9;font-weight:900;font-size:22px;color:#ffcc00;animation:floatUp 1s forwards;pointer-events:none}
+#bigMsg{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);opacity:0;transition:opacity .2s;pointer-events:none}
+#bigMsg.show{opacity:1}
+#bigTitle{font-family:'Bebas Neue',Arial;font-size:46px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000}
+#bigSub{font-size:16px;font-weight:800;color:#e5e5e5;margin-top:6px}
+#suspenseTxt{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Arial;font-size:84px;letter-spacing:4px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s;pointer-events:none;text-shadow:0 0 40px rgba(229,9,20,.8)}
+#suspenseTxt.show{opacity:1;animation:pulse .4s infinite alternate}
+@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+.coinFloat{position:fixed;z-index:9;font-weight:900;font-size:24px;color:#ffcc00;animation:floatUp 1s forwards;pointer-events:none}
 @keyframes floatUp{to{transform:translateY(-80px);opacity:0}}
 #msg{min-height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;padding:8px}
 .helpRow{display:flex;gap:8px;margin:6px 0 12px}
@@ -68,7 +77,10 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 <div id="barWrap"><div id="bar"></div></div>
 <div id="timerWrap"><div id="timerBar"></div></div>
 <div id="timerTxt"></div>
-<div id="card"><div id="spinner"></div><img id="photo" alt=""><div id="flash"></div><div id="stamp"></div></div>
+<div id="card"><div id="spinner"></div><img id="photo" alt=""><div id="flash"></div><div id="stamp"></div>
+<div id="suspenseTxt"></div>
+<div id="bigMsg"><div id="bigTitle"></div><div id="bigSub"></div></div>
+</div>
 <div id="msg">Cargando...</div>
 <div class="helpRow">
 <button class="help" id="zoomBtn">🔍 Zoom · 5🪙</button>
@@ -97,31 +109,32 @@ const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/800/1000",real
 const allFake=FAKES.map((p,i)=>({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false}));
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const dbSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const bien=["¡Excelente!","¡Esa vista, águila!","¡Ni la IA te engaña!","¡Correcto, crack!","¡Esooo!"];
-const mal=["¡Cabeza de chorlito!","¡Te la creíste!","¡La IA 1, tú 0!","¡Te vieron la cara!","¡Ay, casi!"];
+const bien=["¡EXCELENTE!","¡ESA VISTA, ÁGUILA!","¡NI LA IA TE ENGAÑA!","¡CORRECTO, CRACK!","¡ESOOO!"];
+const mal=["¡CABEZA DE CHORLITO!","¡TE LA CREÍSTE!","¡LA IA 1, TÚ 0!","¡TE VIERON LA CARA!","¡AY, CASI!"];
 const azar=a=>a[Math.floor(Math.random()*a.length)];
 function mezcla(a,rng){a=a.slice();rng=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 function seededRng(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 let realBag=mezcla(allReal),fakeBag=mezcla(allFake),queue=[],fails={};
 let done=0,total=10,p=0,racha=0,bestRacha=0,roundFails=0,isDaily=false;
 let lock=false,ready=false,retries=0,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
-let timer=null,timeLeft=15,startedAt=0;
+let timer=null,timeLeft=15,startedAt=0,phase="",advanceTimeout=null;
 let soundOn=dbGet("sound")!=="off";
 let record=parseInt(dbGet("r"))||0;
 let coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
 let dayStreak=parseInt(dbGet("dayStreak"))||0;
 const $=id=>document.getElementById(id);
-const card=$("card"),photo=$("photo"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),spinner=$("spinner"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt");
+const card=$("card"),photo=$("photo"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),spinner=$("spinner"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt"),bigMsg=$("bigMsg"),bigTitle=$("bigTitle"),bigSub=$("bigSub"),suspenseTxt=$("suspenseTxt");
 const playBtns=[$("fake"),$("real"),$("zoomBtn"),$("aiBtn"),$("skipBtn")];
 function setEnabled(on){playBtns.forEach(b=>b.disabled=!on)}
 function save(){dbSet("r",record);dbSet("coins",coins)}
 function beep(f,d){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.18,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+(d||.12));o.start();o.stop(audio.currentTime+(d||.12))}catch(e){}}
-function soundOk(){beep(660);setTimeout(()=>beep(880),90)}
-function soundBad(){beep(160,.25)}
+function soundOk(){beep(660);setTimeout(()=>beep(880),90);setTimeout(()=>beep(1320),180)}
+function soundBad(){beep(160,.3);setTimeout(()=>beep(120,.35),120)}
+function drumroll(){for(let i=0;i<10;i++){setTimeout(()=>beep(180+i*35,.05),i*(130-i*8))}}
 $("soundBtn").textContent=soundOn?"🔊":"🔇";
 $("soundBtn").onclick=function(){soundOn=!soundOn;dbSet("sound",soundOn?"on":"off");this.textContent=soundOn?"🔊":"🔇";if(soundOn)soundOk()};
 function confetti(){for(let i=0;i<28;i++){const s=document.createElement("div");s.className="confetti";s.textContent=azar(["🎉","⭐","🔥","🪙"]);s.style.left=Math.random()*100+"vw";s.style.top="-40px";document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
-function floatCoin(txt){const s=document.createElement("div");s.className="coinFloat";s.textContent=txt;const r=card.getBoundingClientRect();s.style.left=(r.left+r.width/2-40)+"px";s.style.top=(r.top+70)+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
+function floatCoin(txt){const s=document.createElement("div");s.className="coinFloat";s.textContent=txt;const r=card.getBoundingClientRect();s.style.left=(r.left+r.width/2-40)+"px";s.style.top=(r.top+90)+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
 function take(bag,all,n){if(bag.length<n){mezcla(all).forEach(x=>{if(bag.indexOf(x)===-1)bag.push(x)})}return bag.splice(0,n)}
 function updateScore(){
  $("stPoints").textContent=p;$("stRecord").textContent=record;
@@ -142,25 +155,12 @@ function startTimer(){
   if(timeLeft<=0){stopTimer();timeout()}
  },100);
 }
-function timeout(){
- if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
- const item=queue.shift();showStamp(item.real);
- flash.style.background="rgba(229,9,20,.4)";flash.style.opacity=1;
- racha=0;roundFails++;fails[item.url]=(fails[item.url]||0)+1;soundBad();
- if(navigator.vibrate)navigator.vibrate([80,40,80]);
- if(fails[item.url]>=2){done++;msg.textContent="⏰ ¡Se acabó el tiempo! Ya, te dejo pasar 😝"}
- else{msg.textContent="⏰ ¡Se acabó el tiempo! Era "+(item.real?"REAL":"FAKE")+"... regresa 👀";queue.push(item)}
- updateScore();
- setTimeout(()=>{lock=false;show()},1100);
-}
 function startGame(daily){
  isDaily=!!daily;overlay.style.display="none";
  if(isDaily){
   const rng=seededRng("reto-"+new Date().toDateString());
   queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);
- }else{
-  queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));
- }
+ }else queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));
  total=queue.length;fails={};done=0;p=0;racha=0;bestRacha=0;roundFails=0;
  show();
 }
@@ -171,7 +171,7 @@ async function shareResult(btn){
 }
 function endRound(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="0";
- spinner.style.display="none";setEnabled(false);ready=false;
+ spinner.style.display="none";setEnabled(false);ready=false;phase="";
  const bonus=roundFails===0?5:0;coins+=bonus;
  if(isDaily){dbSet("dailyDate",new Date().toDateString());dbSet("dailyScore",p)}
  const grade=p===10?"S":p>=8?"A":p>=6?"B":p>=4?"C":"D";
@@ -183,7 +183,9 @@ function endRound(){
 }
 function show(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="100%";timerBar.style.background="#34c759";
- stamp.className="";stamp.style.opacity=0;zoomed=false;zoomPaid=false;aiUsed=false;retries=0;ready=false;
+ stamp.className="";stamp.style.opacity=0;bigMsg.className="";suspenseTxt.className="";
+ card.classList.remove("suspense");phase="";
+ zoomed=false;zoomPaid=false;aiUsed=false;retries=0;ready=false;
  photo.style.transform="scale(1)";photo.classList.remove("loaded");flash.style.opacity=0;
  $("zoomBtn").classList.remove("used");$("aiBtn").classList.remove("used");
  card.style.transition="transform .35s";card.style.transform="";
@@ -220,27 +222,70 @@ function showStamp(isReal,preview){
  stamp.style.color=isReal?"#fff":"#ff2a33";stamp.style.borderColor=stamp.style.color;
  if(preview){stamp.className="";stamp.style.opacity=preview}else{stamp.style.opacity="";stamp.className="show"}
 }
+function advance(){
+ if(phase!=="reveal")return;phase="";
+ if(advanceTimeout)clearTimeout(advanceTimeout);
+ card.style.transition="transform .35s";card.style.transform="translateY(30px)";card.style.opacity=.4;
+ setTimeout(()=>{card.style.opacity=1;lock=false;show()},260);
+}
+card.addEventListener("click",()=>{if(phase==="reveal")advance()});
+function reveal(item,correct,title,sub,wait){
+ phase="reveal";
+ card.classList.remove("suspense");suspenseTxt.className="";
+ showStamp(item.real);
+ flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
+ bigTitle.textContent=title;
+ bigTitle.style.color=correct?"#34c759":"#ff2a33";
+ bigSub.textContent=sub;
+ bigMsg.className="show";
+ msg.textContent="Toca la foto para seguir";
+ updateScore();
+ advanceTimeout=setTimeout(advance,wait);
+}
+function suspense(item,choice,correct,title,sub,wait){
+ phase="suspense";
+ card.style.transition="transform .25s";card.style.transform="";
+ stamp.style.opacity=0;
+ suspenseTxt.textContent=choice===null?"⏰":(choice?"¿REAL...?":"¿FAKE...?");
+ suspenseTxt.className="show";
+ card.classList.add("suspense");
+ msg.textContent=choice===null?"Se acabó el tiempo...":"¿Acertaste... o no?";
+ drumroll();
+ if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
+ setTimeout(()=>reveal(item,correct,title,sub,wait),1200);
+}
+function timeout(){
+ if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
+ const item=queue.shift();
+ racha=0;roundFails++;fails[item.url]=(fails[item.url]||0)+1;
+ let sub;
+ if(fails[item.url]>=2){done++;sub="Era "+(item.real?"REAL":"FAKE")+". Ya, te dejo pasar 😝"}
+ else{sub="Era "+(item.real?"REAL":"FAKE")+"... regresa al final 👀";queue.push(item)}
+ setTimeout(()=>soundBad(),1200);
+ suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",sub,2400);
+}
 function answer(v){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);stopTimer();
  const fast=(Date.now()-startedAt)<5000;
- const item=queue.shift();showStamp(item.real);
+ const item=queue.shift();
  const correct=v===item.real;
- flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
- card.style.transition="transform .35s";
- card.style.transform="translateX("+(v?460:-460)+"px) rotate("+(v?18:-18)+"deg)";
+ let title,sub,wait;
  if(correct){
   p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;coins+=fast?2:1;
-  soundOk();if(navigator.vibrate)navigator.vibrate(50);floatCoin(fast?"⚡ +2 🪙":"+1 🪙");
-  msg.textContent=racha>=5?"🔥 ¡"+racha+" seguidas, estás poseído!":azar(bien)+(fast?" ⚡ ¡Rapidísimo! +2🪙":" +1🪙");
-  if(racha===5)confetti();
+  title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
+  sub=(fast?"⚡ ¡Rapidísimo! +2🪙":"+1🪙")+(racha>=3?" · Racha de "+racha:"");
+  wait=1900;
+  setTimeout(()=>{soundOk();floatCoin(fast?"⚡ +2 🪙":"+1 🪙");if(navigator.vibrate)navigator.vibrate(60);if(racha===5)confetti()},1200);
  }else{
-  racha=0;roundFails++;fails[item.url]=(fails[item.url]||0)+1;soundBad();
-  if(navigator.vibrate)navigator.vibrate([80,40,80]);
-  if(fails[item.url]>=2){done++;msg.textContent=azar(mal)+" Ya, te dejo pasar 😝"}
-  else{msg.textContent=azar(mal)+" Era "+(item.real?"REAL":"FAKE")+"... regresa al final 👀";queue.push(item)}
+  racha=0;roundFails++;fails[item.url]=(fails[item.url]||0)+1;
+  title=azar(mal);
+  if(fails[item.url]>=2){done++;sub="Era "+(item.real?"REAL":"FAKE")+". Ya, te dejo pasar 😝"}
+  else{sub="Era "+(item.real?"REAL":"FAKE")+"... regresa al final 👀";queue.push(item)}
+  wait=2600;
+  setTimeout(()=>{soundBad();if(navigator.vibrate)navigator.vibrate([90,50,90])},1200);
  }
- if(p>record)record=p;updateScore();
- setTimeout(()=>{lock=false;show()},950);
+ if(p>record)record=p;
+ suspense(item,v,correct,title,sub,wait);
 }
 $("fake").onclick=()=>answer(false);
 $("real").onclick=()=>answer(true);
