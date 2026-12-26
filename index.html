@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REAL O FAKE?</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;800;900&display=swap');
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center;overflow:hidden;background:radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.45),transparent 60%),linear-gradient(180deg,#1a1a1a,#000)}
+.wrap{max-width:460px;margin:0 auto;padding:18px 16px}
+.logo{font-family:'Bebas Neue',Arial;font-size:58px;line-height:.95;letter-spacing:4px;color:#E50914;text-shadow:0 0 30px rgba(229,9,20,.55)}
+.logo span{color:#fff}
+.tag{font-size:11px;font-weight:800;letter-spacing:4px;color:#b3b3b3;margin:4px 0 16px}
+#score{display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:9px 18px;border-radius:999px;font-size:13px;font-weight:800}
+#barWrap{height:6px;background:rgba(255,255,255,.14);border-radius:999px;margin:16px 2px;overflow:hidden}
+#bar{height:100%;width:0;background:linear-gradient(90deg,#8f060f,#E50914,#ff4d4d);transition:width .4s}
+#card{position:relative;height:52vh;border-radius:26px;overflow:hidden;background:#111;touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85),0 0 60px rgba(229,9,20,.18)}
+#card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s}
+#stamp{position:absolute;top:36px;left:50%;transform:translateX(-50%) rotate(-12deg);z-index:3;font-family:'Bebas Neue',Arial;font-size:70px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.5)}
+#msg{min-height:52px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;padding:10px 8px 4px}
+.helpRow{display:flex;gap:8px;margin:8px 0 12px}
+.help{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;padding:12px 4px;border-radius:14px}
+.mainRow{display:flex;gap:12px}
+#fake,#real{flex:1;font-size:19px;font-weight:900;padding:18px 0;border-radius:16px}
+#fake{background:linear-gradient(180deg,#f6121d,#b00610);color:#fff;box-shadow:0 16px 36px rgba(229,9,20,.45)}
+#real{background:linear-gradient(180deg,#fff,#d9d9d9);color:#111}
+#again{width:100%;background:#E50914;color:#fff;font-size:18px;font-weight:900;padding:18px 0;border-radius:16px;display:none;margin-top:12px}
+button{font-family:inherit;border:0;cursor:pointer}
+button:active{transform:scale(.96)}
+.hint{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
+.confetti{position:fixed;font-size:28px;animation:fall 1.2s forwards;pointer-events:none;z-index:5}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
+</style></head><body>
+<div class="wrap">
+<div class="logo">REAL <span>O</span> FAKE?</div>
+<div class="tag">PUEDES ENGANAR A LA IA?</div>
+<div id="score"></div>
+<div id="barWrap"><div id="bar"></div></div>
+<div id="card"><img id="photo"><div id="stamp"></div></div>
+<div id="msg">Cargando...</div>
+<div class="helpRow">
+<button class="help" id="zoomBtn">Zoom - 5 monedas</button>
+<button class="help" id="aiBtn">IA - 15 monedas</button>
+<button class="help" id="skipBtn">Saltar - 10</button>
+</div>
+<div class="mainRow">
+<button id="fake">FAKE</button>
+<button id="real">REAL</button>
+</div>
+<button id="again">NUEVA RONDA</button>
+<div class="hint">DESLIZA LA FOTO O TOCA UN BOTON</div>
+</div>
+<script>
+var REALES=[11,23,37,42,58,64,77,83,91,105,122,133,164,177,183,188,201,219,237,292];
+var FAKES=["smiling+woman+in+cafe","golden+retriever+puppy+park","old+man+with+hat+market","cat+by+window","man+riding+bicycle+city","horse+running+beach+sunset","girl+with+freckles+smiling","street+food+vendor+tacos","baby+elephant+playing+water","couple+walking+paris","grandmother+knitting+fireplace","surfer+riding+big+wave","bearded+man+forest","panda+eating+bamboo","boy+flying+kite+field","ballerina+dancing+stage","fisherman+boat+sunrise","elderly+woman+smiling","husky+dog+snow","musician+playing+guitar+street"];
+var allReal=[],allFake=[];
+REALES.forEach(function(n){allReal.push({url:"https://picsum.photos/id/"+n+"/800/1000",real:true})});
+FAKES.forEach(function(p,i){allFake.push({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false})});
+var store={};
+function dbGet(k){try{return localStorage.getItem(k)}catch(e){return store[k]||null}}
+function dbSet(k,v){try{localStorage.setItem(k,v)}catch(e){store[k]=v}}
+var bien=["Excelente!","Esa vista, aguila!","Ni la IA te engana!","Correcto, crack!","Esooo!"];
+var mal=["Cabeza de chorlito!","Te la creiste!","La IA 1, tu 0!","Te vieron la cara!","Ay, casi!"];
+function azar(a){return a[Math.floor(Math.random()*a.length)]}
+function mezcla(a){
+ a=a.slice();
+ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+ return a;
+}
+var realBag=[],fakeBag=[],queue=[],fails={},done=0,total=0,p=0,racha=0,roundFails=0,lock=false,retries=0;
+var r=parseInt(dbGet("r"))||0;
+var coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
+var audio=null,zoomed=false,aiUsed=false;
+var dayStreak=parseInt(dbGet("dayStreak"))||0;
+function $(id){return document.getElementById(id)}
+var card=$("card"),photo=$("photo"),msg=$("msg"),score=$("score"),again=$("again"),stamp=$("stamp"),bar=$("bar");
+function save(){dbSet("r",r);dbSet("coins",coins)}
+function beep(f,d){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();var o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.18,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+(d||.12));o.start();o.stop(audio.currentTime+(d||.12))}catch(e){}}
+function soundOk(){beep(660);setTimeout(function(){beep(880)},90)}
+function soundBad(){beep(160,.25)}
+function confetti(){for(var i=0;i<24;i++){var s=document.createElement("div");s.className="confetti";s.textContent="*";s.style.color="#E50914";s.style.left=Math.random()*100+"vw";s.style.top="-40px";document.body.appendChild(s);(function(el){setTimeout(function(){el.remove()},1300)})(s)}}
+function take(bag,all,n){
+ if(bag.length<n){
+   var fresh=mezcla(all);
+   for(var i=0;i<fresh.length;i++){
+     if(bag.indexOf(fresh[i])===-1)bag.push(fresh[i]);
+   }
+ }
+ return bag.splice(0,n);
+}
+function newRound(){
+ var reals=take(realBag,allReal,5);
+ var fakes=take(fakeBag,allFake,5);
+ queue=mezcla(reals.concat(fakes));
+ total=queue.length;fails={};done=0;p=0;racha=0;roundFails=0;again.style.display="none";show();
+}
+again.onclick=newRound;
+function updateScore(){
+ score.textContent="Puntos "+p+"  |  Record "+r+"  |  Monedas "+coins+"  |  Racha "+(dayStreak||1)+"  |  "+done+"/"+total;
+ bar.style.width=(total?done/total*100:0)+"%";save();
+}
+function show(){
+ stamp.style.opacity=0;zoomed=false;aiUsed=false;photo.style.transform="scale(1)";retries=0;
+ if(!queue.length){
+   var bonus=roundFails===0?5:0;coins+=bonus;
+   msg.innerHTML="Ronda terminada! "+p+"/"+total+(bonus?"<br>Ronda perfecta! +5 monedas":"");
+   again.style.display="block";if(bonus)confetti();
+ }else{
+   msg.textContent="Cargando imagen...";
+   photo.onload=function(){msg.textContent="REAL o FAKE?"};
+   photo.onerror=function(){
+     retries++;
+     if(retries<2){photo.src=queue[0].url+"&retry="+retries}
+     else{
+       var bad=queue.shift();
+       var bag=bad.real?realBag:fakeBag;
+       var all=bad.real?allReal:allFake;
+       var replacement=take(bag,all,1)[0];
+       if(replacement&&replacement.url!==bad.url)queue.unshift(replacement);
+       else total--;
+       show();
+     }
+   };
+   photo.src=queue[0].url;
+   if(queue[1])new Image().src=queue[1].url;
+   if(queue[2])new Image().src=queue[2].url;
+   if(queue[3])new Image().src=queue[3].url;
+ }
+ card.style.transform="";updateScore();
+}
+function spend(n){
+ if(coins<n){msg.textContent="No te alcanza, cabeza de chorlito";soundBad();return false}
+ coins-=n;updateScore();return true;
+}
+$("zoomBtn").onclick=function(){
+ if(!queue.length||lock||zoomed)return;
+ if(!spend(5))return;zoomed=true;photo.style.transform="scale(1.9)";
+ msg.textContent="Busca el detalle...";
+};
+$("aiBtn").onclick=function(){
+ if(!queue.length||lock||aiUsed)return;
+ if(!spend(15))return;aiUsed=true;
+ var guess=Math.random()<.9?queue[0].real:!queue[0].real;
+ var conf=55+Math.floor(Math.random()*41);
+ msg.textContent="IA: yo creo que es "+(guess?"REAL":"FAKE")+", "+conf+"% segura";
+};
+$("skipBtn").onclick=function(){
+ if(!queue.length||lock)return;
+ if(!spend(10))return;queue.shift();done++;racha=0;show();
+};
+function showStamp(isReal){
+ stamp.textContent=isReal?"REAL":"FAKE";
+ stamp.style.color=isReal?"#fff":"#ff2a33";
+ stamp.style.borderColor=stamp.style.color;stamp.style.opacity=1;
+}
+function answer(v){
+ if(lock||!queue.length)return;lock=true;
+ var item=queue.shift();showStamp(item.real);
+ card.style.transform="translateX("+(v?420:-420)+"px) rotate("+(v?18:-18)+"deg)";
+ if(v===item.real){
+   p++;racha++;done++;coins++;soundOk();if(navigator.vibrate)navigator.vibrate(50);
+   msg.textContent=racha>=5?racha+" seguidas, estas poseido!":azar(bien)+" +1 moneda";
+   if(racha===5)confetti();
+ }else{
+   racha=0;roundFails++;fails[item.url]=(fails[item.url]||0)+1;soundBad();
+   if(navigator.vibrate)navigator.vibrate([80,40,80]);
+   if(fails[item.url]>=2){done++;msg.textContent=azar(mal)+" Ya, te dejo pasar"}
+   else{msg.textContent=azar(mal)+" Era "+(item.real?"REAL":"FAKE")+"... regresa al final";queue.push(item)}
+ }
+ if(p>r)r=p;updateScore();
+ setTimeout(function(){lock=false;show()},900);
+}
+$("fake").onclick=function(){answer(false)};
+$("real").onclick=function(){answer(true)};
+var x=0;
+card.ontouchstart=function(e){x=e.touches[0].clientX};
+card.ontouchmove=function(e){if(lock)return;var d=e.touches[0].clientX-x;
+card.style.transform="translateX("+d+"px) rotate("+(d/15)+"deg)";
+if(Math.abs(d)>25){showStamp(d>0);stamp.style.opacity=Math.min(1,Math.abs(d)/110)}};
+card.ontouchend=function(e){var d=e.changedTouches[0].clientX-x;
+if(d>70)answer(true);else if(d<-70)answer(false);
+else{card.style.transform="";stamp.style.opacity=0}};
+var today=new Date().toDateString();
+var yesterday=new Date(Date.now()-86400000).toDateString();
+var lastDay=dbGet("lastDay"),chestMsg="";
+if(lastDay!==today){
+  dayStreak=(lastDay===yesterday)?dayStreak+1:1;
+  coins+=20;dbSet("lastDay",today);dbSet("dayStreak",dayStreak);
+  chestMsg="Cofre diario! +20 monedas. Racha de "+dayStreak+" dia(s)";
+}
+realBag=mezcla(allReal);
+fakeBag=mezcla(allFake);
+newRound();
+if(chestMsg)setTimeout(function(){msg.textContent=chestMsg;confetti()},800);
+updateScore();
+</script></body></html>
