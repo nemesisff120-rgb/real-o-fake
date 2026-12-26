@@ -106,7 +106,9 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 const REALES=[64,65,91,177,203,219,237,292,425,433,582,659,823,1015,1016,1018,1019,1036,1043,1044,1060,1062,1080,1084];
 const FAKES=["smiling+woman+in+cafe","golden+retriever+puppy+park","old+man+with+hat+market","cat+by+window","horse+running+beach+sunset","girl+with+freckles+smiling","street+food+vendor+tacos","baby+elephant+playing+water","couple+walking+paris","surfer+riding+big+wave","panda+eating+bamboo","husky+dog+snow","mountain+lake+cabin+reflection","cup+of+coffee+on+wooden+table","red+vintage+car+street","lighthouse+storm+waves","desert+cactus+sunset","breakfast+table+pancakes+fruit","bicycle+against+colorful+wall","waterfall+in+jungle","hot+air+balloons+valley","snowy+forest+path","plate+of+ramen+restaurant","castle+on+hill+fog"];
 const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/800/1000",real:true}));
-const allFake=FAKES.map((p,i)=>({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false}));
+ const fakeUrl=(p,i)=>({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false});
+const allFake=FAKES.slice(0,10).map(fakeUrl);
+const reserveFakes=FAKES.slice(10).map((p,i)=>fakeUrl(p,i+10));
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const dbSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const bien=["¡EXCELENTE!","¡ESA VISTA, ÁGUILA!","¡NI LA IA TE ENGAÑA!","¡CORRECTO, CRACK!","¡ESOOO!"];
@@ -191,7 +193,14 @@ function show(){
  card.style.transition="transform .35s";card.style.transform="";
  if(!queue.length){endRound();return}
  spinner.style.display="block";setEnabled(false);msg.textContent="⏳ Cargando imagen...";
- photo.onload=function(){ready=true;spinner.style.display="none";photo.classList.add("loaded");setEnabled(true);msg.textContent="¿REAL o FAKE?";startTimer()};
+ photo.onload=function(){
+ if(!queue[0].real&&photo.naturalWidth>photo.naturalHeight){
+  const bad=queue.shift();bad.tried=(bad.tried||0)+1;
+  if(bad.tried<3)queue.push(bad);else total--;
+  msg.textContent="⏳ Generando imagen fake...";show();return;
+ }
+ ready=true;spinner.style.display="none";photo.classList.add("loaded");setEnabled(true);msg.textContent="¿REAL o FAKE?";startTimer();
+};
  photo.onerror=function(){
   retries++;
   if(retries<2){photo.src=queue[0].url+"&retry="+retries}
@@ -302,4 +311,18 @@ if(dbGet("lastDay")!==today){
 if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy: "+dbGet("dailyScore")+"/10";
 $("chest").innerHTML=chestText;
 updateScore();setEnabled(false);
+ let warmIndex=0;
+function warmNext(){
+ if(warmIndex>=reserveFakes.length)return;
+ if(queue.length&&ready){setTimeout(warmNext,15000);return}
+ const item=reserveFakes[warmIndex];
+ const img=new Image();
+ img.onload=function(){
+  if(img.naturalWidth<img.naturalHeight){allFake.push(item);fakeBag.push(item);warmIndex++}
+  setTimeout(warmNext,50000);
+ };
+ img.onerror=function(){setTimeout(warmNext,50000)};
+ img.src=item.url;
+}
+setTimeout(warmNext,50000);
 </script></body></html>
