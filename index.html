@@ -199,6 +199,7 @@ function show(){
   if(rep&&rep.url!==bad.url)queue.unshift(rep);else total--;show()}
  };
  photo.src=queue[0].url;
+ updateScore();
 }
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
 $("zoomBtn").onclick=function(){
