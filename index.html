@@ -104,6 +104,7 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 <p id="loadPct">0%</p>
 <p class="loadTip">Las imágenes fake se generan con IA en vivo, dame unos segundos 🤖</p>
 </div>
+<script>setTimeout(function(){var l=document.getElementById("loading");if(l)l.style.display="none"},15000);</script>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
 <p>10 fotos. 5 reales, 5 hechas por IA.<br>15 segundos por foto. ¿Puedes?</p>
@@ -131,7 +132,7 @@ const azar=a=>a[Math.floor(Math.random()*a.length)];
 function mezcla(a,rng){a=a.slice();rng=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 function seededRng(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 let realBag=mezcla(allReal),fakeBag=mezcla(allFake),queue=[];
-let done=0,total=10,p=0,score=0,racha=0,bestRacha=0,roundFails=0,isDaily=false;
+let done=0,total=10,p=0,score=0,racha=0,bestRacha=0,roundFails=0,isDaily=false,results=[];
 let lock=false,ready=false,retries=0,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
 let timer=null,timeLeft=15,startedAt=0,phase="",advanceTimeout=null;
 let soundOn=dbGet("sound")!=="off";
@@ -179,11 +180,11 @@ function startGame(daily){
   const rng=seededRng("reto-"+new Date().toDateString());
   queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);
  }else queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));
- total=queue.length;done=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;
+ total=queue.length;done=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;results=[];
  show();
 }
 async function shareResult(btn){
- const text="🎭 Saqué "+p+"/"+total+" y "+score+" puntos en REAL O FAKE?"+(isDaily?" 📅 Reto diario":"")+" ¿Tú puedes? "+location.href;
+ const text="🎭 REAL O FAKE?"+(isDaily?" 📅 Reto diario":"")+"\n"+results.join("")+"\n"+p+"/"+total+" · "+score+" puntos · 🔥 racha de "+bestRacha+"\n¿Tú puedes? "+location.href;
  if(navigator.share){try{await navigator.share({title:"REAL O FAKE?",text:text,url:location.href})}catch(e){}}
  else{try{await navigator.clipboard.writeText(text);btn.textContent="✅ ¡Copiado!"}catch(e){prompt("Copia tu resultado:",text)}}
 }
@@ -194,7 +195,7 @@ function endRound(){
  if(isDaily){dbSet("dailyDate",new Date().toDateString());dbSet("dailyScore",p)}
  const grade=p===10?"S":p>=8?"A":p>=6?"B":p>=4?"C":"D";
  const title=p===10?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto";
- $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><p>'+(isDaily?"📅 Reto diario<br>":"")+'Aciertos: <b>'+p+"/"+total+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p><button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Compartir mi resultado</button>';
+ $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:26px;letter-spacing:3px;margin:8px 0">'+results.join("")+'</div><p>'+(isDaily?"📅 Reto diario<br>":"")+'Aciertos: <b>'+p+"/"+total+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p><button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Compartir mi resultado</button>';
  overlay.style.display="flex";
  if(p>=8)confetti();
  updateScore();
@@ -240,7 +241,7 @@ $("aiBtn").onclick=function(){
  const guess=Math.random()<.9?queue[0].real:!queue[0].real;
  msg.textContent="🤖 Yo creo que es "+(guess?"REAL":"FAKE")+", "+(55+Math.floor(Math.random()*41))+"% segura";
 };
-$("skipBtn").onclick=function(){if(!ready||lock||!queue.length)return;if(!spend(10))return;stopTimer();queue.shift();done++;racha=0;show()};
+$("skipBtn").onclick=function(){if(!ready||lock||!queue.length)return;if(!spend(10))return;stopTimer();queue.shift();done++;results.push("⬜");racha=0;show()};
 function showStamp(isReal,preview){
  stamp.textContent=isReal?"REAL":"FAKE";
  stamp.style.color=isReal?"#fff":"#ff2a33";stamp.style.borderColor=stamp.style.color;
@@ -281,7 +282,7 @@ function suspense(item,choice,correct,title,sub,wait){
 function timeout(){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
  const item=queue.shift();
- racha=0;roundFails++;done++;
+ racha=0;roundFails++;done++;results.push("🟨");
  setTimeout(()=>soundBad(),1200);
  suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!","",2400);
 }
@@ -292,14 +293,14 @@ function answer(v){
  const correct=v===item.real;
  let title,sub,wait;
  if(correct){
-  p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;coins+=fast?2:1;
+  p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;results.push("🟩");coins+=fast?2:1;
   const pts=(100+(fast?50:0))*comboMult();score+=pts;
   title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
   sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙");
   wait=1900;
   setTimeout(()=>{soundOk();floatCoin("+"+pts);if(navigator.vibrate)navigator.vibrate(60);if(racha%5===0)confetti()},1200);
  }else{
-  racha=0;roundFails++;done++;
+  racha=0;roundFails++;done++;results.push("🟥");
   title=azar(mal);
   sub="";
   wait=2600;
