@@ -23,9 +23,9 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #timerBar{height:100%;width:100%;background:#34c759}#timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
 #card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:#111;touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px}
 #card.suspense{animation:shake .12s infinite}@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
-#card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0;filter:saturate(.92) contrast(1.06) brightness(.98)}
+#card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0;filter:saturate(.88) contrast(1.03) brightness(.97) blur(.5px)}
 #card img.loaded{opacity:1}
-#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px}
+#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
 #spinner{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid rgba(255,255,255,.2);border-top-color:#E50914;border-radius:50%;animation:spin .8s linear infinite;z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -110,26 +110,26 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <script>
 const REALES=[64,65,91,106,110,122,164,177,180,183,188,195,203,211,219,237,240,259,274,292,306,312,326,342,360,365,376,392,402,425,429,433,452,473,493,514,530,550,582,593,611,659,674,683,823,1015,1016,1018,1019,1036,1043,1044,1060,1062,1080,1084];
 const FAKES=[
-["smiling+woman+in+cafe","Fíjate en las manos y los dientes"],["golden+retriever+puppy+park","Las patas y el pelaje se funden raro"],
-["old+man+with+hat+market","Los letreros del fondo salen borrosos"],["cat+by+window","Los bigotes y las patas delatan a la IA"],
-["horse+running+beach+sunset","Las patas en movimiento salen de más"],["girl+with+freckles+smiling","La piel se ve demasiado perfecta"],
-["street+food+vendor+tacos","El texto de los letreros no dice nada"],["baby+elephant+playing+water","La trompa y las patas se deforman"],
-["couple+walking+paris","Las manos entrelazadas son el clásico error"],["surfer+riding+big+wave","El agua y los dedos se mezclan"],
-["panda+eating+bamboo","Las garras agarrando el bambú fallan"],["husky+dog+snow","Los ojos y el pelaje se ven pintados"],
-["mountain+lake+cabin+reflection","El reflejo no coincide con la cabaña"],["cup+of+coffee+on+wooden+table","El vapor y la cuchara salen raros"],
-["red+vintage+car+street","Las placas y letras salen inventadas"],["lighthouse+storm+waves","Las olas se repiten como patrón"],
-["desert+cactus+sunset","Las sombras no cuadran con el sol"],["breakfast+table+pancakes+fruit","La fruta se funde entre sí"],
-["bicycle+against+colorful+wall","Los rayos de la bici no conectan"],["waterfall+in+jungle","El agua cae sin lógica"],
-["hot+air+balloons+valley","Las cuerdas de los globos desaparecen"],["snowy+forest+path","Las huellas en la nieve no tienen sentido"],
-["plate+of+ramen+restaurant","Los palillos y fideos se enredan raro"],["castle+on+hill+fog","Las ventanas salen desalineadas"],
-["man+playing+guitar+street","Los dedos en las cuerdas son el error clásico"],["woman+holding+umbrella+rain","El paraguas se funde con la mano"],
-["dog+catching+frisbee","Las patas en el aire salen torcidas"],["chef+cooking+flames+pan","Las manos cerca del fuego se deforman"],
-["kid+flying+kite+field","El hilo del papalote desaparece"],["owl+on+branch+night","Los ojos se ven demasiado simétricos"],
-["market+vegetables+stall","Las verduras se repiten idénticas"],["train+crossing+bridge+river","Las vías no conectan bien"],
-["woman+yoga+beach+sunrise","Los dedos de los pies fallan"],["penguins+on+ice","Las patas y picos se mezclan"],
-["bookshelf+old+library","Los títulos de los libros son garabatos"],["motorcycle+rider+desert+road","Las manos en el manubrio se funden"]];
+["mountain+lake+at+dawn","El reflejo no coincide con la montaña"],["forest+path+fog+morning","Los árboles se repiten como patrón"],
+["city+street+old+buildings","Los letreros salen con letras inventadas"],["coffee+cup+wooden+table+window","El vapor sale raro"],
+["dog+running+in+park+wide","Las patas en movimiento se deforman"],["beach+with+umbrellas+people+far","La gente de lejos se funde"],
+["market+stall+vegetables","Las verduras se repiten idénticas"],["red+vintage+car+parked+street","La placa trae letras inventadas"],
+["lighthouse+coast+waves","Las olas se repiten igualitas"],["desert+road+cactus","Las sombras no cuadran con el sol"],
+["waterfall+jungle+rocks","El agua cae sin lógica"],["hot+air+balloons+valley+sunrise","Las cuerdas desaparecen"],
+["snowy+forest+trail","Las huellas no tienen sentido"],["castle+on+hill+fog","Las ventanas salen desalineadas"],
+["bicycle+leaning+colorful+wall","Los rayos de la bici no conectan"],["train+crossing+bridge+river","Las vías no conectan bien"],
+["bookshelf+old+library","Los títulos son garabatos"],["harbor+boats+sunset","Los reflejos en el agua fallan"],
+["cabin+in+woods+winter","El humo de la chimenea sale raro"],["street+food+stall+night","El texto del menú no dice nada"],
+["horse+field+fence+distance","Las patas se ven de más"],["cat+sitting+on+roof+tiles","La cola y las patas se funden"],
+["plate+of+tacos+table","La comida se funde entre sí"],["old+town+alley+lamps","Las piedras del piso se repiten"],
+["surfer+wave+seen+from+shore","El agua se mezcla con la tabla"],["panda+zoo+enclosure+wide","Las garras se deforman"],
+["campfire+tent+night+stars","Las estrellas se ven pintadas"],["windmill+field+tulips","Las flores se repiten idénticas"],
+["bridge+over+river+city","Los cables no conectan"],["breakfast+table+by+window","La fruta se funde"],
+["owl+on+branch+forest","Los ojos demasiado simétricos"],["motorcycle+parked+desert+road","Las ruedas salen torcidas"],
+["greenhouse+plants+sunlight","Las hojas se mezclan raro"],["fishing+boat+on+lake+mist","El reflejo del bote falla"],
+["vintage+camera+on+desk","Los botones y letras salen inventados"],["autumn+park+bench+leaves","Las hojas se repiten como patrón"]];
 const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/800/1000",real:true}));
-const fakeUrl=(p,i)=>({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p[0]+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false,hint:p[1]});
+const fakeUrl=(p,i)=>({url:"https://image.pollinations.ai/prompt/candid+smartphone+photo+of+"+p[0]+"+wide+shot+full+bleed+no+border+no+frame+natural+light+muted+colors+film+grain+imperfect+composition?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false,hint:p[1]});
 const allFake=FAKES.slice(0,12).map(fakeUrl);
 const reserveFakes=FAKES.slice(12).map((p,i)=>fakeUrl(p,i+12));
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -228,7 +228,7 @@ function show(){
  stamp.className="";stamp.style.opacity=0;bigMsg.className="";suspenseTxt.className="";
  card.classList.remove("suspense");phase="";
  zoomed=false;zoomPaid=false;aiUsed=false;retries=0;ready=false;
- photo.style.transform="scale(1)";photo.classList.remove("loaded");flash.style.opacity=0;
+ photo.style.transform="scale(1.18)";photo.classList.remove("loaded");flash.style.opacity=0;
  $("zoomBtn").classList.remove("used");$("aiBtn").classList.remove("used");
  card.style.transition="transform .35s";card.style.transform="";
  if(isEndless&&lives<=0){endRound();return}
@@ -254,9 +254,9 @@ function show(){
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
 $("zoomBtn").onclick=function(){
  if(!ready||lock||!queue.length)return;
- if(zoomed){zoomed=false;photo.style.transform="scale(1)";msg.textContent="¿REAL o FAKE?";return}
+ if(zoomed){zoomed=false;photo.style.transform="scale(1.18)";msg.textContent="¿REAL o FAKE?";return}
  if(!zoomPaid&&!spend(5))return;
- zoomPaid=true;zoomed=true;photo.style.transform="scale(1.9)";this.classList.add("used");
+ zoomPaid=true;zoomed=true;photo.style.transform="scale(2.2)";this.classList.add("used");
  msg.textContent="🔍 Busca el detalle... ¡el reloj sigue!";
 };
 $("aiBtn").onclick=function(){
