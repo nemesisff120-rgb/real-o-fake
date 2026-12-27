@@ -64,6 +64,12 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 #chest{color:#ffcc00;font-weight:900;min-height:24px}
 .confetti{position:fixed;font-size:28px;animation:fall 1.2s forwards;pointer-events:none;z-index:30}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
+ #loading{position:fixed;inset:0;background:#0f1226;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+#loading p{color:#aab;font-size:15px}
+#loadBarWrap{width:min(320px,85vw);height:16px;background:#23274d;border-radius:99px;overflow:hidden}
+#loadBar{height:100%;width:0%;background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);border-radius:99px;transition:width .3s}
+#loadPct{font-size:22px;font-weight:900;color:#fff}
+.loadTip{font-size:13px;opacity:.7}
 </style></head><body>
 <div class="wrap">
 <div class="top"><div class="logo">REAL <span>O</span> FAKE?</div><button id="soundBtn">🔊</button></div>
@@ -89,6 +95,13 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 </div>
 <div class="mainRow"><button id="fake">⬅ FAKE</button><button id="real">REAL ➡</button></div>
 <div class="hint">DESLIZA LA FOTO O TOCA UN BOTÓN</div>
+</div>
+ <div id="loading">
+<div class="logo">REAL<span>o</span>FAKE</div>
+<p>⏳ Cargando imágenes...</p>
+<div id="loadBarWrap"><div id="loadBar"></div></div>
+<p id="loadPct">0%</p>
+<p class="loadTip">Las imágenes fake se generan con IA en vivo, dame unos segundos 🤖</p>
 </div>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
@@ -311,6 +324,33 @@ if(dbGet("lastDay")!==today){
 if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy: "+dbGet("dailyScore")+"/10";
 $("chest").innerHTML=chestText;
 updateScore();setEnabled(false);
+ const loadReals=mezcla([...allReal]),loadFakes=mezcla([...allFake]);
+const loadList=[];
+for(let i=0;i<8;i++){loadList.push(loadReals[i]);loadList.push(loadFakes[i])}
+let loadDone=0,loadFinished=false;
+const loadStart=Date.now();
+function finishLoad(){
+ if(loadFinished)return;loadFinished=true;
+ $("loadBar").style.width="100%";$("loadPct").textContent="100%";
+ const wait=Math.max(0,2500-(Date.now()-loadStart));
+ setTimeout(function(){
+  const l=$("loading");l.style.transition="opacity .4s";l.style.opacity="0";
+  setTimeout(function(){l.style.display="none"},400);
+ },wait);
+}
+function loadNext(){
+ if(loadFinished)return;
+ if(loadDone>=loadList.length||Date.now()-loadStart>30000){finishLoad();return}
+ const pct=Math.round(loadDone/loadList.length*100);
+ $("loadBar").style.width=pct+"%";$("loadPct").textContent=pct+"%";
+ const item=loadList[loadDone];
+ const img=new Image();let moved=false;
+ const step=function(){if(moved)return;moved=true;loadDone++;loadNext()};
+ img.onload=step;img.onerror=step;
+ setTimeout(step,10000);
+ img.src=item.url;
+}
+loadNext();
  let warmIndex=0;
 function warmNext(){
  if(warmIndex>=reserveFakes.length)return;
