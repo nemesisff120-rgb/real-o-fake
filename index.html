@@ -258,4 +258,111 @@ function reveal(item,correct,title,sub,wait){
  card.classList.remove("suspense");suspenseTxt.className="";
  showStamp(item.real);
  flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
- bigTitle.textContent
+ bigTitle.textContent=title;
+ bigTitle.style.color=correct?"#34c759":"#ff2a33";
+ bigSub.textContent=sub;
+ bigMsg.className="show";
+ msg.textContent="Toca la foto para seguir";
+ updateScore();
+ advanceTimeout=setTimeout(advance,wait);
+}
+function suspense(item,choice,correct,title,sub,wait){
+ phase="suspense";
+ card.style.transition="transform .25s";card.style.transform="";
+ stamp.style.opacity=0;
+ suspenseTxt.textContent=choice===null?"⏰":(choice?"¿REAL...?":"¿FAKE...?");
+ suspenseTxt.className="show";
+ card.classList.add("suspense");
+ msg.textContent=choice===null?"Se acabó el tiempo...":"¿Acertaste... o no?";
+ drumroll();
+ if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
+ setTimeout(()=>reveal(item,correct,title,sub,wait),1200);
+}
+function timeout(){
+ if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
+ const item=queue.shift();
+ racha=0;roundFails++;done++;
+ setTimeout(()=>soundBad(),1200);
+ suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!","",2400);
+}
+function answer(v){
+ if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);stopTimer();
+ const fast=(Date.now()-startedAt)<5000;
+ const item=queue.shift();
+ const correct=v===item.real;
+ let title,sub,wait;
+ if(correct){
+  p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;coins+=fast?2:1;
+  const pts=(100+(fast?50:0))*comboMult();score+=pts;
+  title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
+  sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙");
+  wait=1900;
+  setTimeout(()=>{soundOk();floatCoin("+"+pts);if(navigator.vibrate)navigator.vibrate(60);if(racha%5===0)confetti()},1200);
+ }else{
+  racha=0;roundFails++;done++;
+  title=azar(mal);
+  sub="";
+  wait=2600;
+  setTimeout(()=>{soundBad();if(navigator.vibrate)navigator.vibrate([90,50,90])},1200);
+ }
+ if(score>record)record=score;
+ suspense(item,v,correct,title,sub,wait);
+}
+$("fake").onclick=()=>answer(false);
+$("real").onclick=()=>answer(true);
+let startX=0,dragging=false;
+card.addEventListener("touchstart",e=>{if(!ready||lock)return;dragging=true;startX=e.touches[0].clientX;card.style.transition="none"},{passive:true});
+card.addEventListener("touchmove",e=>{if(!dragging||lock)return;const d=e.touches[0].clientX-startX;card.style.transform="translateX("+d+"px) rotate("+(d/15)+"deg)";if(Math.abs(d)>25)showStamp(d>0,Math.min(1,Math.abs(d)/110))},{passive:true});
+card.addEventListener("touchend",e=>{if(!dragging)return;dragging=false;const d=e.changedTouches[0].clientX-startX;card.style.transition="transform .35s";if(d>70)answer(true);else if(d<-70)answer(false);else{card.style.transform="";stamp.style.opacity=0}});
+const today=new Date().toDateString(),yesterday=new Date(Date.now()-86400000).toDateString();
+let chestText="";
+if(dbGet("lastDay")!==today){
+ dayStreak=(dbGet("lastDay")===yesterday)?dayStreak+1:1;
+ coins+=20;dbSet("lastDay",today);dbSet("dayStreak",dayStreak);
+ chestText="🎁 ¡Cofre diario! +20🪙 · 🔥 "+dayStreak+" día(s)";
+}
+if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy: "+dbGet("dailyScore")+"/10";
+$("chest").innerHTML=chestText;
+updateScore();setEnabled(false);
+const loadReals=mezcla([...allReal]),loadFakes=mezcla([...allFake]);
+const loadList=[];
+for(let i=0;i<8;i++){loadList.push(loadReals[i]);loadList.push(loadFakes[i])}
+let loadDone=0,loadFinished=false;
+const loadStart=Date.now();
+function finishLoad(){
+ if(loadFinished)return;loadFinished=true;
+ $("loadBar").style.width="100%";$("loadPct").textContent="100%";
+ const wait=Math.max(0,2500-(Date.now()-loadStart));
+ setTimeout(function(){
+  const l=$("loading");l.style.transition="opacity .4s";l.style.opacity="0";
+  setTimeout(function(){l.style.display="none"},400);
+ },wait);
+}
+function loadNext(){
+ if(loadFinished)return;
+ if(loadDone>=loadList.length||Date.now()-loadStart>30000){finishLoad();return}
+ const pct=Math.round(loadDone/loadList.length*100);
+ $("loadBar").style.width=pct+"%";$("loadPct").textContent=pct+"%";
+ const item=loadList[loadDone];
+ const img=new Image();let moved=false;
+ const step=function(){if(moved)return;moved=true;loadDone++;loadNext()};
+ img.onload=step;img.onerror=step;
+ setTimeout(step,10000);
+ img.src=item.url;
+}
+loadNext();
+let warmIndex=0;
+function warmNext(){
+ if(warmIndex>=reserveFakes.length)return;
+ if(queue.length&&ready){setTimeout(warmNext,15000);return}
+ const item=reserveFakes[warmIndex];
+ const img=new Image();
+ img.onload=function(){
+  if(img.naturalWidth<img.naturalHeight){allFake.push(item);fakeBag.push(item);warmIndex++}
+  setTimeout(warmNext,50000);
+ };
+ img.onerror=function(){setTimeout(warmNext,50000)};
+ img.src=item.url;
+}
+setTimeout(warmNext,50000);
+</script></body></html>
