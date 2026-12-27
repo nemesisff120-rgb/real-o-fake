@@ -8,79 +8,61 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://picsum.photos/id/1080/1200/630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="REAL O FAKE? 🎭">
-<meta name="twitter:description" content="¿Puedes distinguir una foto real de una generada por IA?">
 <meta name="twitter:image" content="https://picsum.photos/id/1080/1200/630">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;800;900&display=swap');
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center;overflow:hidden;background:radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.45),transparent 60%),linear-gradient(180deg,#1a1a1a,#000)}
-.wrap{max-width:460px;margin:0 auto;padding:16px}
-.top{display:flex;justify-content:space-between;align-items:flex-start}
-.logo{font-family:'Bebas Neue',Arial;font-size:46px;line-height:.95;letter-spacing:3px;color:#E50914;text-shadow:0 0 30px rgba(229,9,20,.55);text-align:left}
-.logo span{color:#fff}
+.wrap{max-width:460px;margin:0 auto;padding:16px}.top{display:flex;justify-content:space-between;align-items:flex-start}
+.logo{font-family:'Bebas Neue',Arial;font-size:46px;line-height:.95;letter-spacing:3px;color:#E50914;text-shadow:0 0 30px rgba(229,9,20,.55);text-align:left}.logo span{color:#fff}
 #soundBtn{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:50%;font-size:19px}
-.stats{display:flex;gap:8px;margin:14px 0 4px}
-.stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 2px}
+.stats{display:flex;gap:8px;margin:14px 0 4px}.stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 2px}
 .stat b{display:block;font-size:16px}.stat small{font-size:9px;font-weight:800;color:#b3b3b3}
 #barWrap,#timerWrap{height:6px;background:rgba(255,255,255,.14);border-radius:999px;margin:10px 2px 0;overflow:hidden}
 #bar{height:100%;width:0;background:linear-gradient(90deg,#8f060f,#E50914,#ff4d4d);transition:width .4s}
-#timerBar{height:100%;width:100%;background:#34c759}
-#timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
+#timerBar{height:100%;width:100%;background:#34c759}#timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
 #card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:#111;touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px}
-#card.suspense{animation:shake .12s infinite}
-@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
+#card.suspense{animation:shake .12s infinite}@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
 #card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0;filter:saturate(.92) contrast(1.06) brightness(.98)}
 #card img.loaded{opacity:1}
-#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
 #spinner{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid rgba(255,255,255,.2);border-top-color:#E50914;border-radius:50%;animation:spin .8s linear infinite;z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
 #stamp{position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.6);z-index:3;font-family:'Bebas Neue',Arial;font-size:76px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.55);transition:.18s}
 #stamp.show{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}
 #bigMsg{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);opacity:0;transition:opacity .2s;pointer-events:none}
-#bigMsg.show{opacity:1}
-#bigTitle{font-family:'Bebas Neue',Arial;font-size:46px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000}
-#bigSub{font-size:15px;font-weight:800;color:#e5e5e5;margin-top:6px;line-height:1.4}
+#bigMsg.show{opacity:1}#bigTitle{font-family:'Bebas Neue',Arial;font-size:46px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000}
+#bigSub{font-size:15px;font-weight:800;color:#e5e5e5;margin-top:6px}
 #suspenseTxt{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Arial;font-size:84px;letter-spacing:4px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s;pointer-events:none;text-shadow:0 0 40px rgba(229,9,20,.8)}
-#suspenseTxt.show{opacity:1;animation:pulse .4s infinite alternate}
-@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
+#suspenseTxt.show{opacity:1;animation:pulse .4s infinite alternate}@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .coinFloat{position:fixed;z-index:9;font-weight:900;font-size:24px;color:#ffcc00;animation:floatUp 1s forwards;pointer-events:none}
 @keyframes floatUp{to{transform:translateY(-80px);opacity:0}}
 #msg{min-height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;padding:8px}
-.helpRow{display:flex;gap:8px;margin:6px 0 12px}
-.help{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;padding:12px 4px;border-radius:14px}
-.help.used{opacity:.35}
-.mainRow{display:flex;gap:12px}
+.helpRow{display:flex;gap:8px;margin:6px 0 12px}.help{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;padding:12px 4px;border-radius:14px}
+.help.used{opacity:.35}.mainRow{display:flex;gap:12px}
 #fake,#real{flex:1;font-size:19px;font-weight:900;padding:18px 0;border-radius:16px}
-#fake{background:linear-gradient(180deg,#f6121d,#b00610);color:#fff}
-#real{background:linear-gradient(180deg,#fff,#d9d9d9);color:#111}
-button{font-family:inherit;border:0;cursor:pointer}
-button:active{transform:scale(.96)}button:disabled{opacity:.4}
+#fake{background:linear-gradient(180deg,#f6121d,#b00610);color:#fff}#real{background:linear-gradient(180deg,#fff,#d9d9d9);color:#111}
+button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale(.96)}button:disabled{opacity:.4}
 .hint{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
 #overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 50% 0%,rgba(229,9,20,.5),transparent 60%),rgba(0,0,0,.94);overflow-y:auto}
-.panel{width:100%;max-width:420px;text-align:center}
-.panel .logo{font-size:72px;text-align:center}
-.panel p{color:#d6d6d6;font-weight:700;line-height:1.5}
-.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
+.panel{width:100%;max-width:420px;text-align:center}.panel .logo{font-size:72px;text-align:center}
+.panel p{color:#d6d6d6;font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
 .bigBtn{width:100%;font-size:20px;font-weight:900;padding:19px 0;border-radius:16px;margin-top:12px;color:#fff}
 #playBtn,#againBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
 #dailyBtn{background:linear-gradient(180deg,#ffcc00,#e69c00);color:#111}
-#endlessBtn{background:linear-gradient(180deg,#a855f7,#6d28d9)}
-#shareBtn{background:#25D366}
-.rules{display:flex;gap:8px;margin:18px 0}
-.rule{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 6px;font-size:12px;font-weight:800}
-.rule span{display:block;font-size:26px;margin-bottom:6px}
-#chest{color:#ffcc00;font-weight:900;min-height:24px}
+#endlessBtn{background:linear-gradient(180deg,#8b3dff,#5b1bb5)}#shareBtn{background:#25D366}
+.rules{display:flex;gap:8px;margin:18px 0}.rule{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 6px;font-size:12px;font-weight:800}
+.rule span{display:block;font-size:26px;margin-bottom:6px}#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6}
+.diffRow{display:flex;gap:8px;margin:14px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:800;padding:12px 4px;border-radius:14px}
+.diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.25)}
 .confetti{position:fixed;font-size:28px;animation:fall 1.2s forwards;pointer-events:none;z-index:30}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
 #loading{position:fixed;inset:0;background:radial-gradient(600px 400px at 50% 0%,rgba(229,9,20,.5),transparent 60%),#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
-#loading p{color:#b3b3b3;font-size:15px;font-weight:700}
-#loading .logo{text-align:center;font-size:64px}
+#loading p{color:#b3b3b3;font-size:15px;font-weight:700}#loading .logo{text-align:center;font-size:64px}
 #loadBarWrap{width:min(320px,85vw);height:16px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
 #loadBar{height:100%;width:0%;background:linear-gradient(90deg,#8f060f,#E50914,#ff4d4d);border-radius:99px;transition:width .3s}
-#loadPct{font-size:22px;font-weight:900;color:#fff}
-.loadTip{font-size:13px;opacity:.7}
+#loadPct{font-size:22px;font-weight:900;color:#fff}.loadTip{font-size:13px;opacity:.7}
 </style></head><body>
 <div class="wrap">
 <div class="top"><div class="logo">REAL <span>O</span> FAKE?</div><button id="soundBtn">🔊</button></div>
@@ -91,13 +73,9 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 <div class="stat"><b id="stStreak">1</b><small>DÍAS</small></div>
 <div class="stat"><b id="stProgress">0/10</b><small>AVANCE</small></div>
 </div>
-<div id="barWrap"><div id="bar"></div></div>
-<div id="timerWrap"><div id="timerBar"></div></div>
-<div id="timerTxt"></div>
+<div id="barWrap"><div id="bar"></div></div><div id="timerWrap"><div id="timerBar"></div></div><div id="timerTxt"></div>
 <div id="card"><div id="spinner"></div><img id="photo" alt=""><div id="grain"></div><div id="flash"></div><div id="stamp"></div>
-<div id="suspenseTxt"></div>
-<div id="bigMsg"><div id="bigTitle"></div><div id="bigSub"></div></div>
-</div>
+<div id="suspenseTxt"></div><div id="bigMsg"><div id="bigTitle"></div><div id="bigSub"></div></div></div>
 <div id="msg">Cargando...</div>
 <div class="helpRow">
 <button class="help" id="zoomBtn">🔍 Zoom · 5🪙</button>
@@ -107,81 +85,51 @@ button:active{transform:scale(.96)}button:disabled{opacity:.4}
 <div class="mainRow"><button id="fake">⬅ FAKE</button><button id="real">REAL ➡</button></div>
 <div class="hint">DESLIZA LA FOTO O TOCA UN BOTÓN</div>
 </div>
-<div id="loading">
-<div class="logo">REAL <span>O</span> FAKE?</div>
-<p>⏳ Cargando imágenes...</p>
-<div id="loadBarWrap"><div id="loadBar"></div></div>
-<p id="loadPct">0%</p>
-<p class="loadTip">Las imágenes fake se generan con IA en vivo, dame unos segundos 🤖</p>
-</div>
+<div id="loading"><div class="logo">REAL <span>O</span> FAKE?</div><p>⏳ Cargando imágenes...</p>
+<div id="loadBarWrap"><div id="loadBar"></div></div><p id="loadPct">0%</p>
+<p class="loadTip">Las imágenes fake se generan con IA en vivo, dame unos segundos 🤖</p></div>
 <script>setTimeout(function(){var l=document.getElementById("loading");if(l)l.style.display="none"},15000);</script>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
-<p>10 fotos. 5 reales, 5 hechas por IA.<br>15 segundos por foto. ¿Puedes?</p>
+<p>10 fotos. 5 reales, 5 hechas por IA.<br>Elige dificultad y a jugar. ¿Puedes?</p>
 <div class="rules">
 <div class="rule"><span>👈</span>Izquierda si es FAKE</div>
 <div class="rule"><span>👉</span>Derecha si es REAL</div>
 <div class="rule"><span>🔥</span>5 seguidas = combo x2 y menos tiempo</div>
 </div>
 <div id="chest"></div>
+<div class="diffRow">
+<button class="diffBtn" data-diff="facil" onclick="setDiff('facil')">😌 Fácil · 15s</button>
+<button class="diffBtn" data-diff="normal" onclick="setDiff('normal')">😤 Normal · 10s</button>
+<button class="diffBtn" data-diff="dificil" onclick="setDiff('dificil')">💀 Difícil · 7s</button>
+</div>
 <button class="bigBtn" id="playBtn" onclick="startGame(false)">▶ JUGAR</button>
 <button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button>
 <button class="bigBtn" id="endlessBtn" onclick="startGame('endless')">♾️ MODO INFINITO · 3 VIDAS</button>
 </div></div>
 <script>
-const REALES=[64,65,91,177,203,219,237,292,425,433,582,659,823,1015,1016,1018,1019,1036,1043,1044,1060,1062,1080,1084,15,28,42,49,60,96,110,122,164,180,188,201,211,217,230,243,260,274,306,326,360,392,429,453,493,514,550,573,599,619,650,670,704,737,766,797,838,870,902,921];
+const REALES=[64,65,91,106,110,122,164,177,180,183,188,195,203,211,219,237,240,259,274,292,306,312,326,342,360,365,376,392,402,425,429,433,452,473,493,514,530,550,582,593,611,659,674,683,823,1015,1016,1018,1019,1036,1043,1044,1060,1062,1080,1084];
 const FAKES=[
-["smiling+woman+in+cafe","La piel se ve demasiado perfecta, sin poros","personas"],
-["golden+retriever+puppy+park","El pelaje se funde con el pasto en los bordes","animales"],
-["old+man+with+hat+market","Las arrugas se ven pintadas, no reales","personas"],
-["cat+by+window","Los bigotes se cortan o se duplican","animales"],
-["horse+running+beach+sunset","Las patas se mezclan con el agua","animales"],
-["girl+with+freckles+smiling","Los dientes se ven todos iguales","personas"],
-["street+food+vendor+tacos","El texto del puesto no dice nada legible","comida"],
-["baby+elephant+playing+water","La trompa se deforma donde toca el agua","animales"],
-["couple+walking+paris","Las manos agarradas se funden entre sí","personas"],
-["surfer+riding+big+wave","La tabla se dobla raro con la ola","deporte"],
-["panda+eating+bamboo","Las garras se pierden entre el bambú","animales"],
-["husky+dog+snow","Los ojos no miran al mismo punto","animales"],
-["mountain+lake+cabin+reflection","El reflejo no coincide con la cabaña","lugares"],
-["cup+of+coffee+on+wooden+table","El vapor sale de un solo lado imposible","comida"],
-["red+vintage+car+street","Las llantas no son círculos perfectos","objetos"],
-["lighthouse+storm+waves","Las olas se repiten como patrón","lugares"],
-["desert+cactus+sunset","Las espinas no tienen sombra","lugares"],
-["breakfast+table+pancakes+fruit","La fruta se repite idéntica","comida"],
-["bicycle+against+colorful+wall","Los rayos de la rueda se cruzan mal","objetos"],
-["waterfall+in+jungle","El agua cae sin salpicar donde toca","lugares"],
-["hot+air+balloons+valley","Los globos lejanos no tienen canasta","lugares"],
-["snowy+forest+path","Las huellas en la nieve no siguen el camino","lugares"],
-["plate+of+ramen+restaurant","Los palillos se funden con los fideos","comida"],
-["castle+on+hill+fog","Las ventanas no están alineadas","lugares"],
-["woman+playing+guitar+street","Los dedos sobre las cuerdas se duplican","personas"],
-["boy+with+skateboard+park","Los pies no coinciden con la tabla","personas"],
-["owl+on+branch+night","Las plumas forman un patrón repetido","animales"],
-["fox+in+autumn+forest","La cola se mezcla con las hojas","animales"],
-["penguins+on+ice","Todos los pingüinos se parecen demasiado","animales"],
-["market+vegetables+colorful","Las verduras se repiten como copia","comida"],
-["burger+on+wooden+board","El queso cae sin gotear de verdad","comida"],
-["sushi+platter+restaurant","El arroz se ve como una sola masa","comida"],
-["old+library+with+ladders","Los libros no tienen títulos legibles","lugares"],
-["train+crossing+bridge+mountains","Las vías se tuercen al fondo","lugares"],
-["lighthouse+keeper+portrait","La barba se funde con el suéter","personas"],
-["dancer+in+red+dress+stage","La tela flota sin seguir el movimiento","personas"],
-["fisherman+boat+sunrise","La red se pierde contra el cielo","personas"],
-["deer+in+misty+forest","La cornamenta se ramifica raro","animales"],
-["parrot+on+branch+tropical","Las plumas de colores se mezclan sin borde","animales"],
-["vintage+camera+on+desk","Los botones no tienen números reales","objetos"],
-["bookshelf+with+plant+window","Las hojas se repiten idénticas","objetos"],
-["street+cafe+paris+morning","Las sillas tienen patas de más","lugares"],
-["volcano+erupting+night","La lava brilla sin iluminar el humo","lugares"],
-["astronaut+on+moon+surface","El reflejo del casco no muestra nada","personas"],
-["chef+plating+dish+kitchen","Las manos del chef se cruzan raro","comida"],
-["giraffe+savanna+sunset","Las manchas se repiten en el cuello","animales"],
-["old+phone+booth+london+rain","El letrero no se puede leer","lugares"],
-["kid+flying+kite+beach","El hilo del papalote desaparece","personas"]
-];
+["smiling+woman+in+cafe","Fíjate en las manos y los dientes"],["golden+retriever+puppy+park","Las patas y el pelaje se funden raro"],
+["old+man+with+hat+market","Los letreros del fondo salen borrosos"],["cat+by+window","Los bigotes y las patas delatan a la IA"],
+["horse+running+beach+sunset","Las patas en movimiento salen de más"],["girl+with+freckles+smiling","La piel se ve demasiado perfecta"],
+["street+food+vendor+tacos","El texto de los letreros no dice nada"],["baby+elephant+playing+water","La trompa y las patas se deforman"],
+["couple+walking+paris","Las manos entrelazadas son el clásico error"],["surfer+riding+big+wave","El agua y los dedos se mezclan"],
+["panda+eating+bamboo","Las garras agarrando el bambú fallan"],["husky+dog+snow","Los ojos y el pelaje se ven pintados"],
+["mountain+lake+cabin+reflection","El reflejo no coincide con la cabaña"],["cup+of+coffee+on+wooden+table","El vapor y la cuchara salen raros"],
+["red+vintage+car+street","Las placas y letras salen inventadas"],["lighthouse+storm+waves","Las olas se repiten como patrón"],
+["desert+cactus+sunset","Las sombras no cuadran con el sol"],["breakfast+table+pancakes+fruit","La fruta se funde entre sí"],
+["bicycle+against+colorful+wall","Los rayos de la bici no conectan"],["waterfall+in+jungle","El agua cae sin lógica"],
+["hot+air+balloons+valley","Las cuerdas de los globos desaparecen"],["snowy+forest+path","Las huellas en la nieve no tienen sentido"],
+["plate+of+ramen+restaurant","Los palillos y fideos se enredan raro"],["castle+on+hill+fog","Las ventanas salen desalineadas"],
+["man+playing+guitar+street","Los dedos en las cuerdas son el error clásico"],["woman+holding+umbrella+rain","El paraguas se funde con la mano"],
+["dog+catching+frisbee","Las patas en el aire salen torcidas"],["chef+cooking+flames+pan","Las manos cerca del fuego se deforman"],
+["kid+flying+kite+field","El hilo del papalote desaparece"],["owl+on+branch+night","Los ojos se ven demasiado simétricos"],
+["market+vegetables+stall","Las verduras se repiten idénticas"],["train+crossing+bridge+river","Las vías no conectan bien"],
+["woman+yoga+beach+sunrise","Los dedos de los pies fallan"],["penguins+on+ice","Las patas y picos se mezclan"],
+["bookshelf+old+library","Los títulos de los libros son garabatos"],["motorcycle+rider+desert+road","Las manos en el manubrio se funden"]];
 const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/800/1000",real:true}));
-const fakeUrl=(p,i)=>({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p[0]+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false,hint:p[1],cat:p[2]});
+const fakeUrl=(p,i)=>({url:"https://image.pollinations.ai/prompt/photorealistic+photo+of+"+p[0]+"?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false,hint:p[1]});
 const allFake=FAKES.slice(0,12).map(fakeUrl);
 const reserveFakes=FAKES.slice(12).map((p,i)=>fakeUrl(p,i+12));
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -193,83 +141,86 @@ function mezcla(a,rng){a=a.slice();rng=rng||Math.random;for(let i=a.length-1;i>0
 function seededRng(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 let realBag=mezcla(allReal),fakeBag=mezcla(allFake),queue=[];
 let done=0,total=10,p=0,score=0,racha=0,bestRacha=0,roundFails=0,isDaily=false,isEndless=false,lives=3,results=[];
+let difficulty=dbGet("diff")||"facil";
+const diffLabel={facil:"😌 Fácil",normal:"😤 Normal",dificil:"💀 Difícil"};
+function recordKey(){return "rScore_"+difficulty}
+function diffBase(){return difficulty==="facil"?15:difficulty==="normal"?10:7}
+const urlParams=new URLSearchParams(location.search);
+let challengeScore=parseInt(urlParams.get("reto"))||0;
+let challenger=urlParams.get("de")||"";
 let lock=false,ready=false,retries=0,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
 let timer=null,timeLeft=15,startedAt=0,phase="",advanceTimeout=null;
 let soundOn=dbGet("sound")!=="off";
-let record=parseInt(dbGet("rScore"))||0;
+let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt(dbGet("rScore"))||0:0);
 let coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
 let dayStreak=parseInt(dbGet("dayStreak"))||0;
 const $=id=>document.getElementById(id);
 const card=$("card"),photo=$("photo"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),spinner=$("spinner"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt"),bigMsg=$("bigMsg"),bigTitle=$("bigTitle"),bigSub=$("bigSub"),suspenseTxt=$("suspenseTxt");
 const playBtns=[$("fake"),$("real"),$("zoomBtn"),$("aiBtn"),$("skipBtn")];
 function setEnabled(on){playBtns.forEach(b=>b.disabled=!on)}
-function save(){dbSet("rScore",record);dbSet("coins",coins)}
+function save(){dbSet(recordKey(),record);dbSet("coins",coins)}
+function updateDiffUI(){document.querySelectorAll(".diffBtn").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty))}
+function setDiff(d){difficulty=d;dbSet("diff",d);record=parseInt(dbGet(recordKey()))||(d==="facil"?parseInt(dbGet("rScore"))||0:0);updateDiffUI();updateScore()}
 function beep(f,d){if(!soundOn)return;try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=f;o.connect(g);g.connect(audio.destination);g.gain.setValueAtTime(.18,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+(d||.12));o.start();o.stop(audio.currentTime+(d||.12))}catch(e){}}
 function soundOk(){beep(660);setTimeout(()=>beep(880),90);setTimeout(()=>beep(1320),180)}
 function soundBad(){beep(160,.3);setTimeout(()=>beep(120,.35),120)}
-function drumroll(){for(let i=0;i<10;i++){setTimeout(()=>beep(180+i*35,.05),i*(130-i*8))}}
+function drumroll(){for(let i=0;i<10;i++)setTimeout(()=>beep(180+i*35,.05),i*(130-i*8))}
 $("soundBtn").textContent=soundOn?"🔊":"🔇";
 $("soundBtn").onclick=function(){soundOn=!soundOn;dbSet("sound",soundOn?"on":"off");this.textContent=soundOn?"🔊":"🔇";if(soundOn)soundOk()};
 function confetti(){for(let i=0;i<28;i++){const s=document.createElement("div");s.className="confetti";s.textContent=azar(["🎉","⭐","🔥","🪙"]);s.style.left=Math.random()*100+"vw";s.style.top="-40px";document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}}
 function floatCoin(txt){const s=document.createElement("div");s.className="coinFloat";s.textContent=txt;const r=card.getBoundingClientRect();s.style.left=(r.left+r.width/2-40)+"px";s.style.top=(r.top+90)+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
-function take(bag,all,n){if(bag.length<n){mezcla(all).forEach(x=>{if(bag.indexOf(x)===-1)bag.push(x)})}return bag.splice(0,n)}
+function take(bag,all,n){if(bag.length<n)mezcla(all).forEach(x=>{if(bag.indexOf(x)===-1)bag.push(x)});return bag.splice(0,n)}
 function updateScore(){
  $("stPoints").textContent=score;$("stRecord").textContent=record;
  $("stCoins").textContent="🪙 "+coins;$("stStreak").textContent="🔥 "+(dayStreak||1);
  $("stProgress").textContent=isEndless?done+" · "+"❤️".repeat(Math.max(0,lives)):done+"/"+total;
- bar.style.width=isEndless?(done%10)/10*100:(total?done/total*100:0)+"%";save();
+ bar.style.width=isEndless?(done%10)*10+"%":(total?done/total*100:0)+"%";save();
 }
 function comboMult(){return Math.min(4,1+Math.floor(racha/5))}
-function roundTime(){return Math.max(5,15-Math.floor(racha/5)*2.5)}
+function roundTime(){const baja=difficulty==="facil"?2.5:difficulty==="normal"?1.5:1;const piso=difficulty==="facil"?5:difficulty==="normal"?4:3.5;return Math.max(piso,diffBase()-Math.floor(racha/5)*baja)}
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
 function startTimer(){
  stopTimer();timeLeft=roundTime();startedAt=Date.now();
  timerBar.style.width="100%";timerBar.style.background="#34c759";timerTxt.textContent="⏱ "+Math.ceil(timeLeft);
  timer=setInterval(()=>{
-  timeLeft-=0.1;
-  timerBar.style.width=Math.max(0,timeLeft/roundTime()*100)+"%";
+  timeLeft-=0.1;timerBar.style.width=Math.max(0,timeLeft/roundTime()*100)+"%";
   timerTxt.textContent="⏱ "+Math.ceil(Math.max(0,timeLeft));
   if(timeLeft<=5){timerBar.style.background="#E50914";if(Math.abs(timeLeft-Math.round(timeLeft))<0.05)beep(980,.05)}
   else if(timeLeft<=8)timerBar.style.background="#ffcc00";
   if(timeLeft<=0){stopTimer();timeout()}
  },100);
 }
-function refillQueue(){
- queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));
- total=done+queue.length;
-}
+function refill(){queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));total=done+queue.length}
 function startGame(mode){
- isDaily=mode===true;isEndless=mode==="endless";lives=3;
- overlay.style.display="none";
+ isDaily=mode===true;isEndless=mode==="endless";lives=3;lock=false;overlay.style.display="none";
  done=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;results=[];
- if(isDaily){
-  const rng=seededRng("reto-"+new Date().toDateString());
-  queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);
-  total=queue.length;
- }else refillQueue();
+ if(isDaily){const rng=seededRng("reto-"+new Date().toDateString());queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);total=queue.length}
+ else refill();
  show();
 }
-function gridText(){
- let s="";
- results.forEach((r,i)=>{s+=r;if((i+1)%10===0&&i<results.length-1)s+="\n"});
- return s;
-}
 async function shareResult(btn){
- const text="🎭 REAL O FAKE?"+(isDaily?" 📅 Reto diario":isEndless?" ♾️ Modo infinito":"")+"\n"+gridText()+"\n"+p+"/"+done+" · "+score+" puntos · 🔥 racha de "+bestRacha+"\n¿Tú puedes? "+location.href;
- if(navigator.share){try{await navigator.share({title:"REAL O FAKE?",text:text,url:location.href})}catch(e){}}
+ let myName=dbGet("playerName");
+ if(!myName){myName=prompt("¿Cómo te llamas? Para que sepan quién los retó 😎")||"";if(myName)dbSet("playerName",myName)}
+ const link=location.origin+location.pathname+"?reto="+score+(myName?"&de="+encodeURIComponent(myName):"");
+ const grid=results.map((r,i)=>(i>0&&i%10===0?"\n":"")+r).join("");
+ const text="🎭 REAL O FAKE? · "+diffLabel[difficulty]+(isDaily?" 📅 Reto diario":isEndless?" ♾️ Infinito":"")+"\n"+grid+"\n"+p+"/"+total+" · "+score+" puntos · 🔥 racha de "+bestRacha+"\n⚔️ Te reto a superar mi puntaje: "+link;
+ if(navigator.share){try{await navigator.share({title:"REAL O FAKE?",text:text,url:link})}catch(e){}}
  else{try{await navigator.clipboard.writeText(text);btn.textContent="✅ ¡Copiado!"}catch(e){prompt("Copia tu resultado:",text)}}
 }
+function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data-diff="facil" onclick="setDiff(\'facil\')">😌 Fácil · 15s</button><button class="diffBtn" data-diff="normal" onclick="setDiff(\'normal\')">😤 Normal · 10s</button><button class="diffBtn" data-diff="dificil" onclick="setDiff(\'dificil\')">💀 Difícil · 7s</button></div>'}
 function endRound(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="0";
  spinner.style.display="none";setEnabled(false);ready=false;phase="";
  const bonus=(!isEndless&&roundFails===0)?5:0;coins+=bonus;
  if(isDaily){dbSet("dailyDate",new Date().toDateString());dbSet("dailyScore",p)}
  const acc=done?p/done:0;
- const grade=acc===1?"S":acc>=.8?"A":acc>=.6?"B":acc>=.4?"C":"D";
- const title=isEndless?(p>=25?"¡Leyenda! La IA te teme":p>=15?"¡Imparable, crack!":p>=8?"Nada mal, ojo entrenado":"Cabeza de chorlito nivel experto"):(p===10?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
- $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+gridText().replace(/\n/g,"<br>")+'</div><p>'+(isDaily?"📅 Reto diario<br>":isEndless?"♾️ Modo infinito<br>":"")+'Aciertos: <b>'+p+"/"+done+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p><button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO · 3 VIDAS</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Compartir mi resultado</button>';
- overlay.style.display="flex";
- if(acc>=.8)confetti();
+ const grade=isEndless?(acc>=.9&&p>=15?"S":acc>=.8?"A":acc>=.65?"B":acc>=.5?"C":"D"):(p===total?"S":p>=8?"A":p>=6?"B":p>=4?"C":"D");
+ const title=isEndless?"♾️ Aguantaste "+done+" fotos":(p===total?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
+ const challengeMsg=challengeScore?(score>challengeScore?"<br>⚔️ ¡Le ganaste al reto de "+challengeScore+" puntos! 🏆":"<br>⚔️ El reto era "+challengeScore+"... te faltaron "+(challengeScore-score+1)+" puntos 😬"):"";
+ const grid=results.map((r,i)=>(i>0&&i%10===0?"<br>":"")+r).join("");
+ $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+total+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Retar a un amigo</button>';
+ overlay.style.display="flex";updateDiffUI();
+ if(grade==="S"||grade==="A")confetti();
  updateScore();
 }
 function show(){
@@ -281,27 +232,24 @@ function show(){
  $("zoomBtn").classList.remove("used");$("aiBtn").classList.remove("used");
  card.style.transition="transform .35s";card.style.transform="";
  if(isEndless&&lives<=0){endRound();return}
- if(!queue.length){
-  if(isEndless){refillQueue()}
-  else{endRound();return}
- }
+ if(!queue.length){if(isEndless)refill();else{endRound();return}}
  spinner.style.display="block";setEnabled(false);msg.textContent="⏳ Cargando imagen...";
  photo.onload=function(){
+  if(!queue.length)return;
   if(!queue[0].real&&photo.naturalWidth>photo.naturalHeight){
    const bad=queue.shift();bad.tried=(bad.tried||0)+1;
-   if(bad.tried<3)queue.push(bad);else if(!isEndless)total--;
+   if(bad.tried<3)queue.push(bad);else total--;
    msg.textContent="⏳ Generando imagen fake...";show();return;
   }
   ready=true;spinner.style.display="none";photo.classList.add("loaded");setEnabled(true);msg.textContent="¿REAL o FAKE?";startTimer();
  };
  photo.onerror=function(){
-  retries++;
-  if(retries<2){photo.src=queue[0].url+(queue[0].url.indexOf("?")>-1?"&":"?")+"retry="+retries}
+  if(!queue.length)return;retries++;
+  if(retries<2)photo.src=queue[0].url+"&retry="+retries;
   else{const bad=queue.shift();const rep=take(bad.real?realBag:fakeBag,bad.real?allReal:allFake,1)[0];
-  if(rep&&rep.url!==bad.url)queue.unshift(rep);else if(!isEndless)total--;show()}
+  if(rep&&rep.url!==bad.url)queue.unshift(rep);else total--;show()}
  };
- photo.src=queue[0].url;
- updateScore();
+ photo.src=queue[0].url;updateScore();
 }
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
 $("zoomBtn").onclick=function(){
@@ -312,6 +260,7 @@ $("zoomBtn").onclick=function(){
  msg.textContent="🔍 Busca el detalle... ¡el reloj sigue!";
 };
 $("aiBtn").onclick=function(){
+ if(difficulty==="dificil"){msg.textContent="💀 En Difícil no hay ayuda, cabeza de chorlito";soundBad();return}
  if(!ready||lock||aiUsed||!queue.length)return;
  if(!spend(15))return;aiUsed=true;this.classList.add("used");
  const guess=Math.random()<.9?queue[0].real:!queue[0].real;
@@ -331,68 +280,52 @@ function advance(){
 }
 card.addEventListener("click",()=>{if(phase==="reveal")advance()});
 function reveal(item,correct,title,sub,wait){
- phase="reveal";
- card.classList.remove("suspense");suspenseTxt.className="";
+ phase="reveal";card.classList.remove("suspense");suspenseTxt.className="";
  showStamp(item.real);
  flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
- bigTitle.textContent=title;
- bigTitle.style.color=correct?"#34c759":"#ff2a33";
- bigSub.textContent=sub;
- bigMsg.className="show";
- msg.textContent="Toca la foto para seguir";
- updateScore();
+ bigTitle.textContent=title;bigTitle.style.color=correct?"#34c759":"#ff2a33";
+ bigSub.textContent=sub;bigMsg.className="show";
+ msg.textContent="Toca la foto para seguir";updateScore();
  advanceTimeout=setTimeout(advance,wait);
 }
 function suspense(item,choice,correct,title,sub,wait){
- phase="suspense";
- card.style.transition="transform .25s";card.style.transform="";
+ phase="suspense";card.style.transition="transform .25s";card.style.transform="";
  stamp.style.opacity=0;
  suspenseTxt.textContent=choice===null?"⏰":(choice?"¿REAL...?":"¿FAKE...?");
- suspenseTxt.className="show";
- card.classList.add("suspense");
+ suspenseTxt.className="show";card.classList.add("suspense");
  msg.textContent=choice===null?"Se acabó el tiempo...":"¿Acertaste... o no?";
- drumroll();
- if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
+ drumroll();if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
  setTimeout(()=>reveal(item,correct,title,sub,wait),1200);
 }
-function hintText(item){
- return (!item.real&&item.hint)?"👀 "+item.hint:"";
-}
+function hintTxt(item){return (!item.real&&item.hint)?"👀 "+item.hint:""}
 function timeout(){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
- const item=queue.shift();
- racha=0;roundFails++;done++;results.push("🟨");
+ const item=queue.shift();racha=0;roundFails++;done++;results.push("🟨");
  if(isEndless)lives--;
  setTimeout(()=>soundBad(),1200);
- suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",hintText(item),2600);
+ suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",hintTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):""),2600);
 }
 function answer(v){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);stopTimer();
- const fast=(Date.now()-startedAt)<5000;
- const item=queue.shift();
- const correct=v===item.real;
+ const fast=(Date.now()-startedAt)<diffBase()*350;
+ const item=queue.shift();const correct=v===item.real;
  let title,sub,wait;
  if(correct){
   p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;results.push("🟩");coins+=fast?2:1;
   const pts=(100+(fast?50:0))*comboMult();score+=pts;
   title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
-  sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙");
-  if(hintText(item))sub+="\n"+hintText(item);
+  sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙")+(hintTxt(item)?" · "+hintTxt(item):"");
   wait=2100;
   setTimeout(()=>{soundOk();floatCoin("+"+pts);if(navigator.vibrate)navigator.vibrate(60);if(racha%5===0)confetti()},1200);
  }else{
-  racha=0;roundFails++;done++;results.push("🟥");
-  if(isEndless)lives--;
-  title=azar(mal);
-  sub=hintText(item);
-  wait=2800;
+  racha=0;roundFails++;done++;results.push("🟥");if(isEndless)lives--;
+  title=azar(mal);sub=hintTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):"");wait=2800;
   setTimeout(()=>{soundBad();if(navigator.vibrate)navigator.vibrate([90,50,90])},1200);
  }
  if(score>record)record=score;
  suspense(item,v,correct,title,sub,wait);
 }
-$("fake").onclick=()=>answer(false);
-$("real").onclick=()=>answer(true);
+$("fake").onclick=()=>answer(false);$("real").onclick=()=>answer(true);
 let startX=0,dragging=false;
 card.addEventListener("touchstart",e=>{if(!ready||lock)return;dragging=true;startX=e.touches[0].clientX;card.style.transition="none"},{passive:true});
 card.addEventListener("touchmove",e=>{if(!dragging||lock)return;const d=e.touches[0].clientX-startX;card.style.transform="translateX("+d+"px) rotate("+(d/15)+"deg)";if(Math.abs(d)>25)showStamp(d>0,Math.min(1,Math.abs(d)/110))},{passive:true});
@@ -405,47 +338,36 @@ if(dbGet("lastDay")!==today){
  chestText="🎁 ¡Cofre diario! +20🪙 · 🔥 "+dayStreak+" día(s)";
 }
 if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy: "+dbGet("dailyScore")+"/10";
+if(challengeScore)chestText+=(chestText?"<br>":"")+"⚔️ "+(challenger||"Alguien")+" te retó con "+challengeScore+" puntos. ¿Puedes superarlo?";
 $("chest").innerHTML=chestText;
-updateScore();setEnabled(false);
-const loadReals=mezcla([...allReal]),loadFakes=mezcla([...allFake]);
-const loadList=[];
+updateDiffUI();updateScore();setEnabled(false);
+const loadReals=mezcla(allReal),loadFakes=mezcla(allFake),loadList=[];
 for(let i=0;i<8;i++){loadList.push(loadReals[i]);loadList.push(loadFakes[i])}
-let loadDone=0,loadFinished=false;
-const loadStart=Date.now();
+let loadDone=0,loadFinished=false;const loadStart=Date.now();
 function finishLoad(){
  if(loadFinished)return;loadFinished=true;
  $("loadBar").style.width="100%";$("loadPct").textContent="100%";
  const wait=Math.max(0,2500-(Date.now()-loadStart));
- setTimeout(function(){
-  const l=$("loading");l.style.transition="opacity .4s";l.style.opacity="0";
-  setTimeout(function(){l.style.display="none"},400);
- },wait);
+ setTimeout(()=>{const l=$("loading");l.style.transition="opacity .4s";l.style.opacity="0";setTimeout(()=>l.style.display="none",400)},wait);
 }
 function loadNext(){
  if(loadFinished)return;
  if(loadDone>=loadList.length||Date.now()-loadStart>30000){finishLoad();return}
  const pct=Math.round(loadDone/loadList.length*100);
  $("loadBar").style.width=pct+"%";$("loadPct").textContent=pct+"%";
- const item=loadList[loadDone];
  const img=new Image();let moved=false;
- const step=function(){if(moved)return;moved=true;loadDone++;loadNext()};
- img.onload=step;img.onerror=step;
- setTimeout(step,10000);
- img.src=item.url;
+ const step=()=>{if(moved)return;moved=true;loadDone++;loadNext()};
+ img.onload=step;img.onerror=step;setTimeout(step,10000);img.src=loadList[loadDone].url;
 }
 loadNext();
 let warmIndex=0;
 function warmNext(){
  if(warmIndex>=reserveFakes.length)return;
  if(queue.length&&ready){setTimeout(warmNext,15000);return}
- const item=reserveFakes[warmIndex];
- const img=new Image();
- img.onload=function(){
-  if(img.naturalWidth<img.naturalHeight){allFake.push(item);fakeBag.push(item);warmIndex++}
-  setTimeout(warmNext,50000);
- };
- img.onerror=function(){setTimeout(warmNext,50000)};
+ const item=reserveFakes[warmIndex];const img=new Image();
+ img.onload=function(){if(img.naturalWidth<img.naturalHeight){allFake.push(item);fakeBag.push(item);warmIndex++}setTimeout(warmNext,45000)};
+ img.onerror=function(){setTimeout(warmNext,45000)};
  img.src=item.url;
 }
-setTimeout(warmNext,50000);
+setTimeout(warmNext,45000);
 </script></body></html>
