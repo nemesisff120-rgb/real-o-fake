@@ -2,9 +2,9 @@
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>REAL O FAKE?</title>
-<meta name="description" content="¿Puedes distinguir una foto real de una generada por IA?">
+<meta name="description" content="¿Esto existe o te lo inventó la IA?">
 <meta property="og:title" content="REAL O FAKE? 🎭">
-<meta property="og:description" content="10 fotos. 5 reales, 5 hechas por IA. ¿Puedes distinguirlas?">
+<meta property="og:description" content="¿Esto existe o te lo inventó la IA?">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://picsum.photos/id/1080/1200/630">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,9 +23,9 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #timerBar{height:100%;width:100%;background:#34c759}#timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
 #card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:#111;touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px}
 #card.suspense{animation:shake .12s infinite}@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
-#card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0;filter:saturate(.88) contrast(1.03) brightness(.97) blur(.5px)}
+#card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0;filter:saturate(.95) contrast(1.04) brightness(.99)}
 #card img.loaded{opacity:1}
-#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.13;mix-blend-mode:overlay;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px}
+#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
 #spinner{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid rgba(255,255,255,.2);border-top-color:#E50914;border-radius:50%;animation:spin .8s linear infinite;z-index:2}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -33,7 +33,7 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #stamp.show{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}
 #bigMsg{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);opacity:0;transition:opacity .2s;pointer-events:none}
 #bigMsg.show{opacity:1}#bigTitle{font-family:'Bebas Neue',Arial;font-size:46px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000}
-#bigSub{font-size:15px;font-weight:800;color:#e5e5e5;margin-top:6px}
+#bigSub{font-size:15px;font-weight:800;color:#e5e5e5;margin-top:6px;line-height:1.45}
 #suspenseTxt{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Arial;font-size:84px;letter-spacing:4px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s;pointer-events:none;text-shadow:0 0 40px rgba(229,9,20,.8)}
 #suspenseTxt.show{opacity:1;animation:pulse .4s infinite alternate}@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .coinFloat{position:fixed;z-index:9;font-weight:900;font-size:24px;color:#ffcc00;animation:floatUp 1s forwards;pointer-events:none}
@@ -87,15 +87,15 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 </div>
 <div id="loading"><div class="logo">REAL <span>O</span> FAKE?</div><p>⏳ Cargando imágenes...</p>
 <div id="loadBarWrap"><div id="loadBar"></div></div><p id="loadPct">0%</p>
-<p class="loadTip">Las imágenes fake se generan con IA en vivo, dame unos segundos 🤖</p></div>
+<p class="loadTip">¿Esto existe o te lo inventó la IA? 🤖</p></div>
 <script>setTimeout(function(){var l=document.getElementById("loading");if(l)l.style.display="none"},15000);</script>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
-<p>10 fotos. 5 reales, 5 hechas por IA.<br>Elige dificultad y a jugar. ¿Puedes?</p>
+<p>¿Esto existe o te lo inventó la IA?<br>10 fotos. 5 reales, 5 inventadas.</p>
 <div class="rules">
 <div class="rule"><span>👈</span>Izquierda si es FAKE</div>
 <div class="rule"><span>👉</span>Derecha si es REAL</div>
-<div class="rule"><span>🔥</span>5 seguidas = combo x2 y menos tiempo</div>
+<div class="rule"><span>💡</span>Al revelar te decimos qué es</div>
 </div>
 <div id="chest"></div>
 <div class="diffRow">
@@ -110,37 +110,38 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <script>
 const REALES=[64,65,91,106,110,122,164,177,180,183,188,195,203,211,219,237,240,259,274,292,306,312,326,342,360,365,376,392,402,425,429,433,452,473,493,514,530,550,582,593,611,659,674,683,823,1015,1016,1018,1019,1036,1043,1044,1060,1062,1080,1084];
 const FAKES=[
-["mountain+lake+at+dawn","El reflejo no coincide con la montaña"],["forest+path+fog+morning","Los árboles se repiten como patrón"],
-["city+street+old+buildings","Los letreros salen con letras inventadas"],["coffee+cup+wooden+table+window","El vapor sale raro"],
-["dog+running+in+park+wide","Las patas en movimiento se deforman"],["beach+with+umbrellas+people+far","La gente de lejos se funde"],
-["market+stall+vegetables","Las verduras se repiten idénticas"],["red+vintage+car+parked+street","La placa trae letras inventadas"],
-["lighthouse+coast+waves","Las olas se repiten igualitas"],["desert+road+cactus","Las sombras no cuadran con el sol"],
-["waterfall+jungle+rocks","El agua cae sin lógica"],["hot+air+balloons+valley+sunrise","Las cuerdas desaparecen"],
-["snowy+forest+trail","Las huellas no tienen sentido"],["castle+on+hill+fog","Las ventanas salen desalineadas"],
-["bicycle+leaning+colorful+wall","Los rayos de la bici no conectan"],["train+crossing+bridge+river","Las vías no conectan bien"],
-["bookshelf+old+library","Los títulos son garabatos"],["harbor+boats+sunset","Los reflejos en el agua fallan"],
-["cabin+in+woods+winter","El humo de la chimenea sale raro"],["street+food+stall+night","El texto del menú no dice nada"],
-["horse+field+fence+distance","Las patas se ven de más"],["cat+sitting+on+roof+tiles","La cola y las patas se funden"],
-["plate+of+tacos+table","La comida se funde entre sí"],["old+town+alley+lamps","Las piedras del piso se repiten"],
-["surfer+wave+seen+from+shore","El agua se mezcla con la tabla"],["panda+zoo+enclosure+wide","Las garras se deforman"],
-["campfire+tent+night+stars","Las estrellas se ven pintadas"],["windmill+field+tulips","Las flores se repiten idénticas"],
-["bridge+over+river+city","Los cables no conectan"],["breakfast+table+by+window","La fruta se funde"],
-["owl+on+branch+forest","Los ojos demasiado simétricos"],["motorcycle+parked+desert+road","Las ruedas salen torcidas"],
-["greenhouse+plants+sunlight","Las hojas se mezclan raro"],["fishing+boat+on+lake+mist","El reflejo del bote falla"],
-["vintage+camera+on+desk","Los botones y letras salen inventados"],["autumn+park+bench+leaves","Las hojas se repiten como patrón"]];
-const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/800/1000",real:true}));
-const fakeUrl=(p,i)=>({url:"https://image.pollinations.ai/prompt/candid+smartphone+photo+of+"+p[0]+"+wide+shot+full+bleed+no+border+no+frame+natural+light+muted+colors+film+grain+imperfect+composition?width=800&height=1000&seed="+(i+7)+"&nologo=true",real:false,hint:p[1]});
-const allFake=FAKES.slice(0,12).map(fakeUrl);
-const reserveFakes=FAKES.slice(12).map((p,i)=>fakeUrl(p,i+12));
+["Lago de montaña","El reflejo no coincide con la montaña"],["Bosque con neblina","Los árboles se repiten como patrón"],
+["Calle de ciudad","Los letreros traen letras inventadas"],["Café en mesa","El vapor sale raro"],
+["Perro corriendo","Las patas en movimiento se deforman"],["Playa con sombrillas","La gente de lejos se funde"],
+["Puesto de mercado","Las verduras se repiten idénticas"],["Carro rojo vintage","La placa trae letras inventadas"],
+["Faro en la costa","Las olas se repiten igualitas"],["Carretera en desierto","Las sombras no cuadran con el sol"],
+["Ave inventada","Esa ave no existe, ninguna especie se ve así"],["Auto inventado","Ese modelo no lo vende ninguna marca"],
+["Flor inventada","Esa flor no existe"],["Animalito inventado","Ese animal no existe"],
+["Moto futurista","Esa moto no existe, es diseño de IA"],["Pez inventado","Ese pez no existe"],
+["Tenis inventados","Esos tenis no son de ninguna marca"],["Fruta en espiral","Esa fruta no existe"],
+["Casa futurista","Esa casa no existe, es diseño de IA"],["Perro robot","Ese perro robot no existe"],
+["Insecto inventado","Ese insecto no existe"],["Platillo inventado","Ese platillo no existe en ningún menú"],
+["Celular transparente","Ese celular no existe"],["Instrumento inventado","Ese instrumento no existe"],
+["Árbol imposible","Ese árbol no existe"],["Reloj inventado","Ese reloj no es de ninguna marca"],
+["Yate futurista","Ese yate no existe, es diseño de IA"],["Avión doble fuselaje","Ese modelo de avión no existe"],
+["Silla imposible","Esa silla no existe, es diseño de IA"],["Hongos inventados","Esos hongos no existen"],
+["Pajarito común","Fíjate en las patas y las plumas de la cola"],["Sedán gris","Ese modelo no lo vende ninguna marca"],
+["Gato naranja","Los bigotes y las patas delatan a la IA"],["Golden en el parque","Las patas y el pelaje se funden raro"],
+["Panadería","Los panes se repiten idénticos"],["Cabaña en el lago","El reflejo no coincide con la cabaña"],
+["Senderista de espaldas","Las correas de la mochila se funden"],["Bici en la pared","Los rayos y la cadena no conectan bien"],
+["Plato de tacos","Los ingredientes se funden entre sí"],["Librería","Los títulos de los libros son garabatos"]];
+const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/1000/1250",real:true,nombre:"Foto real",dato:""}));
+const allFake=FAKES.map((p,i)=>({url:"fakes/"+(i+1)+".jpg",real:false,nombre:p[0],dato:p[1]}));
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const dbSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const bien=["¡EXCELENTE!","¡ESA VISTA, ÁGUILA!","¡NI LA IA TE ENGAÑA!","¡CORRECTO, CRACK!","¡ESOOO!"];
 const mal=["¡CABEZA DE CHORLITO!","¡TE LA CREÍSTE!","¡LA IA 1, TÚ 0!","¡TE VIERON LA CARA!","¡AY, CASI!"];
 const azar=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function mezcla(a,rng){a=a.slice();rng=rng||Math.random;for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
 function seededRng(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return function(){h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
 let realBag=mezcla(allReal),fakeBag=mezcla(allFake),queue=[];
-let done=0,total=10,p=0,score=0,racha=0,bestRacha=0,roundFails=0,isDaily=false,isEndless=false,lives=3,results=[];
+let done=0,answered=0,total=10,p=0,score=0,racha=0,bestRacha=0,roundFails=0,isDaily=false,isEndless=false,lives=3,results=[];
 let difficulty=dbGet("diff")||"facil";
 const diffLabel={facil:"😌 Fácil",normal:"😤 Normal",dificil:"💀 Difícil"};
 function recordKey(){return "rScore_"+difficulty}
@@ -149,7 +150,7 @@ const urlParams=new URLSearchParams(location.search);
 let challengeScore=parseInt(urlParams.get("reto"))||0;
 let challenger=urlParams.get("de")||"";
 let lock=false,ready=false,retries=0,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
-let timer=null,timeLeft=15,startedAt=0,phase="",advanceTimeout=null;
+let timer=null,timeLeft=15,timerTotal=15,timerEnd=0,startedAt=0,phase="",advanceTimeout=null;
 let soundOn=dbGet("sound")!=="off";
 let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt(dbGet("rScore"))||0:0);
 let coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
@@ -180,12 +181,13 @@ function comboMult(){return Math.min(4,1+Math.floor(racha/5))}
 function roundTime(){const baja=difficulty==="facil"?2.5:difficulty==="normal"?1.5:1;const piso=difficulty==="facil"?5:difficulty==="normal"?4:3.5;return Math.max(piso,diffBase()-Math.floor(racha/5)*baja)}
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
 function startTimer(){
- stopTimer();timeLeft=roundTime();startedAt=Date.now();
+ stopTimer();timerTotal=roundTime();timeLeft=timerTotal;startedAt=Date.now();timerEnd=startedAt+timerTotal*1000;
  timerBar.style.width="100%";timerBar.style.background="#34c759";timerTxt.textContent="⏱ "+Math.ceil(timeLeft);
  timer=setInterval(()=>{
-  timeLeft-=0.1;timerBar.style.width=Math.max(0,timeLeft/roundTime()*100)+"%";
+  timeLeft=(timerEnd-Date.now())/1000;
+  timerBar.style.width=Math.max(0,timeLeft/timerTotal*100)+"%";
   timerTxt.textContent="⏱ "+Math.ceil(Math.max(0,timeLeft));
-  if(timeLeft<=5){timerBar.style.background="#E50914";if(Math.abs(timeLeft-Math.round(timeLeft))<0.05)beep(980,.05)}
+  if(timeLeft<=5){timerBar.style.background="#E50914";if(Math.abs(timeLeft-Math.round(timeLeft))<0.06)beep(980,.05)}
   else if(timeLeft<=8)timerBar.style.background="#ffcc00";
   if(timeLeft<=0){stopTimer();timeout()}
  },100);
@@ -193,7 +195,7 @@ function startTimer(){
 function refill(){queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));total=done+queue.length}
 function startGame(mode){
  isDaily=mode===true;isEndless=mode==="endless";lives=3;lock=false;overlay.style.display="none";
- done=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;results=[];
+ done=0;answered=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;results=[];
  if(isDaily){const rng=seededRng("reto-"+new Date().toDateString());queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);total=queue.length}
  else refill();
  show();
@@ -203,7 +205,7 @@ async function shareResult(btn){
  if(!myName){myName=prompt("¿Cómo te llamas? Para que sepan quién los retó 😎")||"";if(myName)dbSet("playerName",myName)}
  const link=location.origin+location.pathname+"?reto="+score+(myName?"&de="+encodeURIComponent(myName):"");
  const grid=results.map((r,i)=>(i>0&&i%10===0?"\n":"")+r).join("");
- const text="🎭 REAL O FAKE? · "+diffLabel[difficulty]+(isDaily?" 📅 Reto diario":isEndless?" ♾️ Infinito":"")+"\n"+grid+"\n"+p+"/"+total+" · "+score+" puntos · 🔥 racha de "+bestRacha+"\n⚔️ Te reto a superar mi puntaje: "+link;
+ const text="🎭 REAL O FAKE? · "+diffLabel[difficulty]+(isDaily?" 📅 Reto diario":isEndless?" ♾️ Infinito":"")+"\n"+grid+"\n"+p+"/"+(isEndless?answered:total)+" · "+score+" puntos · 🔥 racha de "+bestRacha+"\n⚔️ Te reto a superar mi puntaje: "+link;
  if(navigator.share){try{await navigator.share({title:"REAL O FAKE?",text:text,url:link})}catch(e){}}
  else{try{await navigator.clipboard.writeText(text);btn.textContent="✅ ¡Copiado!"}catch(e){prompt("Copia tu resultado:",text)}}
 }
@@ -211,14 +213,14 @@ function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data
 function endRound(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="0";
  spinner.style.display="none";setEnabled(false);ready=false;phase="";
- const bonus=(!isEndless&&roundFails===0)?5:0;coins+=bonus;
- if(isDaily){dbSet("dailyDate",new Date().toDateString());dbSet("dailyScore",p)}
- const acc=done?p/done:0;
+ const bonus=(!isEndless&&roundFails===0&&answered===total)?5:0;coins+=bonus;
+ if(isDaily&&dbGet("dailyDate")!==new Date().toDateString()){dbSet("dailyDate",new Date().toDateString());dbSet("dailyScore",p)}
+ const acc=answered?p/answered:0;
  const grade=isEndless?(acc>=.9&&p>=15?"S":acc>=.8?"A":acc>=.65?"B":acc>=.5?"C":"D"):(p===total?"S":p>=8?"A":p>=6?"B":p>=4?"C":"D");
  const title=isEndless?"♾️ Aguantaste "+done+" fotos":(p===total?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
  const challengeMsg=challengeScore?(score>challengeScore?"<br>⚔️ ¡Le ganaste al reto de "+challengeScore+" puntos! 🏆":"<br>⚔️ El reto era "+challengeScore+"... te faltaron "+(challengeScore-score+1)+" puntos 😬"):"";
  const grid=results.map((r,i)=>(i>0&&i%10===0?"<br>":"")+r).join("");
- $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+total+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Retar a un amigo</button>';
+ $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+(isEndless?answered:total)+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Retar a un amigo</button>';
  overlay.style.display="flex";updateDiffUI();
  if(grade==="S"||grade==="A")confetti();
  updateScore();
@@ -228,24 +230,18 @@ function show(){
  stamp.className="";stamp.style.opacity=0;bigMsg.className="";suspenseTxt.className="";
  card.classList.remove("suspense");phase="";
  zoomed=false;zoomPaid=false;aiUsed=false;retries=0;ready=false;
- photo.style.transform="scale(1.18)";photo.classList.remove("loaded");flash.style.opacity=0;
+ photo.style.transform="scale(1.02)";photo.classList.remove("loaded");flash.style.opacity=0;
  $("zoomBtn").classList.remove("used");$("aiBtn").classList.remove("used");
  card.style.transition="transform .35s";card.style.transform="";
  if(isEndless&&lives<=0){endRound();return}
  if(!queue.length){if(isEndless)refill();else{endRound();return}}
  spinner.style.display="block";setEnabled(false);msg.textContent="⏳ Cargando imagen...";
  photo.onload=function(){
-  if(!queue.length)return;
-  if(!queue[0].real&&photo.naturalWidth>photo.naturalHeight){
-   const bad=queue.shift();bad.tried=(bad.tried||0)+1;
-   if(bad.tried<3)queue.push(bad);else total--;
-   msg.textContent="⏳ Generando imagen fake...";show();return;
-  }
   ready=true;spinner.style.display="none";photo.classList.add("loaded");setEnabled(true);msg.textContent="¿REAL o FAKE?";startTimer();
  };
  photo.onerror=function(){
   if(!queue.length)return;retries++;
-  if(retries<2)photo.src=queue[0].url+"&retry="+retries;
+  if(retries<2)photo.src=queue[0].url+(queue[0].url.includes("?")?"&":"?")+"retry="+retries;
   else{const bad=queue.shift();const rep=take(bad.real?realBag:fakeBag,bad.real?allReal:allFake,1)[0];
   if(rep&&rep.url!==bad.url)queue.unshift(rep);else total--;show()}
  };
@@ -254,16 +250,16 @@ function show(){
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
 $("zoomBtn").onclick=function(){
  if(!ready||lock||!queue.length)return;
- if(zoomed){zoomed=false;photo.style.transform="scale(1.18)";msg.textContent="¿REAL o FAKE?";return}
+ if(zoomed){zoomed=false;photo.style.transform="scale(1.02)";msg.textContent="¿REAL o FAKE?";return}
  if(!zoomPaid&&!spend(5))return;
- zoomPaid=true;zoomed=true;photo.style.transform="scale(2.2)";this.classList.add("used");
+ zoomPaid=true;zoomed=true;photo.style.transform="scale(2)";this.classList.add("used");
  msg.textContent="🔍 Busca el detalle... ¡el reloj sigue!";
 };
 $("aiBtn").onclick=function(){
  if(difficulty==="dificil"){msg.textContent="💀 En Difícil no hay ayuda, cabeza de chorlito";soundBad();return}
  if(!ready||lock||aiUsed||!queue.length)return;
  if(!spend(15))return;aiUsed=true;this.classList.add("used");
- const guess=Math.random()<.9?queue[0].real:!queue[0].real;
+ const guess=Math.random()<.75?queue[0].real:!queue[0].real;
  msg.textContent="🤖 Yo creo que es "+(guess?"REAL":"FAKE")+", "+(55+Math.floor(Math.random()*41))+"% segura";
 };
 $("skipBtn").onclick=function(){if(!ready||lock||!queue.length)return;if(!spend(10))return;stopTimer();queue.shift();done++;results.push("⬜");racha=0;show()};
@@ -297,29 +293,29 @@ function suspense(item,choice,correct,title,sub,wait){
  drumroll();if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
  setTimeout(()=>reveal(item,correct,title,sub,wait),1200);
 }
-function hintTxt(item){return (!item.real&&item.hint)?"👀 "+item.hint:""}
+function infoTxt(item){return "💡 "+item.nombre+(item.dato?". "+item.dato:"")}
 function timeout(){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
- const item=queue.shift();racha=0;roundFails++;done++;results.push("🟨");
+ const item=queue.shift();racha=0;roundFails++;done++;answered++;results.push("🟨");
  if(isEndless)lives--;
  setTimeout(()=>soundBad(),1200);
- suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",hintTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):""),2600);
+ suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",infoTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):""),2800);
 }
 function answer(v){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);stopTimer();
  const fast=(Date.now()-startedAt)<diffBase()*350;
- const item=queue.shift();const correct=v===item.real;
+ const item=queue.shift();const correct=v===item.real;answered++;
  let title,sub,wait;
  if(correct){
   p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;results.push("🟩");coins+=fast?2:1;
   const pts=(100+(fast?50:0))*comboMult();score+=pts;
   title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
-  sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙")+(hintTxt(item)?" · "+hintTxt(item):"");
-  wait=2100;
+  sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙")+" · "+infoTxt(item);
+  wait=2400;
   setTimeout(()=>{soundOk();floatCoin("+"+pts);if(navigator.vibrate)navigator.vibrate(60);if(racha%5===0)confetti()},1200);
  }else{
   racha=0;roundFails++;done++;results.push("🟥");if(isEndless)lives--;
-  title=azar(mal);sub=hintTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):"");wait=2800;
+  title=azar(mal);sub=infoTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):"");wait=3000;
   setTimeout(()=>{soundBad();if(navigator.vibrate)navigator.vibrate([90,50,90])},1200);
  }
  if(score>record)record=score;
@@ -338,7 +334,7 @@ if(dbGet("lastDay")!==today){
  chestText="🎁 ¡Cofre diario! +20🪙 · 🔥 "+dayStreak+" día(s)";
 }
 if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy: "+dbGet("dailyScore")+"/10";
-if(challengeScore)chestText+=(chestText?"<br>":"")+"⚔️ "+(challenger||"Alguien")+" te retó con "+challengeScore+" puntos. ¿Puedes superarlo?";
+if(challengeScore)chestText+=(chestText?"<br>":"")+"⚔️ "+esc(challenger||"Alguien")+" te retó con "+challengeScore+" puntos. ¿Puedes superarlo?";
 $("chest").innerHTML=chestText;
 updateDiffUI();updateScore();setEnabled(false);
 const loadReals=mezcla(allReal),loadFakes=mezcla(allFake),loadList=[];
@@ -347,27 +343,13 @@ let loadDone=0,loadFinished=false;const loadStart=Date.now();
 function finishLoad(){
  if(loadFinished)return;loadFinished=true;
  $("loadBar").style.width="100%";$("loadPct").textContent="100%";
- const wait=Math.max(0,2500-(Date.now()-loadStart));
+ const wait=Math.max(0,1200-(Date.now()-loadStart));
  setTimeout(()=>{const l=$("loading");l.style.transition="opacity .4s";l.style.opacity="0";setTimeout(()=>l.style.display="none",400)},wait);
 }
-function loadNext(){
- if(loadFinished)return;
- if(loadDone>=loadList.length||Date.now()-loadStart>30000){finishLoad();return}
- const pct=Math.round(loadDone/loadList.length*100);
- $("loadBar").style.width=pct+"%";$("loadPct").textContent=pct+"%";
+loadList.forEach(item=>{
  const img=new Image();let moved=false;
- const step=()=>{if(moved)return;moved=true;loadDone++;loadNext()};
- img.onload=step;img.onerror=step;setTimeout(step,10000);img.src=loadList[loadDone].url;
-}
-loadNext();
-let warmIndex=0;
-function warmNext(){
- if(warmIndex>=reserveFakes.length)return;
- if(queue.length&&ready){setTimeout(warmNext,15000);return}
- const item=reserveFakes[warmIndex];const img=new Image();
- img.onload=function(){if(img.naturalWidth<img.naturalHeight){allFake.push(item);fakeBag.push(item);warmIndex++}setTimeout(warmNext,45000)};
- img.onerror=function(){setTimeout(warmNext,45000)};
- img.src=item.url;
-}
-setTimeout(warmNext,45000);
+ const step=()=>{if(moved)return;moved=true;loadDone++;const pct=Math.round(loadDone/loadList.length*100);$("loadBar").style.width=pct+"%";$("loadPct").textContent=pct+"%";if(loadDone>=loadList.length)finishLoad()};
+ img.onload=step;img.onerror=step;img.src=item.url;
+});
+setTimeout(finishLoad,8000);
 </script></body></html>
