@@ -2,13 +2,10 @@
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>REAL O FAKE?</title>
-<meta name="description" content="¿Esto existe o te lo inventó la IA?">
+<meta name="description" content="¿Esto existe o te lo inventaron?">
 <meta property="og:title" content="REAL O FAKE? 🎭">
-<meta property="og:description" content="¿Esto existe o te lo inventó la IA?">
+<meta property="og:description" content="¿Esto existe o te lo inventaron?">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://picsum.photos/id/1080/1200/630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://picsum.photos/id/1080/1200/630">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;800;900&display=swap');
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -21,17 +18,15 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #barWrap,#timerWrap{height:6px;background:rgba(255,255,255,.14);border-radius:999px;margin:10px 2px 0;overflow:hidden}
 #bar{height:100%;width:0;background:linear-gradient(90deg,#8f060f,#E50914,#ff4d4d);transition:width .4s}
 #timerBar{height:100%;width:100%;background:#34c759}#timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
-#card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:#111;touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px}
+#card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:radial-gradient(500px 320px at 50% 0%,rgba(229,9,20,.35),transparent 65%),linear-gradient(180deg,#222,#0d0d0d);touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px}
 #card.suspense{animation:shake .12s infinite}@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
-#card img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .4s,opacity .3s;opacity:0;filter:saturate(.95) contrast(1.04) brightness(.99)}
-#card img.loaded{opacity:1}
-#grain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background-image:repeating-conic-gradient(#fff 0 .0001%,#000 .0002% .0003%);background-size:180px 180px}
+#caseCat{font-size:12px;font-weight:900;letter-spacing:3px;color:#ffcc00;text-transform:uppercase;margin-bottom:16px}
+#caseTxt{font-size:30px;font-weight:900;line-height:1.3;transition:font-size .25s}
+#caseTxt.big{font-size:38px}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
-#spinner{position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border:4px solid rgba(255,255,255,.2);border-top-color:#E50914;border-radius:50%;animation:spin .8s linear infinite;z-index:2}
-@keyframes spin{to{transform:rotate(360deg)}}
 #stamp{position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.6);z-index:3;font-family:'Bebas Neue',Arial;font-size:76px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.55);transition:.18s}
 #stamp.show{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}
-#bigMsg{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.92) 45%);opacity:0;transition:opacity .2s;pointer-events:none}
+#bigMsg{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.94) 45%);opacity:0;transition:opacity .2s;pointer-events:none}
 #bigMsg.show{opacity:1}#bigTitle{font-family:'Bebas Neue',Arial;font-size:46px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000}
 #bigSub{font-size:15px;font-weight:800;color:#e5e5e5;margin-top:6px;line-height:1.45}
 #suspenseTxt{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Arial;font-size:84px;letter-spacing:4px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s;pointer-events:none;text-shadow:0 0 40px rgba(229,9,20,.8)}
@@ -58,11 +53,6 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 .diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.25)}
 .confetti{position:fixed;font-size:28px;animation:fall 1.2s forwards;pointer-events:none;z-index:30}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
-#loading{position:fixed;inset:0;background:radial-gradient(600px 400px at 50% 0%,rgba(229,9,20,.5),transparent 60%),#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
-#loading p{color:#b3b3b3;font-size:15px;font-weight:700}#loading .logo{text-align:center;font-size:64px}
-#loadBarWrap{width:min(320px,85vw);height:16px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
-#loadBar{height:100%;width:0%;background:linear-gradient(90deg,#8f060f,#E50914,#ff4d4d);border-radius:99px;transition:width .3s}
-#loadPct{font-size:22px;font-weight:900;color:#fff}.loadTip{font-size:13px;opacity:.7}
 </style></head><body>
 <div class="wrap">
 <div class="top"><div class="logo">REAL <span>O</span> FAKE?</div><button id="soundBtn">🔊</button></div>
@@ -74,24 +64,20 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <div class="stat"><b id="stProgress">0/10</b><small>AVANCE</small></div>
 </div>
 <div id="barWrap"><div id="bar"></div></div><div id="timerWrap"><div id="timerBar"></div></div><div id="timerTxt"></div>
-<div id="card"><div id="spinner"></div><img id="photo" alt=""><div id="grain"></div><div id="flash"></div><div id="stamp"></div>
+<div id="card"><div id="caseCat"></div><div id="caseTxt">¿REAL o FAKE?</div><div id="flash"></div><div id="stamp"></div>
 <div id="suspenseTxt"></div><div id="bigMsg"><div id="bigTitle"></div><div id="bigSub"></div></div></div>
-<div id="msg">Cargando...</div>
+<div id="msg">Elige un modo para jugar</div>
 <div class="helpRow">
-<button class="help" id="zoomBtn">🔍 Zoom · 5🪙</button>
+<button class="help" id="zoomBtn">🔍 Letra grande · 5🪙</button>
 <button class="help" id="aiBtn">🤖 IA · 15🪙</button>
 <button class="help" id="skipBtn">⏭ Saltar · 10🪙</button>
 </div>
 <div class="mainRow"><button id="fake">⬅ FAKE</button><button id="real">REAL ➡</button></div>
-<div class="hint">DESLIZA LA FOTO O TOCA UN BOTÓN</div>
+<div class="hint">DESLIZA LA TARJETA O TOCA UN BOTÓN</div>
 </div>
-<div id="loading"><div class="logo">REAL <span>O</span> FAKE?</div><p>⏳ Cargando imágenes...</p>
-<div id="loadBarWrap"><div id="loadBar"></div></div><p id="loadPct">0%</p>
-<p class="loadTip">¿Esto existe o te lo inventó la IA? 🤖</p></div>
-<script>setTimeout(function(){var l=document.getElementById("loading");if(l)l.style.display="none"},15000);</script>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
-<p>¿Esto existe o te lo inventó la IA?<br>10 fotos. 5 reales, 5 inventadas.</p>
+<p>¿Esto existe o te lo inventaron?<br>10 casos. 5 reales, 5 inventados.</p>
 <div class="rules">
 <div class="rule"><span>👈</span>Izquierda si es FAKE</div>
 <div class="rule"><span>👉</span>Derecha si es REAL</div>
@@ -108,30 +94,170 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <button class="bigBtn" id="endlessBtn" onclick="startGame('endless')">♾️ MODO INFINITO · 3 VIDAS</button>
 </div></div>
 <script>
-const REALES=[64,65,91,106,110,122,164,177,180,183,188,195,203,211,219,237,240,259,274,292,306,312,326,342,360,365,376,392,402,425,429,433,452,473,493,514,530,550,582,593,611,659,674,683,823,1015,1016,1018,1019,1036,1043,1044,1060,1062,1080,1084];
-const FAKES=[
-["Lago de montaña","El reflejo no coincide con la montaña"],["Bosque con neblina","Los árboles se repiten como patrón"],
-["Calle de ciudad","Los letreros traen letras inventadas"],["Café en mesa","El vapor sale raro"],
-["Perro corriendo","Las patas en movimiento se deforman"],["Playa con sombrillas","La gente de lejos se funde"],
-["Puesto de mercado","Las verduras se repiten idénticas"],["Carro rojo vintage","La placa trae letras inventadas"],
-["Faro en la costa","Las olas se repiten igualitas"],["Carretera en desierto","Las sombras no cuadran con el sol"],
-["Ave inventada","Esa ave no existe, ninguna especie se ve así"],["Auto inventado","Ese modelo no lo vende ninguna marca"],
-["Flor inventada","Esa flor no existe"],["Animalito inventado","Ese animal no existe"],
-["Moto futurista","Esa moto no existe, es diseño de IA"],["Pez inventado","Ese pez no existe"],
-["Tenis inventados","Esos tenis no son de ninguna marca"],["Fruta en espiral","Esa fruta no existe"],
-["Casa futurista","Esa casa no existe, es diseño de IA"],["Perro robot","Ese perro robot no existe"],
-["Insecto inventado","Ese insecto no existe"],["Platillo inventado","Ese platillo no existe en ningún menú"],
-["Celular transparente","Ese celular no existe"],["Instrumento inventado","Ese instrumento no existe"],
-["Árbol imposible","Ese árbol no existe"],["Reloj inventado","Ese reloj no es de ninguna marca"],
-["Yate futurista","Ese yate no existe, es diseño de IA"],["Avión doble fuselaje","Ese modelo de avión no existe"],
-["Silla imposible","Esa silla no existe, es diseño de IA"],["Hongos inventados","Esos hongos no existen"],
-["Pajarito común","Fíjate en las patas y las plumas de la cola"],["Sedán gris","Ese modelo no lo vende ninguna marca"],
-["Gato naranja","Los bigotes y las patas delatan a la IA"],["Golden en el parque","Las patas y el pelaje se funden raro"],
-["Panadería","Los panes se repiten idénticos"],["Cabaña en el lago","El reflejo no coincide con la cabaña"],
-["Senderista de espaldas","Las correas de la mochila se funden"],["Bici en la pared","Los rayos y la cadena no conectan bien"],
-["Plato de tacos","Los ingredientes se funden entre sí"],["Librería","Los títulos de los libros son garabatos"]];
-const allReal=REALES.map(n=>({url:"https://picsum.photos/id/"+n+"/1000/1250",real:true,nombre:"Foto real",dato:""}));
-const allFake=FAKES.map((p,i)=>({url:"fakes/"+(i+1)+".jpg",real:false,nombre:p[0],dato:p[1]}));
+const CASOS=[
+["Animales","Un ajolote al que le vuelve a crecer una pata",1,"Regenera patas, cola y hasta partes del corazón y el cerebro"],
+["Animales","Un animalito microscópico sobreviviendo en el espacio",1,"El tardígrado aguanta el vacío, radiación y temperaturas extremas"],
+["Animales","Un camarón que ve colores que tú no puedes ver",1,"El camarón mantis tiene muchos más tipos de receptores de color que nosotros"],
+["Animales","Un pulpo con tres corazones",1,"Dos bombean a las branquias y uno al resto del cuerpo"],
+["Animales","Un animal que hace caca en forma de cubo",1,"El wombat, y la apila para marcar territorio"],
+["Animales","Un reno al que le cambian los ojos de color en invierno",1,"Pasan de dorados en verano a azules en invierno"],
+["Animales","Una medusa que vuelve a ser bebé cuando envejece",1,"La medusa inmortal revierte su ciclo de vida"],
+["Animales","Un camarón que truena su pinza como un disparo",1,"El camarón pistola crea una burbuja que colapsa con un estallido"],
+["Animales","Nutrias agarrándose de las manos para dormir",1,"Lo hacen para no separarse flotando"],
+["Animales","Un cuervo usando una herramienta para sacar comida",1,"Los cuervos fabrican y guardan herramientas"],
+["Animales","Un pez que camina por la playa con las aletas",0,"Hay peces que se arrastran en lodo, ninguno camina por la playa así"],
+["Animales","Una rana transparente que se le ve el corazón latiendo",0,"Hay ranas de cristal, pero no se les ve el corazón así de claro"],
+["Animales","Un pulpo cambiando de color como un semáforo",0,"Cambia de color, pero no en ciclos de semáforo"],
+["Animales","Un murciélago que brilla en la oscuridad",0,"Ningún murciélago produce su propia luz"],
+["Animales","Una araña que teje telarañas doradas enormes",0,"Hay seda amarillenta, no telarañas doradas gigantes"],
+["Animales","Un cangrejo con caparazón de espejo",0,"Ningún cangrejo es reflectivo como espejo"],
+["Animales","Un pájaro que imita el sonido de una motosierra",0,"Imitan muchos sonidos, ese registro no está comprobado"],
+["Animales","Un pez que se infla hasta hacerse cuadrado",0,"El pez globo se hace bola, no cuadrado"],
+["Animales","Una tortuga que vive 300 años",0,"Las más longevas rondan los 190, no 300"],
+["Animales","Un zorro blanco que se vuelve azul en invierno",0,"Cambia a blanco, nunca a azul"],
+["Lugares","Lluvia de peces cayendo sobre un pueblo",1,"Pasa en Yoro, Honduras, casi cada año"],
+["Lugares","Un lago rosa chicle junto al mar",1,"El lago Hillier en Australia es rosa todo el año"],
+["Lugares","Piedras que se mueven solas dejando rastro en el desierto",1,"En el Valle de la Muerte, el hielo y el viento las empujan"],
+["Lugares","Rayos dentro de la nube de un volcán en erupción",1,"La ceniza genera su propia tormenta eléctrica"],
+["Lugares","Un río que hierve en la selva",1,"En Perú hay un río que llega a casi 100 grados"],
+["Lugares","Una cascada roja como sangre en la Antártida",1,"Es agua con hierro oxidado saliendo del glaciar"],
+["Lugares","Cristales gigantes dentro de una cueva en México",1,"En Naica hay cristales de más de 10 metros"],
+["Lugares","Un cráter en el desierto ardiendo por décadas",1,"Darvaza en Turkmenistán lleva ardiendo desde 1971"],
+["Lugares","Una montaña de colores como arcoíris",1,"En Perú, los minerales pintan las franjas"],
+["Lugares","Una playa que brilla azul de noche",1,"El plancton bioluminiscente se enciende con las olas"],
+["Lugares","Una playa de arena azul",0,"No existe arena naturalmente azul"],
+["Lugares","Un río que sube una montaña a la vista",0,"El agua no fluye cuesta arriba así"],
+["Lugares","Un lago que brilla solo al mediodía",0,"La bioluminiscencia se ve de noche, no al mediodía"],
+["Lugares","Dunas moradas en el desierto",0,"No hay dunas naturalmente moradas"],
+["Lugares","Una montaña entera de cristal transparente",0,"Hay cuevas de cristales, no montañas de cristal"],
+["Lugares","Auroras boreales cada invierno en la CDMX",0,"Están demasiado al sur para eso"],
+["Lugares","Nieve cayendo en Acapulco",0,"Nunca ha nevado ahí"],
+["Lugares","Un glaciar en el desierto de Sonora",0,"No hay glaciares en Sonora"],
+["Lugares","Una isla que navega cambiando de lugar",0,"Las islas no se desplazan navegando"],
+["Lugares","Lluvia de peces en medio del Sahara",0,"La lluvia de peces pasa en Honduras, no en el Sahara"],
+["Historia","Barcos bombardeando un palacio en una isla, 1896",1,"La guerra de Zanzíbar duró 38 minutos, la más corta registrada"],
+["Historia","Einstein recibiendo una carta ofreciéndole ser presidente",1,"Israel se lo ofreció en 1952 y dijo que no"],
+["Historia","Una guillotina en una prisión francesa con coches modernos afuera",1,"La última se usó en 1977, el año de Star Wars"],
+["Historia","Un hombre vendado contando algo en una oficina, 1945",1,"Yamaguchi sobrevivió a Hiroshima y luego a Nagasaki"],
+["Historia","Una tiendita japonesa vendiendo cartas hechas a mano, 1889",1,"Así empezó Nintendo, casi 100 años antes de los videojuegos"],
+["Historia","Un escudo oficial con un unicornio encadenado",1,"Es el animal nacional de Escocia"],
+["Historia","Una camarera en un barco gigante, 1912",1,"Violet Jessop estuvo en el Titanic y en sus dos barcos hermanos"],
+["Historia","Un guardabosques con el sombrero chamuscado",1,"A Roy Sullivan le cayeron 7 rayos y sobrevivió a todos"],
+["Historia","Un mamut caminando mientras construyen una pirámide",1,"Quedaban mamuts cuando las pirámides ya existían"],
+["Historia","Estudiantes medievales en Oxford antes de que exista Tenochtitlan",1,"En Oxford ya daban clases 200 años antes"],
+["Historia","Vikingos con cascos de cuernos en batalla",0,"Nunca se ha encontrado uno, se los puso una ópera en 1876"],
+["Historia","Napoleón chiquito, de 1.50, junto a su guardia",0,"Medía 1.69, el mito salió de convertir mal las pulgadas"],
+["Historia","Marineros de Colón con miedo de caerse del borde del mundo",0,"Sabían que la Tierra era redonda desde siglos antes"],
+["Historia","Einstein reprobando matemáticas en la escuela",0,"Era buenísimo, reprobó un examen en francés y botánica"],
+["Historia","La manzana cayéndole a Newton en la cabeza",0,"Vio caer una manzana, nunca dijo que le pegara"],
+["Historia","Edison inventando el foco de la nada",0,"Ya había focos, lo suyo fue hacer uno que durara y se vendiera"],
+["Historia","Gladiadores peleando siempre a muerte",0,"Eran caros de entrenar, la mayoría de peleas no terminaba en muerte"],
+["Historia","Piratas haciendo caminar por el tablón",0,"Hay apenas un par de casos registrados"],
+["Historia","Vaqueros en duelo a mediodía en medio de la calle",0,"Hubo como tres duelos así en todo el oeste"],
+["Historia","María Antonieta diciendo que coman pastel",0,"Esa frase ya estaba en un libro cuando ella era niña"],
+["Cuerpo humano","Una señora tranquila en el hospital después de una operación",1,"Jo Cameron casi no siente dolor ni miedo por una mutación"],
+["Cuerpo humano","Un granjero con hipo en su granja, 1922",1,"El hipo de Charles Osborne duró 68 años"],
+["Cuerpo humano","Un hombre mostrando los dedos lisos en una oficina de trámites",1,"Hay familias que nacen sin huellas dactilares"],
+["Cuerpo humano","Una anciana andando en bicicleta a los 100 años",1,"Jeanne Calment vivió 122 años"],
+["Cuerpo humano","Un adolescente despierto con científicos observándolo, 1964",1,"Randy Gardner estuvo 11 días sin dormir"],
+["Cuerpo humano","Una mujer contando qué hizo un día cualquiera de hace 30 años",1,"Jill Price recuerda cada día de su vida con detalle"],
+["Cuerpo humano","Una pintora viendo tonos que los demás no distinguen",1,"Las personas tetracromáticas distinguen más colores"],
+["Cuerpo humano","Un señor de turbante corriendo un maratón a los 100 años",1,"Fauja Singh lo hizo"],
+["Cuerpo humano","Un hombre sumergido en una piscina sin moverse",1,"Budimir Sobat aguantó la respiración más de 24 minutos"],
+["Cuerpo humano","Una radiografía con el corazón del lado derecho",1,"Hay personas que nacen con los órganos en espejo"],
+["Cuerpo humano","Un cerebro con solo una partecita encendida",0,"Usamos todo el cerebro a lo largo del día, hasta dormidos"],
+["Cuerpo humano","Uñas y pelo creciendo en un ataúd",0,"La piel se seca y se encoge, parece que se alargaron"],
+["Cuerpo humano","Una araña entrando a la boca de alguien dormido",0,"No tragamos 8 arañas al año, huyen de tu respiración"],
+["Cuerpo humano","Una lengua dividida en zonas de colores por sabor",0,"Toda la lengua siente todos los sabores"],
+["Cuerpo humano","Una persona con exactamente 5 sentidos",0,"Tenemos más: equilibrio, temperatura, dolor y otros"],
+["Cuerpo humano","Sangre azul dentro de las venas",0,"La sangre siempre es roja, la piel filtra la luz"],
+["Cuerpo humano","Dedos tronándose y luego con artritis",0,"Un doctor se los tronó 50 años y no le dio artritis"],
+["Cuerpo humano","Alguien viendo perfecto de noche por comer zanahorias",0,"Fue propaganda para esconder un radar nuevo"],
+["Cuerpo humano","Un chicle atorado 7 años en el estómago",0,"No se digiere, pero sale en días"],
+["Cuerpo humano","Leer con poca luz arruinando los ojos para siempre",0,"Cansa la vista un rato, no la daña permanente"],
+["Comida","Un mercado antiguo con zanahorias moradas y amarillas",1,"La naranja se seleccionó en Europa hace unos 400 años"],
+["Comida","Un tarro de miel sellado y viejísimo",1,"Bien cerrada dura décadas o siglos"],
+["Comida","Una farmacia de 1830 vendiendo botellas de ketchup",1,"Se vendía como remedio para la diarrea, hasta en pastillas"],
+["Comida","Un plátano y una fresa lado a lado",1,"Para la botánica el plátano es baya y la fresa no"],
+["Comida","Un sushi con su montoncito verde",1,"Casi todo el wasabi fuera de Japón es rábano teñido"],
+["Comida","Una persona polinizando una flor con un palillo",1,"Cada flor de vainilla se poliniza a mano, una por una"],
+["Comida","Un campo de flores moradas y unos hilitos rojos",1,"Para un kilo de azafrán se necesitan unas 150 mil flores"],
+["Comida","Un pájaro comiendo un chile habanero tranquilo",1,"Lo picante no les hace nada a las aves"],
+["Comida","Manzanas flotando en una tina de agua",1,"Flotan porque una cuarta parte es aire"],
+["Comida","Una panadería en Viena con cuernitos",1,"El croissant llegó a Francia desde Austria"],
+["Comida","Un vaso de Coca-Cola verde en una farmacia antigua",0,"Siempre fue color caramelo, lo verde era la botella"],
+["Comida","Niños hiperactivos después de comer dulces",0,"En estudios a ciegas el azúcar no cambia su conducta"],
+["Comida","Sushi significando pescado crudo",0,"Sushi es el arroz avinagrado, el pescado solo es sashimi"],
+["Comida","Galletas de la fortuna en un restaurante tradicional de China",0,"Vienen de una galleta japonesa y se hicieron famosas en California"],
+["Comida","Comida recogida del piso a los 3 segundos, limpia",0,"Las bacterias se pegan al instante"],
+["Comida","Espinacas dando fuerza instantánea por el hierro",0,"Fue un error de un punto decimal repetido por años"],
+["Comida","El desayuno como la comida más importante, dicho por la ciencia",0,"La frase la popularizó una campaña de cereal"],
+["Comida","Una semilla creciendo como planta en el estómago",0,"El ácido del estómago la destruye"],
+["Comida","Toronja quemando grasa por sí sola",0,"Ningún alimento quema grasa por sí solo"],
+["Comida","Pasta traída de China por Marco Polo",0,"En Italia ya había pasta antes de que naciera"],
+["Espacio","Venus con un calendario rarísimo",1,"Tarda 243 días en girar y 225 en darle la vuelta al Sol"],
+["Espacio","Una huella de bota intacta en el polvo lunar",1,"Siguen ahí desde 1969, sin viento ni lluvia"],
+["Espacio","El Sol poniéndose con resplandor azul en Marte",1,"Al revés que en la Tierra, por el polvo de su atmósfera"],
+["Espacio","Un astronauta midiéndose en la estación espacial",1,"Crecen de 2 a 5 centímetros sin gravedad"],
+["Espacio","Saturno en una bañera gigante",1,"Es tan poco denso que flotaría en agua"],
+["Espacio","El Sol visto blanco desde el espacio",1,"No es amarillo, el aire de la Tierra lo tiñe"],
+["Espacio","La Luna alejándose poquito cada año",1,"Se aleja unos 4 centímetros al año"],
+["Espacio","La estación espacial viendo amanecer tras amanecer",1,"Su tripulación ve 16 amaneceres al día"],
+["Espacio","Una nave con un disco dorado pegado",1,"La Voyager lleva sonidos y música de la Tierra"],
+["Espacio","Un volcán marciano casi del tamaño de Francia",1,"El Monte Olimpo es tres veces el Everest"],
+["Espacio","La Gran Muralla viéndose desde la Luna",0,"Desde la Luna no se ve ninguna obra humana"],
+["Espacio","El lado de la Luna siempre a oscuras",0,"La cara oculta recibe el mismo Sol"],
+["Espacio","Verano porque la Tierra está más cerca del Sol",0,"En enero estamos más cerca, las estaciones son por la inclinación"],
+["Espacio","La sombra de la Tierra tapando la Luna cada mes",0,"Eso solo pasa en eclipses, las fases son el ángulo de visión"],
+["Espacio","Una estrella cayendo del cielo",0,"Es una piedrita quemándose en la atmósfera"],
+["Espacio","Explosiones sonando en el espacio como en las películas",0,"Sin aire no viaja el sonido"],
+["Espacio","Un agujero negro aspirando todo como aspiradora",0,"Con la misma masa, la órbita sería la misma"],
+["Espacio","Luna llena volviendo loca a la gente",0,"Se ha medido en hospitales y no hay efecto"],
+["Espacio","Mercurio, el planeta más caliente por estar cerca del Sol",0,"Venus es más caliente por su atmósfera invernadero"],
+["Espacio","Astronauta explotando al quitarse el casco en el espacio",0,"Moriría por falta de aire, no explotaría como globo"],
+["Tecnología","Un ingeniero junto a un radar con un dulce derretido en el bolsillo",1,"Así nació el microondas en 1945"],
+["Tecnología","Una cámara apuntando a una cafetera, 1991",1,"La primera webcam era para no encontrarla vacía"],
+["Tecnología","Una mujer victoriana escribiendo números, 1843",1,"Ada Lovelace publicó el primer programa de computadora"],
+["Tecnología","Una actriz de Hollywood con una patente en la mano",1,"Hedy Lamarr patentó el salto de frecuencia en 1942"],
+["Tecnología","Un pegamento que no pegaba bien",1,"De ese error salió el Post-it"],
+["Tecnología","Un hombre quitándole semillas del pelo a su perro",1,"De ahí copió el velcro"],
+["Tecnología","Una polilla pegada en un cuaderno de laboratorio, 1947",1,"La encontraron dentro de una computadora gigante"],
+["Tecnología","Un celular ladrillo recibiendo un mensaje en 1992",1,"El primer SMS decía Feliz Navidad"],
+["Tecnología","Una computadora de los años 70 mandando un correo",1,"El email existía unos 20 años antes que la web"],
+["Tecnología","Un tablero de Go junto a un código QR",1,"El QR se inspiró en las piedras del Go"],
+["Tecnología","Modo incógnito volviéndote invisible en internet",0,"Solo no guarda historial en tu aparato"],
+["Tecnología","Celular mojado curándose en un tazón de arroz",0,"El arroz no saca el agua de adentro"],
+["Tecnología","Comida saliendo radiactiva del microondas",0,"No queda radiación en la comida, solo calor"],
+["Tecnología","Un político diciendo yo inventé internet",0,"Al Gore dijo que impulsó su creación, la frase se deformó"],
+["Tecnología","Mac sin virus porque no le entran",0,"Sí hay virus para Mac"],
+["Tecnología","Archivo borrado desapareciendo para siempre al instante",0,"Borrar quita el letrero, el archivo sigue hasta sobrescribirse"],
+["Tecnología","Celular explotando una gasolinera por una llamada",0,"No hay un solo caso comprobado"],
+["Tecnología","Cargar el celular toda la noche arruinando la batería",0,"Los de hoy dejan de cargar al llegar a 100"],
+["Tecnología","Internet y la web siendo lo mismo",0,"Internet es la red, la web es una cosa que viaja por ella"],
+["Tecnología","Un celular encendido tumbando un avión",0,"Nunca se ha probado, la regla es por precaución"],
+["Deportes","Un equipo chico levantando la copa en Inglaterra",1,"Al Leicester las apuestas lo pagaban 5,000 a 1"],
+["Deportes","Una gimnasta de 14 años y un marcador que dice 1.00",1,"Nadia sacó el primer 10 y el marcador no podía mostrarlo"],
+["Deportes","Un portero cobrando un tiro libre",1,"Rogério Ceni metió 131 goles siendo portero"],
+["Deportes","Un equipo caribeño en trineo, Juegos de Invierno 1988",1,"Jamaica compitió en bobsleigh olímpico"],
+["Deportes","Un basquetbolista con un letrero de 100",1,"Wilt Chamberlain metió 100 puntos en un juego"],
+["Deportes","Aficionados de béisbol celebrando llorando",1,"Los Cubs ganaron en 2016 tras 108 años"],
+["Deportes","Un nadador cubierto de medallas",1,"Phelps tiene más oros que la mayoría de los países"],
+["Deportes","Un corredor cruzando la meta en 1954",1,"Bannister corrió la milla en menos de 4 minutos"],
+["Deportes","Un saltador de esquí con lentes gruesos",1,"Eddie el Águila era yesero y llegó a los Olímpicos"],
+["Deportes","Corredores llegando frente al palco de una reina, 1908",1,"Así se fijó la distancia del maratón"],
+["Deportes","Mensajero griego muriendo tras correr el maratón",0,"La muerte se agregó a la historia siglos después"],
+["Deportes","Cada color olímpico representando un continente",0,"Se eligieron porque están en todas las banderas"],
+["Deportes","Pelé con más de 1,000 goles oficiales",0,"Oficiales son unos 760, los demás fueron amistosos"],
+["Deportes","Músculo convirtiéndose en grasa al dejar de entrenar",0,"Son tejidos distintos, uno baja y el otro sube"],
+["Deportes","Sudar más es quemar más grasa",0,"El peso que baja sudando es agua"],
+["Deportes","Abdominales quemando la grasa de la panza",0,"No se quema grasa de una zona específica"],
+["Deportes","Béisbol inventado de golpe por un hombre en un pueblo",0,"Fue una historia inventada, viene de juegos ingleses"],
+["Deportes","Fútbol inventado en Inglaterra de la nada",0,"Inglaterra puso las reglas, en China ya se pateaba hace 2,000 años"],
+["Deportes","Ajedrez quemando calorías como correr",0,"Gasta poco más que estar sentado"],
+["Deportes","Correr arruinando las rodillas de todos",0,"En corredores recreativos salen igual o mejor"]
+];
+const allReal=CASOS.filter(c=>c[2]===1).map(c=>({cat:c[0],escena:c[1],real:true,dato:c[3]}));
+const allFake=CASOS.filter(c=>c[2]===0).map(c=>({cat:c[0],escena:c[1],real:false,dato:c[3]}));
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const dbSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const bien=["¡EXCELENTE!","¡ESA VISTA, ÁGUILA!","¡NI LA IA TE ENGAÑA!","¡CORRECTO, CRACK!","¡ESOOO!"];
@@ -149,14 +275,14 @@ function diffBase(){return difficulty==="facil"?15:difficulty==="normal"?10:7}
 const urlParams=new URLSearchParams(location.search);
 let challengeScore=parseInt(urlParams.get("reto"))||0;
 let challenger=urlParams.get("de")||"";
-let lock=false,ready=false,retries=0,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
+let lock=false,ready=false,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
 let timer=null,timeLeft=15,timerTotal=15,timerEnd=0,startedAt=0,phase="",advanceTimeout=null;
 let soundOn=dbGet("sound")!=="off";
 let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt(dbGet("rScore"))||0:0);
 let coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
 let dayStreak=parseInt(dbGet("dayStreak"))||0;
 const $=id=>document.getElementById(id);
-const card=$("card"),photo=$("photo"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),spinner=$("spinner"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt"),bigMsg=$("bigMsg"),bigTitle=$("bigTitle"),bigSub=$("bigSub"),suspenseTxt=$("suspenseTxt");
+const card=$("card"),caseCat=$("caseCat"),caseTxt=$("caseTxt"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt"),bigMsg=$("bigMsg"),bigTitle=$("bigTitle"),bigSub=$("bigSub"),suspenseTxt=$("suspenseTxt");
 const playBtns=[$("fake"),$("real"),$("zoomBtn"),$("aiBtn"),$("skipBtn")];
 function setEnabled(on){playBtns.forEach(b=>b.disabled=!on)}
 function save(){dbSet(recordKey(),record);dbSet("coins",coins)}
@@ -212,12 +338,12 @@ async function shareResult(btn){
 function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data-diff="facil" onclick="setDiff(\'facil\')">😌 Fácil · 15s</button><button class="diffBtn" data-diff="normal" onclick="setDiff(\'normal\')">😤 Normal · 10s</button><button class="diffBtn" data-diff="dificil" onclick="setDiff(\'dificil\')">💀 Difícil · 7s</button></div>'}
 function endRound(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="0";
- spinner.style.display="none";setEnabled(false);ready=false;phase="";
+ setEnabled(false);ready=false;phase="";
  const bonus=(!isEndless&&roundFails===0&&answered===total)?5:0;coins+=bonus;
  if(isDaily&&dbGet("dailyDate")!==new Date().toDateString()){dbSet("dailyDate",new Date().toDateString());dbSet("dailyScore",p)}
  const acc=answered?p/answered:0;
  const grade=isEndless?(acc>=.9&&p>=15?"S":acc>=.8?"A":acc>=.65?"B":acc>=.5?"C":"D"):(p===total?"S":p>=8?"A":p>=6?"B":p>=4?"C":"D");
- const title=isEndless?"♾️ Aguantaste "+done+" fotos":(p===total?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
+ const title=isEndless?"♾️ Aguantaste "+done+" casos":(p===total?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
  const challengeMsg=challengeScore?(score>challengeScore?"<br>⚔️ ¡Le ganaste al reto de "+challengeScore+" puntos! 🏆":"<br>⚔️ El reto era "+challengeScore+"... te faltaron "+(challengeScore-score+1)+" puntos 😬"):"";
  const grid=results.map((r,i)=>(i>0&&i%10===0?"<br>":"")+r).join("");
  $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+(isEndless?answered:total)+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Retar a un amigo</button>';
@@ -229,31 +355,23 @@ function show(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="100%";timerBar.style.background="#34c759";
  stamp.className="";stamp.style.opacity=0;bigMsg.className="";suspenseTxt.className="";
  card.classList.remove("suspense");phase="";
- zoomed=false;zoomPaid=false;aiUsed=false;retries=0;ready=false;
- photo.style.transform="scale(1.02)";photo.classList.remove("loaded");flash.style.opacity=0;
+ zoomed=false;zoomPaid=false;aiUsed=false;ready=false;
+ caseTxt.classList.remove("big");flash.style.opacity=0;
  $("zoomBtn").classList.remove("used");$("aiBtn").classList.remove("used");
  card.style.transition="transform .35s";card.style.transform="";
  if(isEndless&&lives<=0){endRound();return}
  if(!queue.length){if(isEndless)refill();else{endRound();return}}
- spinner.style.display="block";setEnabled(false);msg.textContent="⏳ Cargando imagen...";
- photo.onload=function(){
-  ready=true;spinner.style.display="none";photo.classList.add("loaded");setEnabled(true);msg.textContent="¿REAL o FAKE?";startTimer();
- };
- photo.onerror=function(){
-  if(!queue.length)return;retries++;
-  if(retries<2)photo.src=queue[0].url+(queue[0].url.includes("?")?"&":"?")+"retry="+retries;
-  else{const bad=queue.shift();const rep=take(bad.real?realBag:fakeBag,bad.real?allReal:allFake,1)[0];
-  if(rep&&rep.url!==bad.url)queue.unshift(rep);else total--;show()}
- };
- photo.src=queue[0].url;updateScore();
+ caseCat.textContent=queue[0].cat;
+ caseTxt.textContent=queue[0].escena;
+ ready=true;setEnabled(true);msg.textContent="¿REAL o FAKE?";updateScore();startTimer();
 }
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
 $("zoomBtn").onclick=function(){
  if(!ready||lock||!queue.length)return;
- if(zoomed){zoomed=false;photo.style.transform="scale(1.02)";msg.textContent="¿REAL o FAKE?";return}
+ if(zoomed){zoomed=false;caseTxt.classList.remove("big");msg.textContent="¿REAL o FAKE?";return}
  if(!zoomPaid&&!spend(5))return;
- zoomPaid=true;zoomed=true;photo.style.transform="scale(2)";this.classList.add("used");
- msg.textContent="🔍 Busca el detalle... ¡el reloj sigue!";
+ zoomPaid=true;zoomed=true;caseTxt.classList.add("big");this.classList.add("used");
+ msg.textContent="🔍 Léelo bien... ¡el reloj sigue!";
 };
 $("aiBtn").onclick=function(){
  if(difficulty==="dificil"){msg.textContent="💀 En Difícil no hay ayuda, cabeza de chorlito";soundBad();return}
@@ -281,7 +399,7 @@ function reveal(item,correct,title,sub,wait){
  flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
  bigTitle.textContent=title;bigTitle.style.color=correct?"#34c759":"#ff2a33";
  bigSub.textContent=sub;bigMsg.className="show";
- msg.textContent="Toca la foto para seguir";updateScore();
+ msg.textContent="Toca la tarjeta para seguir";updateScore();
  advanceTimeout=setTimeout(advance,wait);
 }
 function suspense(item,choice,correct,title,sub,wait){
@@ -293,7 +411,7 @@ function suspense(item,choice,correct,title,sub,wait){
  drumroll();if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
  setTimeout(()=>reveal(item,correct,title,sub,wait),1200);
 }
-function infoTxt(item){return "💡 "+item.nombre+(item.dato?". "+item.dato:"")}
+function infoTxt(item){return "💡 "+item.dato}
 function timeout(){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);
  const item=queue.shift();racha=0;roundFails++;done++;answered++;results.push("🟨");
@@ -337,19 +455,4 @@ if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy
 if(challengeScore)chestText+=(chestText?"<br>":"")+"⚔️ "+esc(challenger||"Alguien")+" te retó con "+challengeScore+" puntos. ¿Puedes superarlo?";
 $("chest").innerHTML=chestText;
 updateDiffUI();updateScore();setEnabled(false);
-const loadReals=mezcla(allReal),loadFakes=mezcla(allFake),loadList=[];
-for(let i=0;i<8;i++){loadList.push(loadReals[i]);loadList.push(loadFakes[i])}
-let loadDone=0,loadFinished=false;const loadStart=Date.now();
-function finishLoad(){
- if(loadFinished)return;loadFinished=true;
- $("loadBar").style.width="100%";$("loadPct").textContent="100%";
- const wait=Math.max(0,1200-(Date.now()-loadStart));
- setTimeout(()=>{const l=$("loading");l.style.transition="opacity .4s";l.style.opacity="0";setTimeout(()=>l.style.display="none",400)},wait);
-}
-loadList.forEach(item=>{
- const img=new Image();let moved=false;
- const step=()=>{if(moved)return;moved=true;loadDone++;const pct=Math.round(loadDone/loadList.length*100);$("loadBar").style.width=pct+"%";$("loadPct").textContent=pct+"%";if(loadDone>=loadList.length)finishLoad()};
- img.onload=step;img.onerror=step;img.src=item.url;
-});
-setTimeout(finishLoad,8000);
 </script></body></html>
