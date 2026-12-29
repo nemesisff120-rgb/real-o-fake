@@ -21,17 +21,20 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #card{position:relative;height:47dvh;border-radius:26px;overflow:hidden;background:radial-gradient(500px 320px at 50% 0%,rgba(229,9,20,.35),transparent 65%),linear-gradient(180deg,#222,#0d0d0d);touch-action:none;border:1px solid rgba(255,255,255,.18);box-shadow:0 40px 80px rgba(0,0,0,.85);transition:transform .35s;margin-top:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 24px}
 #card.suspense{animation:shake .12s infinite}@keyframes shake{0%{transform:translate(1px,0) rotate(.3deg)}50%{transform:translate(-1px,1px) rotate(-.3deg)}100%{transform:translate(1px,-1px) rotate(.3deg)}}
 #caseCat{font-size:12px;font-weight:900;letter-spacing:3px;color:#ffcc00;text-transform:uppercase;margin-bottom:16px}
-#caseTxt{font-size:30px;font-weight:900;line-height:1.3;transition:font-size .25s}
+#caseTxt{font-size:30px;font-weight:900;line-height:1.3;transition:font-size .25s,opacity .25s}
 #caseTxt.big{font-size:38px}
 #caseImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 #card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 55%,rgba(0,0,0,.75));z-index:1;pointer-events:none}
 #caseCat,#caseTxt{position:relative;z-index:2;text-shadow:0 2px 14px #000,0 0 30px rgba(0,0,0,.85)}
+#card.revealing #caseCat,#card.revealing #caseTxt{opacity:0}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
-#stamp{position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.6);z-index:3;font-family:'Bebas Neue',Arial;font-size:76px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.55);transition:.18s}
+#stamp{position:absolute;top:26px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.6);z-index:3;font-family:'Bebas Neue',Arial;font-size:64px;letter-spacing:4px;padding:0 18px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.55);transition:.18s}
 #stamp.show{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}
-#bigMsg{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:44px 16px 20px;background:linear-gradient(transparent,rgba(0,0,0,.94) 45%);opacity:0;transition:opacity .2s;pointer-events:none}
-#bigMsg.show{opacity:1}#bigTitle{font-family:'Bebas Neue',Arial;font-size:46px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000}
-#bigSub{font-size:15px;font-weight:800;color:#e5e5e5;margin-top:6px;line-height:1.45}
+#bigMsg{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.78);opacity:0;transition:opacity .25s;pointer-events:none}
+#bigMsg.show{opacity:1}
+#bigTitle{position:absolute;top:118px;left:0;right:0;font-family:'Bebas Neue',Arial;font-size:34px;line-height:1;letter-spacing:2px;text-shadow:0 4px 20px #000;transition:opacity .4s}
+#bigTitle.gone{opacity:0}
+#bigSub{font-size:27px;font-weight:900;color:#fff;line-height:1.4;text-shadow:0 2px 16px #000;margin-top:70px}
 #suspenseTxt{position:absolute;inset:0;z-index:4;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',Arial;font-size:84px;letter-spacing:4px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s;pointer-events:none;text-shadow:0 0 40px rgba(229,9,20,.8)}
 #suspenseTxt.show{opacity:1;animation:pulse .4s infinite alternate}@keyframes pulse{from{transform:scale(1)}to{transform:scale(1.08)}}
 .coinFloat{position:fixed;z-index:9;font-weight:900;font-size:24px;color:#ffcc00;animation:floatUp 1s forwards;pointer-events:none}
@@ -291,7 +294,7 @@ const urlParams=new URLSearchParams(location.search);
 let challengeScore=parseInt(urlParams.get("reto"))||0;
 let challenger=urlParams.get("de")||"";
 let lock=false,ready=false,zoomed=false,zoomPaid=false,aiUsed=false,audio=null;
-let timer=null,timeLeft=15,timerTotal=15,timerEnd=0,startedAt=0,phase="",advanceTimeout=null;
+let timer=null,timeLeft=15,timerTotal=15,timerEnd=0,startedAt=0,phase="",advanceTimeout=null,titleTimeout=null;
 let soundOn=dbGet("sound")!=="off";
 let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt(dbGet("rScore"))||0:0);
 let coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
@@ -368,9 +371,10 @@ function endRound(){
 }
 function show(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="100%";timerBar.style.background="#34c759";
+ if(titleTimeout)clearTimeout(titleTimeout);
  stamp.className="";stamp.style.opacity=0;bigMsg.className="";suspenseTxt.className="";
  scoreLine.className="";scoreLine.textContent="";
- card.classList.remove("suspense");phase="";
+ card.classList.remove("suspense");card.classList.remove("revealing");phase="";
  zoomed=false;zoomPaid=false;aiUsed=false;ready=false;
  caseTxt.classList.remove("big");flash.style.opacity=0;
  $("zoomBtn").classList.remove("used");$("aiBtn").classList.remove("used");
@@ -414,10 +418,13 @@ function advance(){
 }
 card.addEventListener("click",()=>{if(phase==="reveal")advance()});
 function reveal(item,correct,title,sub,scoreTxt,wait){
- phase="reveal";card.classList.remove("suspense");suspenseTxt.className="";
+ phase="reveal";card.classList.remove("suspense");card.classList.add("revealing");suspenseTxt.className="";
  showStamp(item.real);
  flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
  bigTitle.textContent=title;bigTitle.style.color=correct?"#34c759":"#ff2a33";
+ bigTitle.classList.remove("gone");
+ if(titleTimeout)clearTimeout(titleTimeout);
+ titleTimeout=setTimeout(()=>bigTitle.classList.add("gone"),1000);
  bigSub.textContent=sub;bigMsg.className="show";
  scoreLine.textContent=scoreTxt||"";
  scoreLine.className=scoreTxt?"show":"";
@@ -439,7 +446,7 @@ function timeout(){
  const item=queue.shift();racha=0;roundFails++;done++;answered++;results.push("🟨");
  if(isEndless)lives--;
  setTimeout(()=>soundBad(),1200);
- suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",infoTxt(item),isEndless?"❤️ Te quedan "+Math.max(0,lives)+" vidas":"",2800);
+ suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",infoTxt(item),isEndless?"❤️ Te quedan "+Math.max(0,lives)+" vidas":"",3800);
 }
 function answer(v){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);stopTimer();
@@ -452,13 +459,13 @@ function answer(v){
   title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
   sub=infoTxt(item);
   scoreTxt="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙");
-  wait=2400;
+  wait=3400;
   setTimeout(()=>{soundOk();floatCoin("+"+pts);if(navigator.vibrate)navigator.vibrate(60);if(racha%5===0)confetti()},1200);
  }else{
   racha=0;roundFails++;done++;results.push("🟥");if(isEndless)lives--;
   title=azar(mal);sub=infoTxt(item);
   scoreTxt=isEndless?"❤️ Te quedan "+Math.max(0,lives)+" vidas":"💔 Racha perdida";
-  wait=3000;
+  wait=3800;
   setTimeout(()=>{soundBad();if(navigator.vibrate)navigator.vibrate([90,50,90])},1200);
  }
  if(score>record)record=score;
