@@ -11,7 +11,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center;overflow:hidden;background:radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.45),transparent 60%),linear-gradient(180deg,#1a1a1a,#000)}
 .wrap{max-width:460px;margin:0 auto;padding:16px}.top{position:relative}
-.logo{font-family:'Bebas Neue',Arial;font-size:54px;line-height:.95;letter-spacing:3px;text-align:center}
+.logo{font-family:'Bebas Neue',Arial;font-size:54px;line-height:.95;letter-spacing:3px;text-align:center;white-space:nowrap}
 .lg-real{color:#2ee66b;text-shadow:0 0 18px rgba(46,230,107,.85),0 0 42px rgba(46,230,107,.45),0 3px 0 #0a5c2a}
 .lg-o{color:#fff;text-shadow:0 0 16px rgba(255,255,255,.7),0 3px 0 #555}
 .lg-fake{color:#ff2a33;text-shadow:0 0 18px rgba(255,42,51,.9),0 0 42px rgba(229,9,20,.55),0 3px 0 #6e040a}
@@ -54,22 +54,26 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #scoreLine.show{opacity:1}
 button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale(.96)}button:disabled{opacity:.4}
 .hint{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
-#overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(420px 380px at 8% 30%,rgba(46,230,107,.28),transparent 65%),radial-gradient(420px 380px at 92% 30%,rgba(229,9,20,.4),transparent 65%),radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.35),transparent 60%),rgba(0,0,0,.96);overflow-y:auto}
-.panel{width:100%;max-width:420px;text-align:center}
-.panel .logo{font-size:82px;animation:logoFloat 2.6s ease-in-out infinite}
-@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.02)}}
-.tagline{font-size:21px;font-weight:900;line-height:1.45;color:#fff;margin:18px 6px 4px;text-shadow:0 2px 14px #000}
+#overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:18px 20px 24px;background:radial-gradient(420px 380px at 8% 30%,rgba(46,230,107,.28),transparent 65%),radial-gradient(420px 380px at 92% 30%,rgba(229,9,20,.4),transparent 65%),radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.35),transparent 60%),rgba(0,0,0,.96);overflow-y:auto}
+.panel{width:100%;max-width:420px;text-align:center;margin:auto}
+.panel .logo{font-size:62px;animation:logoFloat 2.6s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.02)}}
+.heroBox{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.8);margin-top:14px;padding:20px 16px 16px;background:#111}
+#heroBg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(4px) brightness(.42) saturate(1.15);z-index:0}
+.heroBox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,230,107,.16),transparent 45%,transparent 55%,rgba(229,9,20,.22)),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55));z-index:1}
+.heroContent{position:relative;z-index:2}
+.tagline{font-size:21px;font-weight:900;line-height:1.45;color:#fff;margin:0 4px;text-shadow:0 2px 14px #000,0 0 24px rgba(0,0,0,.9)}
 .tagline .t-real{color:#2ee66b;text-shadow:0 0 14px rgba(46,230,107,.8)}
 .tagline .t-fake{color:#ff2a33;text-shadow:0 0 14px rgba(255,42,51,.8)}
-.demoWrap{position:relative;height:128px;margin:14px 0 2px}
-.demoCard{position:absolute;left:50%;top:8px;width:190px;margin-left:-95px;padding:22px 12px;border-radius:18px;background:linear-gradient(180deg,#2a2a2a,#111);border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 44px rgba(0,0,0,.8);font-weight:900;font-size:16px;animation:demoSwipe 3.2s ease-in-out infinite}
+.demoWrap{position:relative;height:122px;margin:12px 0 2px}
+.demoCard{position:absolute;left:50%;top:8px;width:190px;margin-left:-95px;padding:22px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(42,42,42,.92),rgba(17,17,17,.92));border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 44px rgba(0,0,0,.85);font-weight:900;font-size:16px;animation:demoSwipe 3.2s ease-in-out infinite}
 .demoStamp{position:absolute;top:8px;font-family:'Bebas Neue',Arial;font-size:26px;letter-spacing:2px;padding:0 8px;border:3px solid;border-radius:8px;background:rgba(0,0,0,.55)}
 .demoStamp.ds-fake{left:10px;color:#ff2a33;border-color:#ff2a33;transform:rotate(-12deg);animation:demoFake 3.2s ease-in-out infinite}
 .demoStamp.ds-real{right:10px;color:#2ee66b;border-color:#2ee66b;transform:rotate(12deg);animation:demoReal 3.2s ease-in-out infinite}
 @keyframes demoSwipe{0%,100%{transform:translateX(0) rotate(0)}22%{transform:translateX(-52px) rotate(-7deg)}42%{transform:translateX(0) rotate(0)}68%{transform:translateX(52px) rotate(7deg)}88%{transform:translateX(0) rotate(0)}}
 @keyframes demoFake{0%,8%,38%,100%{opacity:0}22%{opacity:1}}
 @keyframes demoReal{0%,52%,84%,100%{opacity:0}68%{opacity:1}}
-.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:2px;padding:0 6px}
+.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:2px;padding:0 4px;text-shadow:0 2px 10px #000}
 .demoArrows .a-fake{color:#ff2a33}.demoArrows .a-real{color:#2ee66b}
 .levelLabel{font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:4px;color:#b3b3b3;margin-top:16px}
 .panel p{color:#d6d6d6;font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
@@ -120,11 +124,13 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 </div></div>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div>
+<div class="heroBox"><img id="heroBg" alt=""><div class="heroContent">
 <div class="tagline">Desliza a la derecha o a la izquierda si crees que un dato es <span class="t-real">Real</span> o <span class="t-fake">Falso</span></div>
 <div class="demoWrap">
 <div class="demoCard"><span class="demoStamp ds-fake">FAKE</span><span class="demoStamp ds-real">REAL</span>¿Esto existe<br>o no? 🤔</div>
 </div>
 <div class="demoArrows"><span class="a-fake">⬅ FAKE</span><span class="a-real">REAL ➡</span></div>
+</div></div>
 <div id="chest"></div>
 <div class="levelLabel">ELIGE TU NIVEL</div>
 <div class="diffRow">
@@ -300,12 +306,12 @@ const CASOS=[
 ["Deportes","Correr arruina las rodillas",0,"En corredores recreativos salen igual o mejor"]
 ];
 const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)}));
-function ponerImagen(img,base){
+function ponerImagen(img,base,w){
  const n=parseInt(base.replace("casos",""));
  const exts=n<=60?[".jpg.jpg",".jpg.webp"]:[".jpg.webp",".jpg.jpg"];
  const dir=location.pathname.replace(/[^/]*$/,"");
  const urls=[];
- exts.forEach(e=>urls.push("https://wsrv.nl/?url="+location.host+dir+base+e+"&w=1000&output=webp&q=80"));
+ exts.forEach(e=>urls.push("https://wsrv.nl/?url="+location.host+dir+base+e+"&w="+(w||1000)+"&output=webp&q=80"));
  exts.forEach(e=>urls.push(base+e));
  let i=0;
  img.onerror=function(){i++;if(i<urls.length)img.src=urls[i];else img.style.display="none"};
@@ -330,7 +336,7 @@ function diffBase(){return difficulty==="facil"?15:difficulty==="normal"?10:7}
 const urlParams=new URLSearchParams(location.search);
 let challengeScore=parseInt(urlParams.get("reto"))||0;
 let challenger=urlParams.get("de")||"";
-let lock=false,ready=false,aiUsed=false,audio=null,pausedLeft=0;
+let lock=false,ready=false,aiUsed=false,audio=null,pausedLeft=0,heroTimer=null;
 let timer=null,timeLeft=15,timerTotal=15,timerEnd=0,startedAt=0,phase="",advanceTimeout=null,titleTimeout=null;
 let soundOn=dbGet("sound")!=="off";
 let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt(dbGet("rScore"))||0:0);
@@ -389,6 +395,7 @@ function closeMenu(){
 }
 function refill(){queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));total=done+queue.length}
 function startGame(mode){
+ if(heroTimer)clearInterval(heroTimer);
  isDaily=mode===true;isEndless=mode==="endless";lives=3;lock=false;overlay.style.display="none";
  done=0;answered=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;results=[];
  if(isDaily){const rng=seededRng("reto-"+new Date().toDateString());queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);total=queue.length}
@@ -537,4 +544,18 @@ if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy
 if(challengeScore)chestText+=(chestText?"<br>":"")+"⚔️ "+esc(challenger||"Alguien")+" te retó con "+challengeScore+" puntos. ¿Puedes superarlo?";
 $("chest").innerHTML=chestText;
 updateDiffUI();updateScore();setEnabled(false);
+(function(){
+ const hero=$("heroBg");if(!hero)return;
+ let bag=mezcla(TODOS);
+ function nextHero(){
+  if(!bag.length)bag=mezcla(TODOS);
+  const item=bag.pop();
+  const pre=new Image();
+  ponerImagen(pre,item.img,500);
+  pre.onload=function(){hero.src=pre.src};
+  if(bag.length){const warm=new Image();ponerImagen(warm,bag[bag.length-1].img,500)}
+ }
+ nextHero();
+ heroTimer=setInterval(nextHero,500);
+})();
 </script></body></html>
