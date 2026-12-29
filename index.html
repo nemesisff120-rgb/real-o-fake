@@ -261,7 +261,8 @@ const CASOS=[
 ];
 const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)}));
 function ponerImagen(img,base){
- const exts=[".jpg.webp",".jpg.jpg",".jpg",".webp"];
+ const n=parseInt(base.replace("casos",""));
+ const exts=n<=60?[".jpg.jpg",".jpg.webp",".jpg",".webp"]:[".jpg.webp",".jpg.jpg",".jpg",".webp"];
  let i=0;
  img.onerror=function(){i++;if(i<exts.length)img.src=base+exts[i];else img.style.display="none"};
  img.src=base+exts[0];
@@ -376,7 +377,7 @@ function show(){
  const ci=$("caseImg");
  ci.style.display="block";
  ponerImagen(ci,queue[0].img);
- if(queue[1]){const pre=new Image();ponerImagen(pre,queue[1].img)}
+ for(let k=1;k<=3&&queue[k];k++){const pre=new Image();ponerImagen(pre,queue[k].img)}
  ready=true;setEnabled(true);msg.textContent="¿REAL o FAKE?";updateScore();startTimer();
 }
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
