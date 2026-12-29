@@ -23,6 +23,9 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #caseCat{font-size:12px;font-weight:900;letter-spacing:3px;color:#ffcc00;text-transform:uppercase;margin-bottom:16px}
 #caseTxt{font-size:30px;font-weight:900;line-height:1.3;transition:font-size .25s}
 #caseTxt.big{font-size:38px}
+#caseImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),transparent 35%,transparent 55%,rgba(0,0,0,.75));z-index:1;pointer-events:none}
+#caseCat,#caseTxt{position:relative;z-index:2;text-shadow:0 2px 14px #000,0 0 30px rgba(0,0,0,.85)}
 #flash{position:absolute;inset:0;opacity:0;pointer-events:none;z-index:2;transition:opacity .3s}
 #stamp{position:absolute;top:30px;left:50%;transform:translateX(-50%) rotate(-12deg) scale(1.6);z-index:3;font-family:'Bebas Neue',Arial;font-size:76px;letter-spacing:4px;padding:0 20px;border:5px solid;border-radius:12px;opacity:0;background:rgba(0,0,0,.55);transition:.18s}
 #stamp.show{opacity:1;transform:translateX(-50%) rotate(-12deg) scale(1)}
@@ -64,7 +67,7 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <div class="stat"><b id="stProgress">0/10</b><small>AVANCE</small></div>
 </div>
 <div id="barWrap"><div id="bar"></div></div><div id="timerWrap"><div id="timerBar"></div></div><div id="timerTxt"></div>
-<div id="card"><div id="caseCat"></div><div id="caseTxt">¿REAL o FAKE?</div><div id="flash"></div><div id="stamp"></div>
+<div id="card"><img id="caseImg" alt=""><div id="caseCat"></div><div id="caseTxt">¿REAL o FAKE?</div><div id="flash"></div><div id="stamp"></div>
 <div id="suspenseTxt"></div><div id="bigMsg"><div id="bigTitle"></div><div id="bigSub"></div></div></div>
 <div id="msg">Elige un modo para jugar</div>
 <div class="helpRow">
@@ -95,26 +98,26 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 </div></div>
 <script>
 const CASOS=[
-["Animales","Un ajolote al que le vuelve a crecer una pata",1,"Regenera patas, cola y hasta partes del corazón y el cerebro"],
-["Animales","Un animalito microscópico sobreviviendo en el espacio",1,"El tardígrado aguanta el vacío, radiación y temperaturas extremas"],
-["Animales","Un camarón que ve colores que tú no puedes ver",1,"El camarón mantis tiene muchos más tipos de receptores de color que nosotros"],
-["Animales","Un pulpo con tres corazones",1,"Dos bombean a las branquias y uno al resto del cuerpo"],
-["Animales","Un animal que hace caca en forma de cubo",1,"El wombat, y la apila para marcar territorio"],
-["Animales","Un reno al que le cambian los ojos de color en invierno",1,"Pasan de dorados en verano a azules en invierno"],
-["Animales","Una medusa que vuelve a ser bebé cuando envejece",1,"La medusa inmortal revierte su ciclo de vida"],
-["Animales","Un camarón que truena su pinza como un disparo",1,"El camarón pistola crea una burbuja que colapsa con un estallido"],
-["Animales","Nutrias agarrándose de las manos para dormir",1,"Lo hacen para no separarse flotando"],
-["Animales","Un cuervo usando una herramienta para sacar comida",1,"Los cuervos fabrican y guardan herramientas"],
-["Animales","Un pez que camina por la playa con las aletas",0,"Hay peces que se arrastran en lodo, ninguno camina por la playa así"],
-["Animales","Una rana transparente que se le ve el corazón latiendo",0,"Hay ranas de cristal, pero no se les ve el corazón así de claro"],
-["Animales","Un pulpo cambiando de color como un semáforo",0,"Cambia de color, pero no en ciclos de semáforo"],
-["Animales","Un murciélago que brilla en la oscuridad",0,"Ningún murciélago produce su propia luz"],
-["Animales","Una araña que teje telarañas doradas enormes",0,"Hay seda amarillenta, no telarañas doradas gigantes"],
-["Animales","Un cangrejo con caparazón de espejo",0,"Ningún cangrejo es reflectivo como espejo"],
-["Animales","Un pájaro que imita el sonido de una motosierra",0,"Imitan muchos sonidos, ese registro no está comprobado"],
-["Animales","Un pez que se infla hasta hacerse cuadrado",0,"El pez globo se hace bola, no cuadrado"],
-["Animales","Una tortuga que vive 300 años",0,"Las más longevas rondan los 190, no 300"],
-["Animales","Un zorro blanco que se vuelve azul en invierno",0,"Cambia a blanco, nunca a azul"],
+["Animales","Cría de cebra café con puntos blancos junto a su mamá rayada",1,"Tira, en Masái Mara, Kenia, 2019. Una mutación le cambió las rayas por lunares"],
+["Animales","Un gorila completamente blanco",1,"Copito de Nieve, el único gorila albino conocido. Vivió casi 40 años en Barcelona"],
+["Animales","Una jirafa blanca entre jirafas normales",1,"Por leucismo. En 2020 quedó un solo macho en Kenia y le pusieron GPS"],
+["Animales","Una jirafa café sólida, sin una mancha",1,"Kipekee, nació en Tennessee en 2023. La anterior registrada fue en 1972"],
+["Animales","Un pingüino rey totalmente negro entre miles normales",1,"Fotografiado en Georgia del Sur. Pasa en 1 de cada 250 mil"],
+["Animales","Un pingüino amarillo entre pingüinos blanco y negro",1,"Fotografiado en Georgia del Sur, también por una mutación de pigmento"],
+["Animales","Un delfín rosa nadando en un río",1,"Vive en el Amazonas y nace gris, se pone rosa de adulto"],
+["Animales","Una tortuga con dos cabezas comiendo",1,"Janus, nació en Ginebra en 1997, la más longeva registrada"],
+["Animales","Un pingüino solo en una playa con gente",1,"Pingu llegó a Nueva Zelanda en 2021, a 3 mil kilómetros de su casa"],
+["Animales","Un alce parado frente a un coche, casi el doble de alto",1,"Un alce mide hasta 2.1 metros solo hasta el hombro"],
+["Animales","Un flamenco amarillo intenso entre flamencos rosas",0,"Hay flamencos negros y blancos registrados, amarillo intenso no"],
+["Animales","Una rana adulta regenerando una pata en un charco",0,"Solo se logró en laboratorio, con un cóctel de 5 medicamentos"],
+["Animales","Un conejo de 1.8 metros junto a una persona",0,"El récord real es Darius: 1.3 metros y 22 kilos"],
+["Animales","Un león adulto con rayas de tigre bien marcadas",0,"Nacen con manchas que se borran, rayas de tigre no"],
+["Animales","Un camaleón totalmente transparente, se le ven los órganos",0,"La rana de cristal sí es así, el camaleón no"],
+["Animales","Una jirafa completamente negra, sin manchas visibles",0,"Los machos viejos se oscurecen, pero las manchas siempre se ven"],
+["Animales","Un mono verde intenso en la selva",0,"Ningún mamífero nace verde, el perezoso se ve así por algas"],
+["Animales","Un caballo adulto con rayas de cebra en todo el cuerpo",0,"Cuerpo completo de cebra solo en el híbrido caballo-cebra"],
+["Animales","Un gato brillando verde en la oscuridad de una casa",0,"Los de laboratorio solo brillan bajo luz ultravioleta"],
+["Animales","Un caballo adulto de 25 centímetros junto a un zapato",0,"El más chico registrado fue Thumbelina: 44.5 centímetros"],
 ["Lugares","Lluvia de peces cayendo sobre un pueblo",1,"Pasa en Yoro, Honduras, casi cada año"],
 ["Lugares","Un lago rosa chicle junto al mar",1,"El lago Hillier en Australia es rosa todo el año"],
 ["Lugares","Piedras que se mueven solas dejando rastro en el desierto",1,"En el Valle de la Muerte, el hielo y el viento las empujan"],
@@ -122,7 +125,7 @@ const CASOS=[
 ["Lugares","Un río que hierve en la selva",1,"En Perú hay un río que llega a casi 100 grados"],
 ["Lugares","Una cascada roja como sangre en la Antártida",1,"Es agua con hierro oxidado saliendo del glaciar"],
 ["Lugares","Cristales gigantes dentro de una cueva en México",1,"En Naica hay cristales de más de 10 metros"],
-["Lugares","Un cráter en el desierto ardiendo por décadas",1,"Darvaza en Turkmenistán lleva ardiendo desde 1971"],
+["Lugares","Un cráter en el desierto ardiendo por décadas",1,"Darvaza en Turkmenistán lleva ardiendo desde hace décadas"],
 ["Lugares","Una montaña de colores como arcoíris",1,"En Perú, los minerales pintan las franjas"],
 ["Lugares","Una playa que brilla azul de noche",1,"El plancton bioluminiscente se enciende con las olas"],
 ["Lugares","Una playa de arena azul",0,"No existe arena naturalmente azul"],
@@ -256,8 +259,9 @@ const CASOS=[
 ["Deportes","Ajedrez quemando calorías como correr",0,"Gasta poco más que estar sentado"],
 ["Deportes","Correr arruinando las rodillas de todos",0,"En corredores recreativos salen igual o mejor"]
 ];
-const allReal=CASOS.filter(c=>c[2]===1).map(c=>({cat:c[0],escena:c[1],real:true,dato:c[3]}));
-const allFake=CASOS.filter(c=>c[2]===0).map(c=>({cat:c[0],escena:c[1],real:false,dato:c[3]}));
+const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)+".jpg"}));
+const allReal=TODOS.filter(c=>c.real);
+const allFake=TODOS.filter(c=>!c.real);
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const dbSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const bien=["¡EXCELENTE!","¡ESA VISTA, ÁGUILA!","¡NI LA IA TE ENGAÑA!","¡CORRECTO, CRACK!","¡ESOOO!"];
@@ -363,6 +367,10 @@ function show(){
  if(!queue.length){if(isEndless)refill();else{endRound();return}}
  caseCat.textContent=queue[0].cat;
  caseTxt.textContent=queue[0].escena;
+ const ci=$("caseImg");
+ ci.onerror=function(){ci.style.display="none"};
+ ci.src=queue[0].img;ci.style.display="block";
+ if(queue[1]){const pre=new Image();pre.src=queue[1].img}
  ready=true;setEnabled(true);msg.textContent="¿REAL o FAKE?";updateScore();startTimer();
 }
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
