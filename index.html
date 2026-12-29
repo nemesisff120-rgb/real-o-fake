@@ -80,7 +80,7 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 </div>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
-<p>¿Esto existe o te lo inventaron?<br>¿Puedes saber si un dato es verdadero o falso?</p>
+<p>¿Esto existe o te lo inventaron?<br>10 casos. 5 reales, 5 inventados.</p>
 <div class="rules">
 <div class="rule"><span>👈</span>Izquierda si es FAKE</div>
 <div class="rule"><span>👉</span>Derecha si es REAL</div>
@@ -262,10 +262,10 @@ const CASOS=[
 const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)}));
 function ponerImagen(img,base){
  const n=parseInt(base.replace("casos",""));
- const exts=n<=60?[".jpg.jpg",".jpg.webp",".jpg",".webp"]:[".jpg.webp",".jpg.jpg",".jpg",".webp"];
- let i=0;
- img.onerror=function(){i++;if(i<exts.length)img.src=base+exts[i];else img.style.display="none"};
- img.src=base+exts[0];
+ const ext=n<=60?".jpg.jpg":".jpg.webp";
+ const dir=location.pathname.replace(/[^/]*$/,"");
+ img.onerror=function(){img.onerror=function(){img.style.display="none"};img.src=base+ext};
+ img.src="https://wsrv.nl/?url="+location.host+dir+base+ext+"&w=1000&output=webp&q=80";
 }
 const allReal=TODOS.filter(c=>c.real);
 const allFake=TODOS.filter(c=>!c.real);
