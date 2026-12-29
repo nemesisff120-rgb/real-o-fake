@@ -54,17 +54,34 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #scoreLine.show{opacity:1}
 button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale(.96)}button:disabled{opacity:.4}
 .hint{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
-#overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 50% 0%,rgba(229,9,20,.5),transparent 60%),rgba(0,0,0,.94);overflow-y:auto}
-.panel{width:100%;max-width:420px;text-align:center}.panel .logo{font-size:76px}
+#overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(420px 380px at 8% 30%,rgba(46,230,107,.28),transparent 65%),radial-gradient(420px 380px at 92% 30%,rgba(229,9,20,.4),transparent 65%),radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.35),transparent 60%),rgba(0,0,0,.96);overflow-y:auto}
+.panel{width:100%;max-width:420px;text-align:center}
+.panel .logo{font-size:82px;animation:logoFloat 2.6s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.02)}}
+.tagline{font-size:21px;font-weight:900;line-height:1.45;color:#fff;margin:18px 6px 4px;text-shadow:0 2px 14px #000}
+.tagline .t-real{color:#2ee66b;text-shadow:0 0 14px rgba(46,230,107,.8)}
+.tagline .t-fake{color:#ff2a33;text-shadow:0 0 14px rgba(255,42,51,.8)}
+.demoWrap{position:relative;height:128px;margin:14px 0 2px}
+.demoCard{position:absolute;left:50%;top:8px;width:190px;margin-left:-95px;padding:22px 12px;border-radius:18px;background:linear-gradient(180deg,#2a2a2a,#111);border:1px solid rgba(255,255,255,.25);box-shadow:0 24px 44px rgba(0,0,0,.8);font-weight:900;font-size:16px;animation:demoSwipe 3.2s ease-in-out infinite}
+.demoStamp{position:absolute;top:8px;font-family:'Bebas Neue',Arial;font-size:26px;letter-spacing:2px;padding:0 8px;border:3px solid;border-radius:8px;background:rgba(0,0,0,.55)}
+.demoStamp.ds-fake{left:10px;color:#ff2a33;border-color:#ff2a33;transform:rotate(-12deg);animation:demoFake 3.2s ease-in-out infinite}
+.demoStamp.ds-real{right:10px;color:#2ee66b;border-color:#2ee66b;transform:rotate(12deg);animation:demoReal 3.2s ease-in-out infinite}
+@keyframes demoSwipe{0%,100%{transform:translateX(0) rotate(0)}22%{transform:translateX(-52px) rotate(-7deg)}42%{transform:translateX(0) rotate(0)}68%{transform:translateX(52px) rotate(7deg)}88%{transform:translateX(0) rotate(0)}}
+@keyframes demoFake{0%,8%,38%,100%{opacity:0}22%{opacity:1}}
+@keyframes demoReal{0%,52%,84%,100%{opacity:0}68%{opacity:1}}
+.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:2px;padding:0 6px}
+.demoArrows .a-fake{color:#ff2a33}.demoArrows .a-real{color:#2ee66b}
+.levelLabel{font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:4px;color:#b3b3b3;margin-top:16px}
 .panel p{color:#d6d6d6;font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
-.bigBtn{width:100%;font-family:'Bebas Neue',Arial;font-size:27px;letter-spacing:2px;padding:16px 0 13px;border-radius:16px;margin-top:12px;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.bigBtn{position:relative;overflow:hidden;width:100%;font-family:'Bebas Neue',Arial;font-size:29px;letter-spacing:2px;padding:17px 0 14px;border-radius:18px;margin-top:12px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.4)}
+.bigBtn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
 #playBtn,#againBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
 #dailyBtn{background:linear-gradient(180deg,#ffcc00,#e69c00);color:#111}
 #endlessBtn{background:linear-gradient(180deg,#8b3dff,#5b1bb5)}#shareBtn{background:#25D366}
-.rules{display:flex;gap:8px;margin:18px 0}.rule{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 6px;font-size:12px;font-weight:800}
-.rule span{display:block;font-size:26px;margin-bottom:6px}#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6}
-.diffRow{display:flex;gap:8px;margin:14px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:1px;padding:11px 4px 8px;border-radius:14px}
-.diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.25)}
+#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6;margin-top:10px}
+.diffRow{display:flex;gap:8px;margin:10px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:1px;padding:12px 4px 9px;border-radius:14px}
+.diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.3);box-shadow:0 0 18px rgba(229,9,20,.45)}
 #menuOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88)}
 .menuPanel{width:100%;max-width:400px;background:linear-gradient(180deg,#1e1e1e,#0d0d0d);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:24px 20px;box-shadow:0 40px 80px rgba(0,0,0,.85)}
 .menuPanel h2{font-family:'Bebas Neue',Arial;font-size:38px;letter-spacing:3px;margin:0 0 16px}
@@ -103,13 +120,13 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 </div></div>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div>
-<p>¿Esto existe o te lo inventaron?<br>10 casos. 5 reales, 5 inventados.</p>
-<div class="rules">
-<div class="rule"><span>👈</span>Izquierda si es FAKE</div>
-<div class="rule"><span>👉</span>Derecha si es REAL</div>
-<div class="rule"><span>💡</span>Al revelar te decimos qué es</div>
+<div class="tagline">Desliza a la derecha o a la izquierda si crees que un dato es <span class="t-real">Real</span> o <span class="t-fake">Falso</span></div>
+<div class="demoWrap">
+<div class="demoCard"><span class="demoStamp ds-fake">FAKE</span><span class="demoStamp ds-real">REAL</span>¿Esto existe<br>o no? 🤔</div>
 </div>
+<div class="demoArrows"><span class="a-fake">⬅ FAKE</span><span class="a-real">REAL ➡</span></div>
 <div id="chest"></div>
+<div class="levelLabel">ELIGE TU NIVEL</div>
 <div class="diffRow">
 <button class="diffBtn" data-diff="facil" onclick="setDiff('facil')">😌 FÁCIL · 15S</button>
 <button class="diffBtn" data-diff="normal" onclick="setDiff('normal')">😤 NORMAL · 10S</button>
