@@ -259,7 +259,13 @@ const CASOS=[
 ["Deportes","Ajedrez quemando calorías como correr",0,"Gasta poco más que estar sentado"],
 ["Deportes","Correr arruinando las rodillas de todos",0,"En corredores recreativos salen igual o mejor"]
 ];
-const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)+".jpg"}));
+const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)}));
+function ponerImagen(img,base){
+ const exts=[".jpg.webp",".jpg.jpg",".jpg",".webp"];
+ let i=0;
+ img.onerror=function(){i++;if(i<exts.length)img.src=base+exts[i];else img.style.display="none"};
+ img.src=base+exts[0];
+}
 const allReal=TODOS.filter(c=>c.real);
 const allFake=TODOS.filter(c=>!c.real);
 const dbGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
@@ -368,9 +374,9 @@ function show(){
  caseCat.textContent=queue[0].cat;
  caseTxt.textContent=queue[0].escena;
  const ci=$("caseImg");
- ci.onerror=function(){ci.style.display="none"};
- ci.src=queue[0].img;ci.style.display="block";
- if(queue[1]){const pre=new Image();pre.src=queue[1].img}
+ ci.style.display="block";
+ ponerImagen(ci,queue[0].img);
+ if(queue[1]){const pre=new Image();ponerImagen(pre,queue[1].img)}
  ready=true;setEnabled(true);msg.textContent="¿REAL o FAKE?";updateScore();startTimer();
 }
 function spend(n){if(coins<n){msg.textContent="🪙 No te alcanza, cabeza de chorlito";soundBad();return false}coins-=n;updateScore();return true}
