@@ -55,36 +55,38 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale(.96)}button:disabled{opacity:.4}
 .hint{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
 #overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:18px 20px 24px;background:radial-gradient(420px 380px at 8% 30%,rgba(46,230,107,.28),transparent 65%),radial-gradient(420px 380px at 92% 30%,rgba(229,9,20,.4),transparent 65%),radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.35),transparent 60%),rgba(0,0,0,.96);overflow-y:auto}
-.panel{width:100%;max-width:420px;text-align:center;margin:auto}
-.panel .logo{font-size:62px;animation:logoFloat 2.6s ease-in-out infinite}
+.panel{position:relative;width:100%;max-width:420px;text-align:center;margin:auto}
+#startMenuBtn{position:absolute;left:0;top:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;z-index:3}
+.panel .logo{font-size:70px;animation:logoFloat 2.6s ease-in-out infinite}
 @keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.02)}}
-.heroBox{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.8);margin-top:14px;padding:20px 16px 16px;background:#111}
+.heroBox{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.8);margin-top:18px;padding:28px 18px 22px;background:#111}
 #heroBg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(4px) brightness(.42) saturate(1.15);z-index:0}
 .heroBox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,230,107,.16),transparent 45%,transparent 55%,rgba(229,9,20,.22)),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55));z-index:1}
 .heroContent{position:relative;z-index:2}
-.tagline{font-size:21px;font-weight:900;line-height:1.45;color:#fff;margin:0 4px;text-shadow:0 2px 14px #000,0 0 24px rgba(0,0,0,.9)}
+.tagline{font-size:24px;font-weight:900;line-height:1.5;color:#fff;margin:0 4px;text-shadow:0 2px 14px #000,0 0 24px rgba(0,0,0,.9)}
 .tagline .t-real{color:#2ee66b;text-shadow:0 0 14px rgba(46,230,107,.8)}
 .tagline .t-fake{color:#ff2a33;text-shadow:0 0 14px rgba(255,42,51,.8)}
-.demoWrap{position:relative;height:122px;margin:12px 0 2px}
-.demoCard{position:absolute;left:50%;top:8px;width:190px;margin-left:-95px;padding:22px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(42,42,42,.92),rgba(17,17,17,.92));border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 44px rgba(0,0,0,.85);font-weight:900;font-size:16px;animation:demoSwipe 3.2s ease-in-out infinite}
+.demoWrap{position:relative;height:148px;margin:18px 0 4px}
+.demoCard{position:absolute;left:50%;top:14px;width:210px;margin-left:-105px;padding:26px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(42,42,42,.92),rgba(17,17,17,.92));border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 44px rgba(0,0,0,.85);font-weight:900;font-size:18px;animation:demoSwipe 3.2s ease-in-out infinite}
 .demoStamp{position:absolute;top:8px;font-family:'Bebas Neue',Arial;font-size:26px;letter-spacing:2px;padding:0 8px;border:3px solid;border-radius:8px;background:rgba(0,0,0,.55)}
 .demoStamp.ds-fake{left:10px;color:#ff2a33;border-color:#ff2a33;transform:rotate(-12deg);animation:demoFake 3.2s ease-in-out infinite}
 .demoStamp.ds-real{right:10px;color:#2ee66b;border-color:#2ee66b;transform:rotate(12deg);animation:demoReal 3.2s ease-in-out infinite}
 @keyframes demoSwipe{0%,100%{transform:translateX(0) rotate(0)}22%{transform:translateX(-52px) rotate(-7deg)}42%{transform:translateX(0) rotate(0)}68%{transform:translateX(52px) rotate(7deg)}88%{transform:translateX(0) rotate(0)}}
 @keyframes demoFake{0%,8%,38%,100%{opacity:0}22%{opacity:1}}
 @keyframes demoReal{0%,52%,84%,100%{opacity:0}68%{opacity:1}}
-.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:2px;padding:0 4px;text-shadow:0 2px 10px #000}
+.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:21px;letter-spacing:2px;padding:0 4px;text-shadow:0 2px 10px #000}
 .demoArrows .a-fake{color:#ff2a33}.demoArrows .a-real{color:#2ee66b}
-.levelLabel{font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:4px;color:#b3b3b3;margin-top:16px}
+.levelLabel{font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:4px;color:#b3b3b3;margin-top:22px}
 .panel p{color:#d6d6d6;font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
 .bigBtn{position:relative;overflow:hidden;width:100%;font-family:'Bebas Neue',Arial;font-size:29px;letter-spacing:2px;padding:17px 0 14px;border-radius:18px;margin-top:12px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.4)}
 .bigBtn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
+#playBtn{font-size:38px;padding:22px 0 18px;margin-top:18px}
 #playBtn,#againBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
-#dailyBtn{background:linear-gradient(180deg,#ffcc00,#e69c00);color:#111}
-#endlessBtn{background:linear-gradient(180deg,#8b3dff,#5b1bb5)}#shareBtn{background:#25D366}
-#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6;margin-top:10px}
-.diffRow{display:flex;gap:8px;margin:10px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:1px;padding:12px 4px 9px;border-radius:14px}
+.btn-daily{background:linear-gradient(180deg,#ffcc00,#e69c00);color:#111}
+.btn-endless{background:linear-gradient(180deg,#8b3dff,#5b1bb5)}#shareBtn{background:#25D366}
+#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6;margin-top:14px}
+.diffRow{display:flex;gap:8px;margin:12px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-family:'Bebas Neue',Arial;font-size:21px;letter-spacing:1px;padding:14px 4px 11px;border-radius:14px}
 .diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.3);box-shadow:0 0 18px rgba(229,9,20,.45)}
 #menuOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88)}
 .menuPanel{width:100%;max-width:400px;background:linear-gradient(180deg,#1e1e1e,#0d0d0d);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:24px 20px;box-shadow:0 40px 80px rgba(0,0,0,.85)}
@@ -119,10 +121,13 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <div class="mstat"><b id="stCoins">0</b><small>MONEDAS</small></div>
 <div class="mstat"><b id="stStreak">1</b><small>DÍAS DE RACHA</small></div>
 </div>
+<button class="bigBtn btn-daily" onclick="startGame(true);closeMenu()">📅 RETO DIARIO</button>
+<button class="bigBtn btn-endless" onclick="startGame('endless');closeMenu()">♾️ MODO INFINITO · 3 VIDAS</button>
 <button class="bigBtn" id="menuShareBtn" onclick="shareResult(this)">📲 RETAR A UN AMIGO</button>
 <button class="bigBtn" id="menuCloseBtn" onclick="closeMenu()">▶ SEGUIR JUGANDO</button>
 </div></div>
 <div id="overlay"><div class="panel" id="panel">
+<button id="startMenuBtn">☰</button>
 <div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div>
 <div class="heroBox"><img id="heroBg" alt=""><div class="heroContent">
 <div class="tagline">Desliza a la derecha o a la izquierda si crees que un dato es <span class="t-real">Real</span> o <span class="t-fake">Falso</span></div>
@@ -139,8 +144,6 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <button class="diffBtn" data-diff="dificil" onclick="setDiff('dificil')">💀 DIFÍCIL · 7S</button>
 </div>
 <button class="bigBtn" id="playBtn" onclick="startGame(false)">▶ JUGAR</button>
-<button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button>
-<button class="bigBtn" id="endlessBtn" onclick="startGame('endless')">♾️ MODO INFINITO · 3 VIDAS</button>
 </div></div>
 <script>
 const CASOS=[
@@ -384,11 +387,13 @@ function startTimer(){
  timerBar.style.width="100%";timerBar.style.background="#34c759";timerTxt.textContent="⏱ "+Math.ceil(timeLeft);
  runTimer();
 }
-$("menuBtn").onclick=function(){
+function openMenu(){
  updateScore();
  if(timer&&ready&&!lock){pausedLeft=timerEnd-Date.now();stopTimer()}else pausedLeft=0;
  $("menuOverlay").style.display="flex";
-};
+}
+$("menuBtn").onclick=openMenu;
+$("startMenuBtn").onclick=openMenu;
 function closeMenu(){
  $("menuOverlay").style.display="none";
  if(pausedLeft>0&&ready&&!lock){timerEnd=Date.now()+pausedLeft;pausedLeft=0;runTimer()}
@@ -396,6 +401,7 @@ function closeMenu(){
 function refill(){queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));total=done+queue.length}
 function startGame(mode){
  if(heroTimer)clearInterval(heroTimer);
+ pausedLeft=0;
  isDaily=mode===true;isEndless=mode==="endless";lives=3;lock=false;overlay.style.display="none";
  done=0;answered=0;p=0;score=0;racha=0;bestRacha=0;roundFails=0;results=[];
  if(isDaily){const rng=seededRng("reto-"+new Date().toDateString());queue=mezcla(mezcla(allReal,rng).slice(0,5).concat(mezcla(allFake,rng).slice(0,5)),rng);total=queue.length}
@@ -423,7 +429,7 @@ function endRound(){
  const title=isEndless?"♾️ Aguantaste "+done+" casos":(p===total?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
  const challengeMsg=challengeScore?(score>challengeScore?"<br>⚔️ ¡Le ganaste al reto de "+challengeScore+" puntos! 🏆":"<br>⚔️ El reto era "+challengeScore+"... te faltaron "+(challengeScore-score+1)+" puntos 😬"):"";
  const grid=results.map((r,i)=>(i>0&&i%10===0?"<br>":"")+r).join("");
- $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+(isEndless?answered:total)+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 RETAR A UN AMIGO</button>';
+ $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+(isEndless?answered:total)+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn btn-daily" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn btn-endless" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 RETAR A UN AMIGO</button>';
  overlay.style.display="flex";updateDiffUI();
  if(grade==="S"||grade==="A")confetti();
  updateScore();
