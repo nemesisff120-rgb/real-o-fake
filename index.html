@@ -38,9 +38,9 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 @keyframes floatUp{to{transform:translateY(-80px);opacity:0}}
 #msg{min-height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;padding:8px}
 .helpRow{display:flex;gap:8px;margin:6px 0 12px}.help{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;padding:12px 4px;border-radius:14px}
-.help.used{opacity:.35}.mainRow{display:flex;gap:12px}
-#fake,#real{flex:1;font-size:19px;font-weight:900;padding:18px 0;border-radius:16px}
-#fake{background:linear-gradient(180deg,#f6121d,#b00610);color:#fff}#real{background:linear-gradient(180deg,#fff,#d9d9d9);color:#111}
+.help.used{opacity:.35}
+#scoreLine{min-height:64px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;line-height:1.45;color:#ffcc00;padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;opacity:0;transition:opacity .25s}
+#scoreLine.show{opacity:1}
 button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale(.96)}button:disabled{opacity:.4}
 .hint{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
 #overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 50% 0%,rgba(229,9,20,.5),transparent 60%),rgba(0,0,0,.94);overflow-y:auto}
@@ -75,8 +75,8 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <button class="help" id="aiBtn">🤖 IA · 15🪙</button>
 <button class="help" id="skipBtn">⏭ Saltar · 10🪙</button>
 </div>
-<div class="mainRow"><button id="fake">⬅ FAKE</button><button id="real">REAL ➡</button></div>
-<div class="hint">DESLIZA LA TARJETA O TOCA UN BOTÓN</div>
+<div id="scoreLine"></div>
+<div class="hint">⬅ DESLIZA SI ES FAKE · DESLIZA SI ES REAL ➡</div>
 </div>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo">REAL <span>O</span> FAKE?</div>
@@ -262,10 +262,14 @@ const CASOS=[
 const TODOS=CASOS.map((c,i)=>({cat:c[0],escena:c[1],real:c[2]===1,dato:c[3],img:"casos"+(i+1)}));
 function ponerImagen(img,base){
  const n=parseInt(base.replace("casos",""));
- const ext=n<=60?".jpg.jpg":".jpg.webp";
+ const exts=n<=60?[".jpg.jpg",".jpg.webp"]:[".jpg.webp",".jpg.jpg"];
  const dir=location.pathname.replace(/[^/]*$/,"");
- img.onerror=function(){img.onerror=function(){img.style.display="none"};img.src=base+ext};
- img.src="https://wsrv.nl/?url="+location.host+dir+base+ext+"&w=1000&output=webp&q=80";
+ const urls=[];
+ exts.forEach(e=>urls.push("https://wsrv.nl/?url="+location.host+dir+base+e+"&w=1000&output=webp&q=80"));
+ exts.forEach(e=>urls.push(base+e));
+ let i=0;
+ img.onerror=function(){i++;if(i<urls.length)img.src=urls[i];else img.style.display="none"};
+ img.src=urls[0];
 }
 const allReal=TODOS.filter(c=>c.real);
 const allFake=TODOS.filter(c=>!c.real);
@@ -293,8 +297,8 @@ let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt
 let coins=dbGet("coins")===null?30:parseInt(dbGet("coins"));
 let dayStreak=parseInt(dbGet("dayStreak"))||0;
 const $=id=>document.getElementById(id);
-const card=$("card"),caseCat=$("caseCat"),caseTxt=$("caseTxt"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt"),bigMsg=$("bigMsg"),bigTitle=$("bigTitle"),bigSub=$("bigSub"),suspenseTxt=$("suspenseTxt");
-const playBtns=[$("fake"),$("real"),$("zoomBtn"),$("aiBtn"),$("skipBtn")];
+const card=$("card"),caseCat=$("caseCat"),caseTxt=$("caseTxt"),msg=$("msg"),stamp=$("stamp"),bar=$("bar"),overlay=$("overlay"),flash=$("flash"),timerBar=$("timerBar"),timerTxt=$("timerTxt"),bigMsg=$("bigMsg"),bigTitle=$("bigTitle"),bigSub=$("bigSub"),suspenseTxt=$("suspenseTxt"),scoreLine=$("scoreLine");
+const playBtns=[$("zoomBtn"),$("aiBtn"),$("skipBtn")];
 function setEnabled(on){playBtns.forEach(b=>b.disabled=!on)}
 function save(){dbSet(recordKey(),record);dbSet("coins",coins)}
 function updateDiffUI(){document.querySelectorAll(".diffBtn").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty))}
@@ -365,6 +369,7 @@ function endRound(){
 function show(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="100%";timerBar.style.background="#34c759";
  stamp.className="";stamp.style.opacity=0;bigMsg.className="";suspenseTxt.className="";
+ scoreLine.className="";scoreLine.textContent="";
  card.classList.remove("suspense");phase="";
  zoomed=false;zoomPaid=false;aiUsed=false;ready=false;
  caseTxt.classList.remove("big");flash.style.opacity=0;
@@ -408,23 +413,25 @@ function advance(){
  setTimeout(()=>{card.style.opacity=1;lock=false;show()},260);
 }
 card.addEventListener("click",()=>{if(phase==="reveal")advance()});
-function reveal(item,correct,title,sub,wait){
+function reveal(item,correct,title,sub,scoreTxt,wait){
  phase="reveal";card.classList.remove("suspense");suspenseTxt.className="";
  showStamp(item.real);
  flash.style.background=correct?"rgba(52,199,89,.35)":"rgba(229,9,20,.4)";flash.style.opacity=1;
  bigTitle.textContent=title;bigTitle.style.color=correct?"#34c759":"#ff2a33";
  bigSub.textContent=sub;bigMsg.className="show";
+ scoreLine.textContent=scoreTxt||"";
+ scoreLine.className=scoreTxt?"show":"";
  msg.textContent="Toca la tarjeta para seguir";updateScore();
  advanceTimeout=setTimeout(advance,wait);
 }
-function suspense(item,choice,correct,title,sub,wait){
+function suspense(item,choice,correct,title,sub,scoreTxt,wait){
  phase="suspense";card.style.transition="transform .25s";card.style.transform="";
  stamp.style.opacity=0;
  suspenseTxt.textContent=choice===null?"⏰":(choice?"¿REAL...?":"¿FAKE...?");
  suspenseTxt.className="show";card.classList.add("suspense");
  msg.textContent=choice===null?"Se acabó el tiempo...":"¿Acertaste... o no?";
  drumroll();if(navigator.vibrate)navigator.vibrate([30,60,30,60,30]);
- setTimeout(()=>reveal(item,correct,title,sub,wait),1200);
+ setTimeout(()=>reveal(item,correct,title,sub,scoreTxt,wait),1200);
 }
 function infoTxt(item){return "💡 "+item.dato}
 function timeout(){
@@ -432,29 +439,31 @@ function timeout(){
  const item=queue.shift();racha=0;roundFails++;done++;answered++;results.push("🟨");
  if(isEndless)lives--;
  setTimeout(()=>soundBad(),1200);
- suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",infoTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):""),2800);
+ suspense(item,null,false,"¡SE ACABÓ EL TIEMPO!",infoTxt(item),isEndless?"❤️ Te quedan "+Math.max(0,lives)+" vidas":"",2800);
 }
 function answer(v){
  if(!ready||lock||!queue.length)return;lock=true;setEnabled(false);stopTimer();
  const fast=(Date.now()-startedAt)<diffBase()*350;
  const item=queue.shift();const correct=v===item.real;answered++;
- let title,sub,wait;
+ let title,sub,scoreTxt,wait;
  if(correct){
   p++;racha++;bestRacha=Math.max(bestRacha,racha);done++;results.push("🟩");coins+=fast?2:1;
   const pts=(100+(fast?50:0))*comboMult();score+=pts;
   title=racha>=5?"🔥 ¡"+racha+" SEGUIDAS!":azar(bien);
-  sub="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙")+" · "+infoTxt(item);
+  sub=infoTxt(item);
+  scoreTxt="+"+pts+" puntos"+(comboMult()>1?" 🔥 Combo x"+comboMult():"")+(racha%5===0?" ⏱️ ¡Ahora más rápido!":"")+(fast?" · ⚡ +2🪙":" · +1🪙");
   wait=2400;
   setTimeout(()=>{soundOk();floatCoin("+"+pts);if(navigator.vibrate)navigator.vibrate(60);if(racha%5===0)confetti()},1200);
  }else{
   racha=0;roundFails++;done++;results.push("🟥");if(isEndless)lives--;
-  title=azar(mal);sub=infoTxt(item)+(isEndless?" · ❤️ "+Math.max(0,lives):"");wait=3000;
+  title=azar(mal);sub=infoTxt(item);
+  scoreTxt=isEndless?"❤️ Te quedan "+Math.max(0,lives)+" vidas":"💔 Racha perdida";
+  wait=3000;
   setTimeout(()=>{soundBad();if(navigator.vibrate)navigator.vibrate([90,50,90])},1200);
  }
  if(score>record)record=score;
- suspense(item,v,correct,title,sub,wait);
+ suspense(item,v,correct,title,sub,scoreTxt,wait);
 }
-$("fake").onclick=()=>answer(false);$("real").onclick=()=>answer(true);
 let startX=0,dragging=false;
 card.addEventListener("touchstart",e=>{if(!ready||lock)return;dragging=true;startX=e.touches[0].clientX;card.style.transition="none"},{passive:true});
 card.addEventListener("touchmove",e=>{if(!dragging||lock)return;const d=e.touches[0].clientX-startX;card.style.transform="translateX("+d+"px) rotate("+(d/15)+"deg)";if(Math.abs(d)>25)showStamp(d>0,Math.min(1,Math.abs(d)/110))},{passive:true});
