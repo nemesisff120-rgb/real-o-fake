@@ -15,9 +15,11 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 .lg-real{color:#2ee66b;text-shadow:0 0 18px rgba(46,230,107,.85),0 0 42px rgba(46,230,107,.45),0 3px 0 #0a5c2a}
 .lg-o{color:#fff;text-shadow:0 0 16px rgba(255,255,255,.7),0 3px 0 #555}
 .lg-fake{color:#ff2a33;text-shadow:0 0 18px rgba(255,42,51,.9),0 0 42px rgba(229,9,20,.55),0 3px 0 #6e040a}
-#soundBtn{position:absolute;right:0;top:2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:50%;font-size:19px}
-.stats{display:flex;gap:8px;margin:14px 0 4px}.stat{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:8px 2px}
-.stat b{display:block;font-size:16px}.stat small{font-size:9px;font-weight:800;color:#b3b3b3}
+#soundBtn,#menuBtn{position:absolute;top:2px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:50%;font-size:19px}
+#soundBtn{right:0}#menuBtn{left:0;font-size:22px}
+.progressRow{display:flex;justify-content:center;margin:12px 0 2px}
+#avancePill{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:6px 20px;font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:2px}
+#avancePill small{color:#b3b3b3;font-size:14px;letter-spacing:3px;margin-right:8px}
 #barWrap,#timerWrap{height:6px;background:rgba(255,255,255,.14);border-radius:999px;margin:10px 2px 0;overflow:hidden}
 #bar{height:100%;width:0;background:linear-gradient(90deg,#8f060f,#E50914,#ff4d4d);transition:width .4s}
 #timerBar{height:100%;width:100%;background:#34c759}#timerTxt{font-size:12px;font-weight:900;color:#b3b3b3;margin-top:5px;min-height:16px}
@@ -42,7 +44,11 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 .coinFloat{position:fixed;z-index:9;font-weight:900;font-size:24px;color:#ffcc00;animation:floatUp 1s forwards;pointer-events:none}
 @keyframes floatUp{to{transform:translateY(-80px);opacity:0}}
 #msg{min-height:50px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;padding:8px}
-.helpRow{display:flex;gap:8px;margin:6px 0 12px}.help{flex:1;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:13px;font-weight:800;padding:12px 4px;border-radius:14px}
+.helpRow{display:flex;gap:8px;margin:6px 0 12px}
+.help{flex:1;color:#fff;font-family:'Bebas Neue',Arial;font-size:21px;letter-spacing:1.5px;padding:13px 2px;border-radius:16px;border:2px solid;box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#timeBtn{background:linear-gradient(180deg,#0e5a6e,#07333f);border-color:#22c8ee;text-shadow:0 0 12px rgba(34,200,238,.8)}
+#aiBtn{background:linear-gradient(180deg,#5b1bb5,#340d6e);border-color:#a86bff;text-shadow:0 0 12px rgba(168,107,255,.9)}
+#skipBtn{background:linear-gradient(180deg,#8a4d00,#4d2a00);border-color:#ff9f1a;text-shadow:0 0 12px rgba(255,159,26,.8)}
 .help.used{opacity:.35}
 #scoreLine{min-height:64px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;line-height:1.45;color:#ffcc00;padding:10px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;opacity:0;transition:opacity .25s}
 #scoreLine.show{opacity:1}
@@ -51,38 +57,50 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 #overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(600px 400px at 50% 0%,rgba(229,9,20,.5),transparent 60%),rgba(0,0,0,.94);overflow-y:auto}
 .panel{width:100%;max-width:420px;text-align:center}.panel .logo{font-size:76px}
 .panel p{color:#d6d6d6;font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
-.bigBtn{width:100%;font-size:20px;font-weight:900;padding:19px 0;border-radius:16px;margin-top:12px;color:#fff}
+.bigBtn{width:100%;font-family:'Bebas Neue',Arial;font-size:27px;letter-spacing:2px;padding:16px 0 13px;border-radius:16px;margin-top:12px;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}
 #playBtn,#againBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
 #dailyBtn{background:linear-gradient(180deg,#ffcc00,#e69c00);color:#111}
 #endlessBtn{background:linear-gradient(180deg,#8b3dff,#5b1bb5)}#shareBtn{background:#25D366}
 .rules{display:flex;gap:8px;margin:18px 0}.rule{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 6px;font-size:12px;font-weight:800}
 .rule span{display:block;font-size:26px;margin-bottom:6px}#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6}
-.diffRow{display:flex;gap:8px;margin:14px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-size:14px;font-weight:800;padding:12px 4px;border-radius:14px}
+.diffRow{display:flex;gap:8px;margin:14px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-family:'Bebas Neue',Arial;font-size:19px;letter-spacing:1px;padding:11px 4px 8px;border-radius:14px}
 .diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.25)}
+#menuOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88)}
+.menuPanel{width:100%;max-width:400px;background:linear-gradient(180deg,#1e1e1e,#0d0d0d);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:24px 20px;box-shadow:0 40px 80px rgba(0,0,0,.85)}
+.menuPanel h2{font-family:'Bebas Neue',Arial;font-size:38px;letter-spacing:3px;margin:0 0 16px}
+.menuStats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mstat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 4px}
+.mstat b{display:block;font-size:24px}.mstat small{font-size:10px;font-weight:800;letter-spacing:2px;color:#b3b3b3}
+#menuShareBtn{background:#25D366}#menuCloseBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
 .confetti{position:fixed;font-size:28px;animation:fall 1.2s forwards;pointer-events:none;z-index:30}
 @keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:0}}
 </style></head><body>
 <div class="wrap">
-<div class="top"><div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div><button id="soundBtn">🔊</button></div>
-<div class="stats">
-<div class="stat"><b id="stPoints">0</b><small>PUNTOS</small></div>
-<div class="stat"><b id="stRecord">0</b><small>RÉCORD</small></div>
-<div class="stat"><b id="stCoins">0</b><small>MONEDAS</small></div>
-<div class="stat"><b id="stStreak">1</b><small>DÍAS</small></div>
-<div class="stat"><b id="stProgress">0/10</b><small>AVANCE</small></div>
-</div>
+<div class="top"><button id="menuBtn">☰</button><div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div><button id="soundBtn">🔊</button></div>
+<div class="progressRow"><div id="avancePill"><small>AVANCE</small><span id="stProgress">0/10</span></div></div>
 <div id="barWrap"><div id="bar"></div></div><div id="timerWrap"><div id="timerBar"></div></div><div id="timerTxt"></div>
 <div id="card"><img id="caseImg" alt=""><div id="caseCat"></div><div id="caseTxt">¿REAL o FAKE?</div><div id="flash"></div><div id="stamp"></div>
 <div id="suspenseTxt"></div><div id="bigMsg"><div id="bigTitle"></div><div id="bigSub"></div></div></div>
 <div id="msg">Elige un modo para jugar</div>
 <div class="helpRow">
-<button class="help" id="timeBtn">⏱ +5 seg · 10🪙</button>
+<button class="help" id="timeBtn">⏱ +5 SEG · 10🪙</button>
 <button class="help" id="aiBtn">🤖 IA · 15🪙</button>
-<button class="help" id="skipBtn">⏭ Saltar · 10🪙</button>
+<button class="help" id="skipBtn">⏭ SALTAR · 10🪙</button>
 </div>
 <div id="scoreLine"></div>
 <div class="hint">⬅ DESLIZA SI ES FAKE · DESLIZA SI ES REAL ➡</div>
 </div>
+<div id="menuOverlay"><div class="menuPanel">
+<h2>MENÚ</h2>
+<div class="menuStats">
+<div class="mstat"><b id="stPoints">0</b><small>PUNTOS</small></div>
+<div class="mstat"><b id="stRecord">0</b><small>RÉCORD</small></div>
+<div class="mstat"><b id="stCoins">0</b><small>MONEDAS</small></div>
+<div class="mstat"><b id="stStreak">1</b><small>DÍAS DE RACHA</small></div>
+</div>
+<button class="bigBtn" id="menuShareBtn" onclick="shareResult(this)">📲 RETAR A UN AMIGO</button>
+<button class="bigBtn" id="menuCloseBtn" onclick="closeMenu()">▶ SEGUIR JUGANDO</button>
+</div></div>
 <div id="overlay"><div class="panel" id="panel">
 <div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div>
 <p>¿Esto existe o te lo inventaron?<br>10 casos. 5 reales, 5 inventados.</p>
@@ -93,9 +111,9 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 </div>
 <div id="chest"></div>
 <div class="diffRow">
-<button class="diffBtn" data-diff="facil" onclick="setDiff('facil')">😌 Fácil · 15s</button>
-<button class="diffBtn" data-diff="normal" onclick="setDiff('normal')">😤 Normal · 10s</button>
-<button class="diffBtn" data-diff="dificil" onclick="setDiff('dificil')">💀 Difícil · 7s</button>
+<button class="diffBtn" data-diff="facil" onclick="setDiff('facil')">😌 FÁCIL · 15S</button>
+<button class="diffBtn" data-diff="normal" onclick="setDiff('normal')">😤 NORMAL · 10S</button>
+<button class="diffBtn" data-diff="dificil" onclick="setDiff('dificil')">💀 DIFÍCIL · 7S</button>
 </div>
 <button class="bigBtn" id="playBtn" onclick="startGame(false)">▶ JUGAR</button>
 <button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button>
@@ -295,7 +313,7 @@ function diffBase(){return difficulty==="facil"?15:difficulty==="normal"?10:7}
 const urlParams=new URLSearchParams(location.search);
 let challengeScore=parseInt(urlParams.get("reto"))||0;
 let challenger=urlParams.get("de")||"";
-let lock=false,ready=false,aiUsed=false,audio=null;
+let lock=false,ready=false,aiUsed=false,audio=null,pausedLeft=0;
 let timer=null,timeLeft=15,timerTotal=15,timerEnd=0,startedAt=0,phase="",advanceTimeout=null,titleTimeout=null;
 let soundOn=dbGet("sound")!=="off";
 let record=parseInt(dbGet("rScore_"+difficulty))||(difficulty==="facil"?parseInt(dbGet("rScore"))||0:0);
@@ -326,9 +344,8 @@ function updateScore(){
 function comboMult(){return Math.min(4,1+Math.floor(racha/5))}
 function roundTime(){const baja=difficulty==="facil"?2.5:difficulty==="normal"?1.5:1;const piso=difficulty==="facil"?5:difficulty==="normal"?4:3.5;return Math.max(piso,diffBase()-Math.floor(racha/5)*baja)}
 function stopTimer(){if(timer)clearInterval(timer);timer=null}
-function startTimer(){
- stopTimer();timerTotal=roundTime();timeLeft=timerTotal;startedAt=Date.now();timerEnd=startedAt+timerTotal*1000;
- timerBar.style.width="100%";timerBar.style.background="#34c759";timerTxt.textContent="⏱ "+Math.ceil(timeLeft);
+function runTimer(){
+ stopTimer();
  timer=setInterval(()=>{
   timeLeft=(timerEnd-Date.now())/1000;
   timerBar.style.width=Math.min(100,Math.max(0,timeLeft/timerTotal*100))+"%";
@@ -338,6 +355,20 @@ function startTimer(){
   else timerBar.style.background="#34c759";
   if(timeLeft<=0){stopTimer();timeout()}
  },100);
+}
+function startTimer(){
+ timerTotal=roundTime();timeLeft=timerTotal;startedAt=Date.now();timerEnd=startedAt+timerTotal*1000;
+ timerBar.style.width="100%";timerBar.style.background="#34c759";timerTxt.textContent="⏱ "+Math.ceil(timeLeft);
+ runTimer();
+}
+$("menuBtn").onclick=function(){
+ updateScore();
+ if(timer&&ready&&!lock){pausedLeft=timerEnd-Date.now();stopTimer()}else pausedLeft=0;
+ $("menuOverlay").style.display="flex";
+};
+function closeMenu(){
+ $("menuOverlay").style.display="none";
+ if(pausedLeft>0&&ready&&!lock){timerEnd=Date.now()+pausedLeft;pausedLeft=0;runTimer()}
 }
 function refill(){queue=mezcla(take(realBag,allReal,5).concat(take(fakeBag,allFake,5)));total=done+queue.length}
 function startGame(mode){
@@ -350,13 +381,14 @@ function startGame(mode){
 async function shareResult(btn){
  let myName=dbGet("playerName");
  if(!myName){myName=prompt("¿Cómo te llamas? Para que sepan quién los retó 😎")||"";if(myName)dbSet("playerName",myName)}
- const link=location.origin+location.pathname+"?reto="+score+(myName?"&de="+encodeURIComponent(myName):"");
+ const pts=score||record;
+ const link=location.origin+location.pathname+"?reto="+pts+(myName?"&de="+encodeURIComponent(myName):"");
  const grid=results.map((r,i)=>(i>0&&i%10===0?"\n":"")+r).join("");
- const text="🎭 REAL O FAKE? · "+diffLabel[difficulty]+(isDaily?" 📅 Reto diario":isEndless?" ♾️ Infinito":"")+"\n"+grid+"\n"+p+"/"+(isEndless?answered:total)+" · "+score+" puntos · 🔥 racha de "+bestRacha+"\n⚔️ Te reto a superar mi puntaje: "+link;
+ const text="🎭 REAL O FAKE? · "+diffLabel[difficulty]+(isDaily?" 📅 Reto diario":isEndless?" ♾️ Infinito":"")+(grid?"\n"+grid:"")+(answered?"\n"+p+"/"+(isEndless?answered:total):"")+" · "+pts+" puntos"+(bestRacha?" · 🔥 racha de "+bestRacha:"")+"\n⚔️ Te reto a superar mi puntaje: "+link;
  if(navigator.share){try{await navigator.share({title:"REAL O FAKE?",text:text,url:link})}catch(e){}}
- else{try{await navigator.clipboard.writeText(text);btn.textContent="✅ ¡Copiado!"}catch(e){prompt("Copia tu resultado:",text)}}
+ else{try{await navigator.clipboard.writeText(text);btn.textContent="✅ ¡COPIADO!"}catch(e){prompt("Copia tu resultado:",text)}}
 }
-function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data-diff="facil" onclick="setDiff(\'facil\')">😌 Fácil · 15s</button><button class="diffBtn" data-diff="normal" onclick="setDiff(\'normal\')">😤 Normal · 10s</button><button class="diffBtn" data-diff="dificil" onclick="setDiff(\'dificil\')">💀 Difícil · 7s</button></div>'}
+function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data-diff="facil" onclick="setDiff(\'facil\')">😌 FÁCIL · 15S</button><button class="diffBtn" data-diff="normal" onclick="setDiff(\'normal\')">😤 NORMAL · 10S</button><button class="diffBtn" data-diff="dificil" onclick="setDiff(\'dificil\')">💀 DIFÍCIL · 7S</button></div>'}
 function endRound(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="0";
  setEnabled(false);ready=false;phase="";
@@ -367,7 +399,7 @@ function endRound(){
  const title=isEndless?"♾️ Aguantaste "+done+" casos":(p===total?"¡PERFECTO! Ni la IA te engaña":p>=8?"¡Casi perfecto, crack!":p>=6?"Nada mal, ojo entrenado":p>=4?"La IA te ganó varias":"Cabeza de chorlito nivel experto");
  const challengeMsg=challengeScore?(score>challengeScore?"<br>⚔️ ¡Le ganaste al reto de "+challengeScore+" puntos! 🏆":"<br>⚔️ El reto era "+challengeScore+"... te faltaron "+(challengeScore-score+1)+" puntos 😬"):"";
  const grid=results.map((r,i)=>(i>0&&i%10===0?"<br>":"")+r).join("");
- $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+(isEndless?answered:total)+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 Retar a un amigo</button>';
+ $("panel").innerHTML='<div class="grade">'+grade+'</div><p style="font-size:22px;color:#fff"><b>'+title+'</b></p><div style="font-size:24px;letter-spacing:3px;margin:8px 0;line-height:1.5">'+grid+'</div><p>'+diffLabel[difficulty]+(isDaily?" · 📅 Reto diario":isEndless?" · ♾️ Infinito":"")+'<br>Aciertos: <b>'+p+"/"+(isEndless?answered:total)+'</b> · Puntos: <b>'+score+'</b> · Mejor racha: <b>🔥 '+bestRacha+'</b>'+challengeMsg+(bonus?"<br>🎁 Ronda perfecta: +5🪙":"")+'</p>'+diffRowHTML()+'<button class="bigBtn" id="againBtn" onclick="startGame(false)">▶ OTRA RONDA</button><button class="bigBtn" id="dailyBtn" onclick="startGame(true)">📅 RETO DIARIO</button><button class="bigBtn" id="endlessBtn" onclick="startGame(\'endless\')">♾️ MODO INFINITO</button><button class="bigBtn" id="shareBtn" onclick="shareResult(this)">📲 RETAR A UN AMIGO</button>';
  overlay.style.display="flex";updateDiffUI();
  if(grade==="S"||grade==="A")confetti();
  updateScore();
