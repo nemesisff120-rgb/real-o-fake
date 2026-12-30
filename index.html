@@ -8,6 +8,7 @@
 <meta property="og:type" content="website">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@500;700;800;900&display=swap');
+:root{--bg-base:#0B0D12;--surface-1:#141821;--border:rgba(255,255,255,.08);--accent-real:#10B981;--accent-fake:#F43F5E;--muted:#94A3B8;--text:#F8FAFC}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;text-align:center;overflow:hidden;background:radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.45),transparent 60%),linear-gradient(180deg,#1a1a1a,#000)}
 .wrap{max-width:460px;margin:0 auto;padding:16px}.top{position:relative}
@@ -54,40 +55,41 @@ body{margin:0;min-height:100dvh;color:#fff;font-family:Inter,Arial,sans-serif;te
 #scoreLine.show{opacity:1}
 button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale(.96)}button:disabled{opacity:.4}
 .hint{margin-top:12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#8c8c8c}
-#overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:18px 20px 24px;background:radial-gradient(420px 380px at 8% 30%,rgba(46,230,107,.28),transparent 65%),radial-gradient(420px 380px at 92% 30%,rgba(229,9,20,.4),transparent 65%),radial-gradient(600px 400px at 50% -10%,rgba(229,9,20,.35),transparent 60%),rgba(0,0,0,.96);overflow-y:auto}
-.panel{position:relative;width:100%;max-width:420px;text-align:center;margin:auto}
-#startMenuBtn{position:absolute;left:0;top:6px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#fff;width:44px;height:44px;border-radius:50%;font-size:22px;z-index:3}
-.panel .logo{font-size:70px;animation:logoFloat 2.6s ease-in-out infinite}
-@keyframes logoFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.02)}}
-.heroBox{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.22);box-shadow:0 30px 60px rgba(0,0,0,.8);margin-top:18px;padding:28px 18px 22px;background:#111}
-#heroBg{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(4px) brightness(.42) saturate(1.15);z-index:0}
-.heroBox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,230,107,.16),transparent 45%,transparent 55%,rgba(229,9,20,.22)),linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.55));z-index:1}
-.heroContent{position:relative;z-index:2}
-.tagline{font-size:24px;font-weight:900;line-height:1.5;color:#fff;margin:0 4px;text-shadow:0 2px 14px #000,0 0 24px rgba(0,0,0,.9)}
-.tagline .t-real{color:#2ee66b;text-shadow:0 0 14px rgba(46,230,107,.8)}
-.tagline .t-fake{color:#ff2a33;text-shadow:0 0 14px rgba(255,42,51,.8)}
-.demoWrap{position:relative;height:148px;margin:18px 0 4px}
-.demoCard{position:absolute;left:50%;top:14px;width:210px;margin-left:-105px;padding:26px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(42,42,42,.92),rgba(17,17,17,.92));border:1px solid rgba(255,255,255,.3);box-shadow:0 24px 44px rgba(0,0,0,.85);font-weight:900;font-size:18px;animation:demoSwipe 3.2s ease-in-out infinite}
-.demoStamp{position:absolute;top:8px;font-family:'Bebas Neue',Arial;font-size:26px;letter-spacing:2px;padding:0 8px;border:3px solid;border-radius:8px;background:rgba(0,0,0,.55)}
-.demoStamp.ds-fake{left:10px;color:#ff2a33;border-color:#ff2a33;transform:rotate(-12deg);animation:demoFake 3.2s ease-in-out infinite}
-.demoStamp.ds-real{right:10px;color:#2ee66b;border-color:#2ee66b;transform:rotate(12deg);animation:demoReal 3.2s ease-in-out infinite}
+#overlay{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:18px 20px 24px;background:radial-gradient(520px 300px at 50% 0%,rgba(16,185,129,.10),transparent 70%),radial-gradient(520px 300px at 85% 0%,rgba(244,63,94,.12),transparent 70%),var(--bg-base);overflow-y:auto}
+.panel{position:relative;width:100%;max-width:420px;text-align:center;margin:auto;color:var(--text)}
+#startMenuBtn{position:absolute;left:0;top:6px;background:var(--surface-1);border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;font-size:22px;z-index:3}
+.panel .logo{font-size:70px;letter-spacing:-1px}
+.panel .lg-real{color:var(--accent-real);text-shadow:none}
+.panel .lg-o{color:var(--muted);text-shadow:none}
+.panel .lg-fake{color:var(--accent-fake);text-shadow:none}
+.heroBox{position:relative;border-radius:24px;border:1px solid var(--border);margin-top:18px;padding:28px 20px 22px;background:var(--surface-1)}
+.tagline{font-size:20px;font-weight:800;line-height:1.5;color:var(--text);margin:0 4px}
+.tagline .t-real{color:var(--accent-real)}
+.tagline .t-fake{color:var(--accent-fake)}
+.demoWrap{position:relative;height:138px;margin:18px 0 4px}
+.demoCard{position:absolute;left:50%;top:14px;width:210px;margin-left:-105px;padding:26px 12px;border-radius:18px;background:var(--bg-base);border:1px solid var(--border);color:var(--text);font-weight:900;font-size:18px;will-change:transform;animation:demoSwipe 3.2s ease-in-out infinite}
 @keyframes demoSwipe{0%,100%{transform:translateX(0) rotate(0)}22%{transform:translateX(-52px) rotate(-7deg)}42%{transform:translateX(0) rotate(0)}68%{transform:translateX(52px) rotate(7deg)}88%{transform:translateX(0) rotate(0)}}
-@keyframes demoFake{0%,8%,38%,100%{opacity:0}22%{opacity:1}}
-@keyframes demoReal{0%,52%,84%,100%{opacity:0}68%{opacity:1}}
-.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:21px;letter-spacing:2px;padding:0 4px;text-shadow:0 2px 10px #000}
-.demoArrows .a-fake{color:#ff2a33}.demoArrows .a-real{color:#2ee66b}
-.levelLabel{font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:4px;color:#b3b3b3;margin-top:22px}
-.panel p{color:#d6d6d6;font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
+.demoArrows{display:flex;justify-content:space-between;font-family:'Bebas Neue',Arial;font-size:21px;letter-spacing:2px;padding:0 8px}
+.demoArrows .a-fake{color:var(--accent-fake)}.demoArrows .a-real{color:var(--accent-real)}
+.levelLabel{font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:4px;color:var(--muted);margin-top:22px}
+.panel p{color:var(--muted);font-weight:700;line-height:1.5}.grade{font-family:'Bebas Neue',Arial;font-size:110px;line-height:1;color:#ffcc00}
 .bigBtn{position:relative;overflow:hidden;width:100%;font-family:'Bebas Neue',Arial;font-size:29px;letter-spacing:2px;padding:17px 0 14px;border-radius:18px;margin-top:12px;color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.4)}
 .bigBtn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
 @keyframes shine{0%,55%{left:-80%}85%,100%{left:130%}}
-#playBtn{font-size:38px;padding:22px 0 18px;margin-top:18px}
-#playBtn,#againBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
+#playBtn{min-height:52px;border-radius:14px;font-size:34px;padding:16px 0 13px;margin-top:18px;background:var(--text);color:var(--bg-base);box-shadow:none;transition:transform .15s,opacity .15s}
+#playBtn::after{display:none}
+#playBtn:hover{background:#E2E8F0}
+#playBtn:active{transform:scale(.98)}
+#againBtn{background:linear-gradient(180deg,#f6121d,#b00610)}
 .btn-daily{background:linear-gradient(180deg,#ffcc00,#e69c00);color:#111}
 .btn-endless{background:linear-gradient(180deg,#8b3dff,#5b1bb5)}#shareBtn{background:#25D366}
-#chest{color:#ffcc00;font-weight:900;min-height:24px;line-height:1.6;margin-top:14px}
-.diffRow{display:flex;gap:8px;margin:12px 0 4px}.diffBtn{flex:1;background:rgba(255,255,255,.09);border:2px solid rgba(255,255,255,.16);color:#fff;font-family:'Bebas Neue',Arial;font-size:21px;letter-spacing:1px;padding:14px 4px 11px;border-radius:14px}
-.diffBtn.sel{border-color:#E50914;background:rgba(229,9,20,.3);box-shadow:0 0 18px rgba(229,9,20,.45)}
+#chest{color:var(--muted);font-weight:900;min-height:24px;line-height:1.6;margin-top:14px}
+.diffRow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0 4px}
+.diffBtn{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--surface-1);border:1px solid var(--border);color:var(--text);font-family:'Bebas Neue',Arial;font-size:20px;letter-spacing:1px;padding:14px 4px 11px;border-radius:14px;transition:transform .15s,opacity .15s}
+.diffBtn svg{width:24px;height:24px;stroke:var(--muted);fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.diffBtn small{font-family:Inter,Arial;font-size:12px;font-weight:700;color:var(--muted)}
+.diffBtn.sel{border:1.5px solid var(--text);background:rgba(255,255,255,.05)}
+.diffBtn.sel svg{stroke:var(--text)}
 #menuOverlay{position:fixed;inset:0;z-index:25;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.88)}
 .menuPanel{width:100%;max-width:400px;background:linear-gradient(180deg,#1e1e1e,#0d0d0d);border:1px solid rgba(255,255,255,.18);border-radius:26px;padding:24px 20px;box-shadow:0 40px 80px rgba(0,0,0,.85)}
 .menuPanel h2{font-family:'Bebas Neue',Arial;font-size:38px;letter-spacing:3px;margin:0 0 16px}
@@ -129,21 +131,21 @@ button{font-family:inherit;border:0;cursor:pointer}button:active{transform:scale
 <div id="overlay"><div class="panel" id="panel">
 <button id="startMenuBtn">☰</button>
 <div class="logo"><span class="lg-real">REAL</span> <span class="lg-o">O</span> <span class="lg-fake">FAKE?</span></div>
-<div class="heroBox"><img id="heroBg" alt=""><div class="heroContent">
-<div class="tagline">Desliza a la derecha o a la izquierda si crees que un dato es <span class="t-real">Real</span> o <span class="t-fake">Falso</span></div>
+<div class="heroBox">
+<div class="tagline">Desliza a la derecha si es <span class="t-real">Real</span> o a la izquierda si es <span class="t-fake">Fake</span></div>
 <div class="demoWrap">
-<div class="demoCard"><span class="demoStamp ds-fake">FAKE</span><span class="demoStamp ds-real">REAL</span>¿Esto existe<br>o no? 🤔</div>
+<div class="demoCard">¿Esto existe<br>o no?</div>
 </div>
-<div class="demoArrows"><span class="a-fake">⬅ FAKE</span><span class="a-real">REAL ➡</span></div>
-</div></div>
+<div class="demoArrows"><span class="a-fake">← FAKE</span><span class="a-real">REAL →</span></div>
+</div>
 <div id="chest"></div>
 <div class="levelLabel">ELIGE TU NIVEL</div>
 <div class="diffRow">
-<button class="diffBtn" data-diff="facil" onclick="setDiff('facil')">😌 FÁCIL · 15S</button>
-<button class="diffBtn" data-diff="normal" onclick="setDiff('normal')">😤 NORMAL · 10S</button>
-<button class="diffBtn" data-diff="dificil" onclick="setDiff('dificil')">💀 DIFÍCIL · 7S</button>
+<button class="diffBtn" data-diff="facil" onclick="setDiff('facil')"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 4 13c0-4 3-8 8-9 3-.6 6 0 8 0 0 2-.4 5-1 8-1 5-4 8-8 8Z"/><path d="M4 21c4-6 8-9 12-11"/></svg>FÁCIL<small>15s</small></button>
+<button class="diffBtn" data-diff="normal" onclick="setDiff('normal')"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>NORMAL<small>10s</small></button>
+<button class="diffBtn" data-diff="dificil" onclick="setDiff('dificil')"><svg viewBox="0 0 24 24"><path d="M12 3a7 7 0 0 0-7 7c0 2.4 1.2 4.2 3 5.4V19a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3.6c1.8-1.2 3-3 3-5.4a7 7 0 0 0-7-7Z"/><circle cx="9" cy="11" r=".5"/><circle cx="15" cy="11" r=".5"/><path d="M10 20v-2M14 20v-2"/></svg>DIFÍCIL<small>7s</small></button>
 </div>
-<button class="bigBtn" id="playBtn" onclick="startGame(false)">▶ JUGAR</button>
+<button class="bigBtn" id="playBtn" onclick="startGame(false)">JUGAR</button>
 </div></div>
 <script>
 const CASOS=[
@@ -418,7 +420,7 @@ async function shareResult(btn){
  if(navigator.share){try{await navigator.share({title:"REAL O FAKE?",text:text,url:link})}catch(e){}}
  else{try{await navigator.clipboard.writeText(text);btn.textContent="✅ ¡COPIADO!"}catch(e){prompt("Copia tu resultado:",text)}}
 }
-function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data-diff="facil" onclick="setDiff(\'facil\')">😌 FÁCIL · 15S</button><button class="diffBtn" data-diff="normal" onclick="setDiff(\'normal\')">😤 NORMAL · 10S</button><button class="diffBtn" data-diff="dificil" onclick="setDiff(\'dificil\')">💀 DIFÍCIL · 7S</button></div>'}
+function diffRowHTML(){return '<div class="diffRow"><button class="diffBtn" data-diff="facil" onclick="setDiff(\'facil\')">FÁCIL<small>15s</small></button><button class="diffBtn" data-diff="normal" onclick="setDiff(\'normal\')">NORMAL<small>10s</small></button><button class="diffBtn" data-diff="dificil" onclick="setDiff(\'dificil\')">DIFÍCIL<small>7s</small></button></div>'}
 function endRound(){
  stopTimer();timerTxt.textContent="";timerBar.style.width="0";
  setEnabled(false);ready=false;phase="";
@@ -550,18 +552,4 @@ if(dbGet("dailyDate")===today)chestText+=(chestText?"<br>":"")+"📅 Reto de hoy
 if(challengeScore)chestText+=(chestText?"<br>":"")+"⚔️ "+esc(challenger||"Alguien")+" te retó con "+challengeScore+" puntos. ¿Puedes superarlo?";
 $("chest").innerHTML=chestText;
 updateDiffUI();updateScore();setEnabled(false);
-(function(){
- const hero=$("heroBg");if(!hero)return;
- let bag=mezcla(TODOS);
- function nextHero(){
-  if(!bag.length)bag=mezcla(TODOS);
-  const item=bag.pop();
-  const pre=new Image();
-  ponerImagen(pre,item.img,500);
-  pre.onload=function(){hero.src=pre.src};
-  if(bag.length){const warm=new Image();ponerImagen(warm,bag[bag.length-1].img,500)}
- }
- nextHero();
- heroTimer=setInterval(nextHero,500);
-})();
 </script></body></html>
